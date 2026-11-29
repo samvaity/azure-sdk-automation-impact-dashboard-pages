@@ -105,8 +105,8 @@
     <h1>Azure SDK Automation: Process Impact Review</h1>
     <div class="subtle">Aggregate report covering data-plane review routing, protected-label enforcement, and package-name approval.</div>
     <div class="report-meta">
-      <span><strong>Evidence through:</strong> Nov 28, 2026</span>
-      <span><strong>Refreshed:</strong> <time datetime="2026-11-28T22:09:13.826Z">2026-11-28T22:09:13.826Z</time></span>
+      <span><strong>Evidence through:</strong> Nov 29, 2026</span>
+      <span><strong>Refreshed:</strong> <time datetime="2026-11-29T22:09:59.572Z">2026-11-29T22:09:59.572Z</time></span>
       <span><strong>Source:</strong> Azure/azure-rest-api-specs workflow and PR history</span>
       <span><strong>Status:</strong> Ongoing measurement</span>
     </div>
@@ -125,9 +125,9 @@
       <p>6,977 succeeded (98.8% of success/failure outcomes).</p>
     </section>
     <section class="card">
-      <div class="metric">91</div>
+      <div class="metric">92</div>
       <div class="label">new package-name review cycles after activation</div>
-      <p>38 completed; 10 still open.</p>
+      <p>38 completed; 11 still open.</p>
     </section>
   </div>
   <div class="story-callout"><strong>Current assessment:</strong> automation has materially reduced reviewer-routing delay and established measurable controls for approval integrity. End-to-end reviewer effort remains under evaluation through lifecycle metrics and reviewer feedback.</div>
@@ -153,7 +153,7 @@
       </div>
     </div>
     <p class="good">The typical completed routing wait moved from 15.8 hours to 5 seconds.</p>
-    <p><strong>End-to-end review:</strong> 14 of 45 treatment requests reached signoff. 7 remain open; the oldest has been open 53.2 days.</p>
+    <p><strong>End-to-end review:</strong> 14 of 45 treatment requests reached signoff. 7 remain open; the oldest has been open 54.2 days.</p>
     <div class="split">
       <div>
         <h3>Treatment funnel</h3>
@@ -309,29 +309,29 @@
     <p>How much review demand enters the process, how quickly does it finish, and how much old work was already waiting when the current workflow set became active?</p>
     <div class="grid">
       <div class="period"><div class="metric">17</div><div>observed carryover reviews at activation</div><p>2 later completed; 0 remain open.</p></div>
-      <div class="period"><div class="metric">91</div><div>new reviews after activation</div><p>38 completed; 10 are actively open.</p></div>
+      <div class="period"><div class="metric">92</div><div>new reviews after activation</div><p>38 completed; 11 are actively open.</p></div>
       <div class="period"><div class="metric">1.9 days</div><div>new-review P50 to full approval</div><p>Open reviews are excluded from this percentile and remain in backlog.</p></div>
       <div class="period"><div class="metric">11</div><div>observed unauthorized corrections</div><p>Derived only from durable warning evidence.</p></div>
     </div>
     <h3>How quickly the new cohort reaches full approval</h3>
-    <div class="target-grid"><div class="target-card"><strong>15.4%</strong><span>completed within 1d</span><small>14 of 91 new reviews</small></div><div class="target-card"><strong>24.2%</strong><span>completed within 3d</span><small>22 of 91 new reviews</small></div><div class="target-card"><strong>26.4%</strong><span>completed within 5d</span><small>24 of 91 new reviews</small></div></div>
+    <div class="target-grid"><div class="target-card"><strong>15.2%</strong><span>completed within 1d</span><small>14 of 92 new reviews</small></div><div class="target-card"><strong>23.9%</strong><span>completed within 3d</span><small>22 of 92 new reviews</small></div><div class="target-card"><strong>26.1%</strong><span>completed within 5d</span><small>24 of 92 new reviews</small></div></div>
     <div class="split">
       <div>
         <h3>Open package-name backlog</h3>
-        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:50%"></div></div><strong>3</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:16.666666666666664%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>6</strong></div></div>
-        <p>10 new review cycles are on PRs that are still open. 6 have been open longer than 14 days.</p>
+        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:16.666666666666664%"></div></div><strong>1</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:50%"></div></div><strong>3</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:16.666666666666664%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>6</strong></div></div>
+        <p>11 new review cycles are on PRs that are still open. 6 have been open longer than 14 days.</p>
       </div>
       <div>
         <h3>Process funnel</h3>
         <div class="funnel"><div class="funnel-row">
-        <div class="funnel-label"><strong>91</strong><span>new review cycles</span></div>
+        <div class="funnel-label"><strong>92</strong><span>new review cycles</span></div>
         <div class="track"><div class="fill " style="width:100%"></div></div>
       </div><div class="funnel-row">
         <div class="funnel-label"><strong>38</strong><span>fully approved</span></div>
-        <div class="track"><div class="fill complete" style="width:41.75824175824176%"></div></div>
+        <div class="track"><div class="fill complete" style="width:41.30434782608695%"></div></div>
       </div><div class="funnel-row">
         <div class="funnel-label"><strong>24</strong><span>approved within 5 days</span></div>
-        <div class="track"><div class="fill complete" style="width:26.373626373626376%"></div></div>
+        <div class="track"><div class="fill complete" style="width:26.08695652173913%"></div></div>
       </div></div>
       </div>
     </div>
@@ -421,8 +421,8 @@
         <rect x="735.6470588235294" y="158.8" width="14.15529411764706" height="83.2" rx="3" fill="#107c10"><title>4 completed</title></rect>
         <text x="742.724705882353" y="152.8" text-anchor="middle" class="bar-value">4</text>
         <text x="733.6470588235294" y="270" text-anchor="middle">Nov 16</text>
-        <rect x="761.7270588235294" y="158.8" width="14.15529411764706" height="83.2" rx="3" fill="#0078d4"><title>4 opened</title></rect>
-        <text x="768.8047058823529" y="152.8" text-anchor="middle" class="bar-value">4</text>
+        <rect x="761.7270588235294" y="138" width="14.15529411764706" height="104" rx="3" fill="#0078d4"><title>5 opened</title></rect>
+        <text x="768.8047058823529" y="132" text-anchor="middle" class="bar-value">5</text>
         <rect x="779.8823529411765" y="221.2" width="14.15529411764706" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
         <text x="786.96" y="215.2" text-anchor="middle" class="bar-value">1</text>
         <text x="777.8823529411765" y="270" text-anchor="middle">Nov 23</text>
@@ -433,24 +433,24 @@
       <thead><tr><th>Workflow component</th><th class="number">Runs</th><th class="number">Successful</th><th class="number">Operational success</th><th class="number">Skipped</th><th class="number">P50 duration</th></tr></thead>
       <tbody><tr>
       <td>analyze</td>
-      <td class="number">3067</td>
-      <td class="number">2924</td>
+      <td class="number">3074</td>
+      <td class="number">2931</td>
       <td class="number">95.4%</td>
       <td class="number">0</td>
       <td class="number">3.0 minutes</td>
     </tr><tr>
       <td>setStatus</td>
-      <td class="number">2922</td>
-      <td class="number">2849</td>
+      <td class="number">2930</td>
+      <td class="number">2856</td>
       <td class="number">97.5%</td>
       <td class="number">0</td>
       <td class="number">26 seconds</td>
     </tr><tr>
       <td>validateLabels</td>
-      <td class="number">8526</td>
+      <td class="number">8527</td>
       <td class="number">4602</td>
       <td class="number">92.4%</td>
-      <td class="number">3548</td>
+      <td class="number">3549</td>
       <td class="number">19 seconds</td>
     </tr></tbody>
     </table>
