@@ -105,8 +105,8 @@
     <h1>Architect Interaction Patterns</h1>
     <div class="subtle">An evidence extension to the Azure SDK Automation impact dashboard.</div>
     <div class="report-meta">
-      <span><strong>Evidence through:</strong> Nov 29, 2026</span>
-      <span><strong>Refreshed:</strong> <time datetime="2026-11-29T22:09:59.572Z">2026-11-29T22:09:59.572Z</time></span>
+      <span><strong>Evidence through:</strong> Dec 1, 2026</span>
+      <span><strong>Refreshed:</strong> <time datetime="2026-12-01T05:48:17.244Z">2026-12-01T05:48:17.244Z</time></span>
       <span><strong>Period:</strong> Cumulative since Sep 22, 2026</span>
     </div>
   </div>
@@ -118,11 +118,11 @@
   <h2>Observed interaction summary</h2>
   <div class="grid">
     <section class="card">
-      <div class="metric">25</div>
+      <div class="metric">27</div>
       <div class="label">automation routing selections</div>
     </section>
     <section class="card">
-      <div class="metric">12</div>
+      <div class="metric">14</div>
       <div class="label">valid approvals applied</div>
     </section>
     <section class="card">
@@ -151,10 +151,10 @@
         </thead>
         <tbody><tr>
       <td><code>heaths</code></td>
-      <td class="number">2</td>
+      <td class="number">3</td>
+      <td class="number">12</td>
       <td class="number">10</td>
-      <td class="number">8</td>
-      <td class="number">1.4 days (n=8)</td>
+      <td class="number">1.4 days (n=10)</td>
     </tr><tr>
       <td><code>alzimmermsft</code></td>
       <td class="number">2</td>
@@ -204,6 +204,12 @@
       <td class="number">0</td>
       <td class="number">Unavailable (n=0)</td>
     </tr><tr>
+      <td><code>maorleger</code></td>
+      <td class="number">2</td>
+      <td class="number">0</td>
+      <td class="number">0</td>
+      <td class="number">Unavailable (n=0)</td>
+    </tr><tr>
       <td><code>qiaozha</code></td>
       <td class="number">2</td>
       <td class="number">3</td>
@@ -227,12 +233,6 @@
       <td class="number">1</td>
       <td class="number">0</td>
       <td class="number">Unavailable (n=0)</td>
-    </tr><tr>
-      <td><code>maorleger</code></td>
-      <td class="number">1</td>
-      <td class="number">0</td>
-      <td class="number">0</td>
-      <td class="number">Unavailable (n=0)</td>
     </tr></tbody>
       </table>
     </div>
@@ -248,7 +248,7 @@
     <details class="architect-evidence" data-refresh-key="architect:heaths">
             <summary data-refresh-key="summary:heaths">
               <span><code>heaths</code></span>
-              <span>2 automation selections · 10 GitHub approvals · 8 valid approval labels · 0 open selections</span>
+              <span>3 automation selections · 12 GitHub approvals · 10 valid approval labels · 0 open selections</span>
             </summary>
             <div class="evidence-content">
               <div class="table-scroll">
@@ -342,6 +342,22 @@
                 <td>MERGED</td>
                 <td class="number">23.2 hours</td>
                 <td><span class="evidence-badge verified">Verified: GitHub review approval</span> <span class="evidence-badge verified">Verified: valid approval</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48021" data-refresh-key="pr:heaths:48021:2026-11-18T19:28:34Z" rel="noreferrer">#48021</a></td>
+                <td>Not selected by automation</td>
+                <td>Dec 1, 2026<br><small>Applied by heaths</small></td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span><span class="evidence-badge verified">Verified: Automation selected JoshLove01</span><span class="evidence-badge unknown">Unknown: how heaths joined after the team request</span></div></td>
+                <td>OPEN</td>
+                <td class="number">12.2 days</td>
+                <td><span class="evidence-badge verified">Verified: GitHub review approval</span> <span class="evidence-badge verified">Verified: valid approval</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48578" data-refresh-key="pr:heaths:48578:2026-11-30T21:56:57Z" rel="noreferrer">#48578</a></td>
+                <td>Nov 30, 2026<br><small>Automation selected heaths</small></td>
+                <td>Dec 1, 2026<br><small>Applied by heaths</small></td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected heaths</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>OPEN</td>
+                <td class="number">3.0 hours</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span> <span class="evidence-badge verified">Verified: GitHub review approval</span> <span class="evidence-badge verified">Verified: valid approval</span></td>
               </tr></tbody>
                 </table>
               </div>
@@ -610,6 +626,35 @@
                 </table>
               </div>
             </div>
+          </details><details class="architect-evidence" data-refresh-key="architect:maorleger">
+            <summary data-refresh-key="summary:maorleger">
+              <span><code>maorleger</code></span>
+              <span>2 automation selections · 0 GitHub approvals · 0 valid approval labels · 0 open selections</span>
+            </summary>
+            <div class="evidence-content">
+              <div class="table-scroll">
+                <table class="evidence-table">
+                  <thead><tr><th>PR</th><th>Automation routing selection</th><th>Valid approval label</th><th>Routing context from timeline</th><th>State</th><th class="number">Request to valid approval</th><th>Counted evidence</th></tr></thead>
+                  <tbody><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47761" data-refresh-key="pr:maorleger:47761:2026-10-29T22:02:38Z" rel="noreferrer">#47761</a></td>
+                <td>Oct 29, 2026<br><small>Automation selected maorleger</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected maorleger</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>MERGED</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48584" data-refresh-key="pr:maorleger:48584:2026-11-30T20:01:34Z" rel="noreferrer">#48584</a></td>
+                <td>Nov 30, 2026<br><small>Automation selected maorleger</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected maorleger</span><span class="evidence-badge verified">Verified: PR requested team azure-rest-api-specs-maintainers</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>MERGED</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr></tbody>
+                </table>
+              </div>
+            </div>
           </details><details class="architect-evidence" data-refresh-key="architect:qiaozha">
             <summary data-refresh-key="summary:qiaozha">
               <span><code>qiaozha</code></span>
@@ -738,27 +783,6 @@
                 <td>MERGED</td>
                 <td class="number">Unavailable</td>
                 <td><span class="evidence-badge verified">Verified: Automation routing selection</span> <span class="evidence-badge verified">Verified: GitHub review approval</span></td>
-              </tr></tbody>
-                </table>
-              </div>
-            </div>
-          </details><details class="architect-evidence" data-refresh-key="architect:maorleger">
-            <summary data-refresh-key="summary:maorleger">
-              <span><code>maorleger</code></span>
-              <span>1 automation selections · 0 GitHub approvals · 0 valid approval labels · 0 open selections</span>
-            </summary>
-            <div class="evidence-content">
-              <div class="table-scroll">
-                <table class="evidence-table">
-                  <thead><tr><th>PR</th><th>Automation routing selection</th><th>Valid approval label</th><th>Routing context from timeline</th><th>State</th><th class="number">Request to valid approval</th><th>Counted evidence</th></tr></thead>
-                  <tbody><tr>
-                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47761" data-refresh-key="pr:maorleger:47761:2026-10-29T22:02:38Z" rel="noreferrer">#47761</a></td>
-                <td>Oct 29, 2026<br><small>Automation selected maorleger</small></td>
-                <td>No valid approval label observed</td>
-                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected maorleger</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
-                <td>MERGED</td>
-                <td class="number">Unavailable</td>
-                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
               </tr></tbody>
                 </table>
               </div>

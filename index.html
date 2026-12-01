@@ -105,8 +105,8 @@
     <h1>Azure SDK Automation: Process Impact Review</h1>
     <div class="subtle">Aggregate report covering data-plane review routing, protected-label enforcement, and package-name approval.</div>
     <div class="report-meta">
-      <span><strong>Evidence through:</strong> Nov 29, 2026</span>
-      <span><strong>Refreshed:</strong> <time datetime="2026-11-29T22:09:59.572Z">2026-11-29T22:09:59.572Z</time></span>
+      <span><strong>Evidence through:</strong> Dec 1, 2026</span>
+      <span><strong>Refreshed:</strong> <time datetime="2026-12-01T05:48:17.244Z">2026-12-01T05:48:17.244Z</time></span>
       <span><strong>Source:</strong> Azure/azure-rest-api-specs workflow and PR history</span>
       <span><strong>Status:</strong> Ongoing measurement</span>
     </div>
@@ -149,29 +149,29 @@
         <strong>After measured activation</strong>
         <div class="metric">5 seconds</div>
         <div>completed-pair P50</div>
-        <p>33 completed assignments from 46 observed triggers. P95 was 7 seconds.</p>
+        <p>35 completed assignments from 48 observed triggers. P95 was 7 seconds.</p>
       </div>
     </div>
     <p class="good">The typical completed routing wait moved from 15.8 hours to 5 seconds.</p>
-    <p><strong>End-to-end review:</strong> 14 of 45 treatment requests reached signoff. 7 remain open; the oldest has been open 54.2 days.</p>
+    <p><strong>End-to-end review:</strong> 16 of 47 treatment requests reached signoff. 6 remain open; the oldest has been open 55.6 days.</p>
     <div class="split">
       <div>
         <h3>Treatment funnel</h3>
         <div class="funnel"><div class="funnel-row">
-        <div class="funnel-label"><strong>45</strong><span>review requested</span></div>
+        <div class="funnel-label"><strong>47</strong><span>review requested</span></div>
         <div class="track"><div class="fill " style="width:100%"></div></div>
       </div><div class="funnel-row">
-        <div class="funnel-label"><strong>33</strong><span>reviewer team assigned</span></div>
-        <div class="track"><div class="fill " style="width:73.33333333333333%"></div></div>
+        <div class="funnel-label"><strong>35</strong><span>reviewer team assigned</span></div>
+        <div class="track"><div class="fill " style="width:74.46808510638297%"></div></div>
       </div><div class="funnel-row">
-        <div class="funnel-label"><strong>14</strong><span>architecture signoff</span></div>
-        <div class="track"><div class="fill complete" style="width:31.11111111111111%"></div></div>
+        <div class="funnel-label"><strong>16</strong><span>architecture signoff</span></div>
+        <div class="track"><div class="fill complete" style="width:34.04255319148936%"></div></div>
       </div></div>
       </div>
       <div>
         <h3>Open architecture-review backlog</h3>
-        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:25%"></div></div><strong>1</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:50%"></div></div><strong>2</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>4</strong></div></div>
-        <p>7 requests remain open. This is work still waiting for a completed architecture outcome, not automation failures.</p>
+        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:25%"></div></div><strong>1</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:25%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>4</strong></div></div>
+        <p>6 requests remain open. This is work still waiting for a completed architecture outcome, not automation failures.</p>
       </div>
     </div>
     <figure class="chart">
@@ -180,76 +180,81 @@
     <svg viewBox="0 0 820 300" role="img" aria-label="Weekly architecture-review flow">
       <line x1="48" y1="242" x2="800" y2="242" stroke="#dfe6ee"/><text x="40" y="246" text-anchor="end">0</text><line x1="48" y1="190" x2="800" y2="190" stroke="#dfe6ee"/><text x="40" y="194" text-anchor="end">3</text><line x1="48" y1="138" x2="800" y2="138" stroke="#dfe6ee"/><text x="40" y="142" text-anchor="end">6</text><line x1="48" y1="86" x2="800" y2="86" stroke="#dfe6ee"/><text x="40" y="90" text-anchor="end">8</text><line x1="48" y1="34" x2="800" y2="34" stroke="#dfe6ee"/><text x="40" y="38" text-anchor="end">11</text>
       
-        <rect x="55.66857142857143" y="185.27272727272728" width="17.18857142857143" height="56.72727272727272" rx="3" fill="#0078d4"><title>3 opened</title></rect>
-        <text x="64.26285714285714" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
-        <rect x="76.85714285714286" y="242" width="17.18857142857143" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
-        <text x="85.45142857142858" y="236" text-anchor="middle" class="bar-value">0</text>
-        <text x="74.85714285714286" y="270" text-anchor="middle">Aug 24</text>
-        <rect x="109.38285714285715" y="71.81818181818181" width="17.18857142857143" height="170.1818181818182" rx="3" fill="#0078d4"><title>9 opened</title></rect>
-        <text x="117.97714285714287" y="65.81818181818181" text-anchor="middle" class="bar-value">9</text>
-        <rect x="130.57142857142858" y="223.0909090909091" width="17.18857142857143" height="18.90909090909091" rx="3" fill="#107c10"><title>1 completed</title></rect>
-        <text x="139.1657142857143" y="217.0909090909091" text-anchor="middle" class="bar-value">1</text>
-        <text x="128.57142857142858" y="270" text-anchor="middle">Aug 31</text>
-        <rect x="163.09714285714287" y="52.90909090909091" width="17.18857142857143" height="189.0909090909091" rx="3" fill="#0078d4"><title>10 opened</title></rect>
-        <text x="171.6914285714286" y="46.90909090909091" text-anchor="middle" class="bar-value">10</text>
-        <rect x="184.2857142857143" y="185.27272727272728" width="17.18857142857143" height="56.72727272727272" rx="3" fill="#107c10"><title>3 completed</title></rect>
-        <text x="192.88000000000002" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
-        <text x="182.2857142857143" y="270" text-anchor="middle">Sep 7</text>
-        <rect x="216.81142857142856" y="185.27272727272728" width="17.18857142857143" height="56.72727272727272" rx="3" fill="#0078d4"><title>3 opened</title></rect>
-        <text x="225.40571428571428" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
-        <rect x="238" y="204.1818181818182" width="17.18857142857143" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
-        <text x="246.59428571428572" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
-        <text x="236" y="270" text-anchor="middle">Sep 14</text>
-        <rect x="270.5257142857143" y="34" width="17.18857142857143" height="208" rx="3" fill="#0078d4"><title>11 opened</title></rect>
-        <text x="279.12" y="28" text-anchor="middle" class="bar-value">11</text>
-        <rect x="291.7142857142857" y="185.27272727272728" width="17.18857142857143" height="56.72727272727272" rx="3" fill="#107c10"><title>3 completed</title></rect>
-        <text x="300.30857142857144" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
-        <text x="289.7142857142857" y="270" text-anchor="middle">Sep 21</text>
-        <rect x="324.23999999999995" y="204.1818181818182" width="17.18857142857143" height="37.81818181818182" rx="3" fill="#0078d4"><title>2 opened</title></rect>
-        <text x="332.83428571428567" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
-        <rect x="345.4285714285714" y="204.1818181818182" width="17.18857142857143" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
-        <text x="354.0228571428571" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
-        <text x="343.4285714285714" y="270" text-anchor="middle">Sep 28</text>
-        <rect x="377.9542857142857" y="90.72727272727272" width="17.18857142857143" height="151.27272727272728" rx="3" fill="#0078d4"><title>8 opened</title></rect>
-        <text x="386.5485714285714" y="84.72727272727272" text-anchor="middle" class="bar-value">8</text>
-        <rect x="399.1428571428571" y="204.1818181818182" width="17.18857142857143" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
-        <text x="407.7371428571428" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
-        <text x="397.1428571428571" y="270" text-anchor="middle">Oct 5</text>
-        <rect x="431.6685714285714" y="166.36363636363637" width="17.18857142857143" height="75.63636363636364" rx="3" fill="#0078d4"><title>4 opened</title></rect>
-        <text x="440.2628571428571" y="160.36363636363637" text-anchor="middle" class="bar-value">4</text>
-        <rect x="452.85714285714283" y="204.1818181818182" width="17.18857142857143" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
-        <text x="461.45142857142855" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
-        <text x="450.85714285714283" y="270" text-anchor="middle">Oct 12</text>
-        <rect x="485.3828571428571" y="147.45454545454544" width="17.18857142857143" height="94.54545454545455" rx="3" fill="#0078d4"><title>5 opened</title></rect>
-        <text x="493.97714285714284" y="141.45454545454544" text-anchor="middle" class="bar-value">5</text>
-        <rect x="506.57142857142856" y="185.27272727272728" width="17.18857142857143" height="56.72727272727272" rx="3" fill="#107c10"><title>3 completed</title></rect>
-        <text x="515.1657142857142" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
-        <text x="504.57142857142856" y="270" text-anchor="middle">Oct 19</text>
-        <rect x="539.0971428571429" y="90.72727272727272" width="17.18857142857143" height="151.27272727272728" rx="3" fill="#0078d4"><title>8 opened</title></rect>
-        <text x="547.6914285714287" y="84.72727272727272" text-anchor="middle" class="bar-value">8</text>
-        <rect x="560.2857142857143" y="204.1818181818182" width="17.18857142857143" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
-        <text x="568.88" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
-        <text x="558.2857142857143" y="270" text-anchor="middle">Oct 26</text>
-        <rect x="592.8114285714286" y="204.1818181818182" width="17.18857142857143" height="37.81818181818182" rx="3" fill="#0078d4"><title>2 opened</title></rect>
-        <text x="601.4057142857143" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
-        <rect x="614" y="223.0909090909091" width="17.18857142857143" height="18.90909090909091" rx="3" fill="#107c10"><title>1 completed</title></rect>
-        <text x="622.5942857142857" y="217.0909090909091" text-anchor="middle" class="bar-value">1</text>
-        <text x="612" y="270" text-anchor="middle">Nov 2</text>
-        <rect x="646.5257142857143" y="185.27272727272728" width="17.18857142857143" height="56.72727272727272" rx="3" fill="#0078d4"><title>3 opened</title></rect>
-        <text x="655.1200000000001" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
-        <rect x="667.7142857142858" y="185.27272727272728" width="17.18857142857143" height="56.72727272727272" rx="3" fill="#107c10"><title>3 completed</title></rect>
-        <text x="676.3085714285714" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
-        <text x="665.7142857142858" y="270" text-anchor="middle">Nov 9</text>
-        <rect x="700.24" y="185.27272727272728" width="17.18857142857143" height="56.72727272727272" rx="3" fill="#0078d4"><title>3 opened</title></rect>
-        <text x="708.8342857142858" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
-        <rect x="721.4285714285714" y="242" width="17.18857142857143" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
-        <text x="730.0228571428571" y="236" text-anchor="middle" class="bar-value">0</text>
-        <text x="719.4285714285714" y="270" text-anchor="middle">Nov 16</text>
-        <rect x="753.9542857142858" y="204.1818181818182" width="17.18857142857143" height="37.81818181818182" rx="3" fill="#0078d4"><title>2 opened</title></rect>
-        <text x="762.5485714285716" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
-        <rect x="775.1428571428572" y="223.0909090909091" width="17.18857142857143" height="18.90909090909091" rx="3" fill="#107c10"><title>1 completed</title></rect>
-        <text x="783.7371428571429" y="217.0909090909091" text-anchor="middle" class="bar-value">1</text>
-        <text x="773.1428571428572" y="270" text-anchor="middle">Nov 23</text>
+        <rect x="55.024" y="185.27272727272728" width="16.042666666666666" height="56.72727272727272" rx="3" fill="#0078d4"><title>3 opened</title></rect>
+        <text x="63.04533333333333" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
+        <rect x="75.06666666666666" y="242" width="16.042666666666666" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
+        <text x="83.088" y="236" text-anchor="middle" class="bar-value">0</text>
+        <text x="73.06666666666666" y="270" text-anchor="middle">Aug 24</text>
+        <rect x="105.15733333333333" y="71.81818181818181" width="16.042666666666666" height="170.1818181818182" rx="3" fill="#0078d4"><title>9 opened</title></rect>
+        <text x="113.17866666666666" y="65.81818181818181" text-anchor="middle" class="bar-value">9</text>
+        <rect x="125.19999999999999" y="223.0909090909091" width="16.042666666666666" height="18.90909090909091" rx="3" fill="#107c10"><title>1 completed</title></rect>
+        <text x="133.22133333333332" y="217.0909090909091" text-anchor="middle" class="bar-value">1</text>
+        <text x="123.19999999999999" y="270" text-anchor="middle">Aug 31</text>
+        <rect x="155.29066666666665" y="52.90909090909091" width="16.042666666666666" height="189.0909090909091" rx="3" fill="#0078d4"><title>10 opened</title></rect>
+        <text x="163.31199999999998" y="46.90909090909091" text-anchor="middle" class="bar-value">10</text>
+        <rect x="175.33333333333331" y="185.27272727272728" width="16.042666666666666" height="56.72727272727272" rx="3" fill="#107c10"><title>3 completed</title></rect>
+        <text x="183.35466666666665" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
+        <text x="173.33333333333331" y="270" text-anchor="middle">Sep 7</text>
+        <rect x="205.424" y="185.27272727272728" width="16.042666666666666" height="56.72727272727272" rx="3" fill="#0078d4"><title>3 opened</title></rect>
+        <text x="213.44533333333334" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
+        <rect x="225.46666666666667" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="233.488" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <text x="223.46666666666667" y="270" text-anchor="middle">Sep 14</text>
+        <rect x="255.55733333333336" y="34" width="16.042666666666666" height="208" rx="3" fill="#0078d4"><title>11 opened</title></rect>
+        <text x="263.57866666666666" y="28" text-anchor="middle" class="bar-value">11</text>
+        <rect x="275.6" y="185.27272727272728" width="16.042666666666666" height="56.72727272727272" rx="3" fill="#107c10"><title>3 completed</title></rect>
+        <text x="283.6213333333334" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
+        <text x="273.6" y="270" text-anchor="middle">Sep 21</text>
+        <rect x="305.69066666666663" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#0078d4"><title>2 opened</title></rect>
+        <text x="313.71199999999993" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <rect x="325.7333333333333" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="333.75466666666665" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <text x="323.7333333333333" y="270" text-anchor="middle">Sep 28</text>
+        <rect x="355.824" y="90.72727272727272" width="16.042666666666666" height="151.27272727272728" rx="3" fill="#0078d4"><title>8 opened</title></rect>
+        <text x="363.8453333333333" y="84.72727272727272" text-anchor="middle" class="bar-value">8</text>
+        <rect x="375.8666666666667" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="383.88800000000003" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <text x="373.8666666666667" y="270" text-anchor="middle">Oct 5</text>
+        <rect x="405.95733333333334" y="166.36363636363637" width="16.042666666666666" height="75.63636363636364" rx="3" fill="#0078d4"><title>4 opened</title></rect>
+        <text x="413.97866666666664" y="160.36363636363637" text-anchor="middle" class="bar-value">4</text>
+        <rect x="426" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="434.02133333333336" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <text x="424" y="270" text-anchor="middle">Oct 12</text>
+        <rect x="456.09066666666666" y="147.45454545454544" width="16.042666666666666" height="94.54545454545455" rx="3" fill="#0078d4"><title>5 opened</title></rect>
+        <text x="464.11199999999997" y="141.45454545454544" text-anchor="middle" class="bar-value">5</text>
+        <rect x="476.1333333333333" y="185.27272727272728" width="16.042666666666666" height="56.72727272727272" rx="3" fill="#107c10"><title>3 completed</title></rect>
+        <text x="484.1546666666667" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
+        <text x="474.1333333333333" y="270" text-anchor="middle">Oct 19</text>
+        <rect x="506.224" y="90.72727272727272" width="16.042666666666666" height="151.27272727272728" rx="3" fill="#0078d4"><title>8 opened</title></rect>
+        <text x="514.2453333333333" y="84.72727272727272" text-anchor="middle" class="bar-value">8</text>
+        <rect x="526.2666666666667" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="534.288" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <text x="524.2666666666667" y="270" text-anchor="middle">Oct 26</text>
+        <rect x="556.3573333333333" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#0078d4"><title>2 opened</title></rect>
+        <text x="564.3786666666666" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <rect x="576.4" y="223.0909090909091" width="16.042666666666666" height="18.90909090909091" rx="3" fill="#107c10"><title>1 completed</title></rect>
+        <text x="584.4213333333333" y="217.0909090909091" text-anchor="middle" class="bar-value">1</text>
+        <text x="574.4" y="270" text-anchor="middle">Nov 2</text>
+        <rect x="606.4906666666667" y="185.27272727272728" width="16.042666666666666" height="56.72727272727272" rx="3" fill="#0078d4"><title>3 opened</title></rect>
+        <text x="614.5120000000001" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
+        <rect x="626.5333333333334" y="185.27272727272728" width="16.042666666666666" height="56.72727272727272" rx="3" fill="#107c10"><title>3 completed</title></rect>
+        <text x="634.5546666666668" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
+        <text x="624.5333333333334" y="270" text-anchor="middle">Nov 9</text>
+        <rect x="656.624" y="185.27272727272728" width="16.042666666666666" height="56.72727272727272" rx="3" fill="#0078d4"><title>3 opened</title></rect>
+        <text x="664.6453333333334" y="179.27272727272728" text-anchor="middle" class="bar-value">3</text>
+        <rect x="676.6666666666667" y="242" width="16.042666666666666" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
+        <text x="684.6880000000001" y="236" text-anchor="middle" class="bar-value">0</text>
+        <text x="674.6666666666667" y="270" text-anchor="middle">Nov 16</text>
+        <rect x="706.7573333333333" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#0078d4"><title>2 opened</title></rect>
+        <text x="714.7786666666667" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <rect x="726.8000000000001" y="223.0909090909091" width="16.042666666666666" height="18.90909090909091" rx="3" fill="#107c10"><title>1 completed</title></rect>
+        <text x="734.8213333333334" y="217.0909090909091" text-anchor="middle" class="bar-value">1</text>
+        <text x="724.8000000000001" y="270" text-anchor="middle">Nov 23</text>
+        <rect x="756.8906666666667" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#0078d4"><title>2 opened</title></rect>
+        <text x="764.912" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <rect x="776.9333333333334" y="204.1818181818182" width="16.042666666666666" height="37.81818181818182" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="784.9546666666668" y="198.1818181818182" text-anchor="middle" class="bar-value">2</text>
+        <text x="774.9333333333334" y="270" text-anchor="middle">Nov 30</text>
       <g class="legend"><rect x="48" y="286" width="12" height="12" fill="#0078d4"/><text x="66" y="296">Opened that week</text><rect x="188" y="286" width="12" height="12" fill="#107c10"/><text x="206" y="296">Completed that week</text></g>
     </svg>
   </figure>
@@ -260,10 +265,10 @@
       </div>
       <div class="unproved">
         <h4>Evidence still required</h4>
-        <p>Only 12 treatment reviews have a complete request, assignment, and signoff trace. That is not enough to claim architects review faster or save hours.</p>
+        <p>Only 14 treatment reviews have a complete request, assignment, and signoff trace. That is not enough to claim architects review faster or save hours.</p>
       </div>
     </div>
-    <p><strong>Evidence basis:</strong> 5 matched assignments before activation and 33 after activation. End-to-end signoff is reported separately from routing latency.</p>
+    <p><strong>Evidence basis:</strong> 5 matched assignments before activation and 35 after activation. End-to-end signoff is reported separately from routing latency.</p>
     <p><strong>Proposed target:</strong> P50 under one minute for eligible PRs, then measure request-to-signoff separately from routing.</p>
   </section>
 
@@ -274,30 +279,30 @@
     <p>How reliably does automation enforce approval policy, and can the legacy baseline survive the move into the Automation App?</p>
     <div class="grid">
       <div class="period"><div class="metric">98.8%</div><div>legacy operational success</div><p>6977 succeeded and 86 failed. Skipped or cancelled runs are not silently treated as failures.</p></div>
-      <div class="period"><div class="metric">1068</div><div>protected-label applications</div><p>Evaluated against the configuration active at each event time.</p></div>
-      <div class="period"><div class="metric">110</div><div>unauthorized attempts reversed</div><p>Across 63 pull requests.</p></div>
+      <div class="period"><div class="metric">1087</div><div>protected-label applications</div><p>Evaluated against the configuration active at each event time.</p></div>
+      <div class="period"><div class="metric">112</div><div>unauthorized attempts reversed</div><p>Across 65 pull requests.</p></div>
       <div class="period"><div class="metric">22</div><div>configuration revisions retained</div><p>Workflow first committed Jul 20, 2026.</p></div>
     </div>
     <div class="headline-stat">
-      <div class="big">110<small>unauthorized bypass attempts caught</small></div>
-      <div class="big">88.9%<small>of affected PRs later merged after correction</small></div>
+      <div class="big">112<small>unauthorized bypass attempts caught</small></div>
+      <div class="big">89.2%<small>of affected PRs later merged after correction</small></div>
     </div>
     <div class="split">
       <div>
         <h3>Unauthorized protected-label events by policy</h3>
-        <div class="backlog"><div class="backlog-row"><span>package-name approval labels</span><div class="track"><div class="fill" style="width:20.754716981132077%"></div></div><strong>11</strong></div><div class="backlog-row"><span>data-plane-review-signoff label</span><div class="track"><div class="fill" style="width:11.320754716981133%"></div></div><strong>6</strong></div><div class="backlog-row"><span>Skip-ReleasePlan-Automation label</span><div class="track"><div class="fill" style="width:26.41509433962264%"></div></div><strong>14</strong></div><div class="backlog-row"><span>breaking-change approval labels</span><div class="track"><div class="fill" style="width:49.056603773584904%"></div></div><strong>26</strong></div><div class="backlog-row"><span>other protected labels</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>53</strong></div></div>
+        <div class="backlog"><div class="backlog-row"><span>package-name approval labels</span><div class="track"><div class="fill" style="width:20.37037037037037%"></div></div><strong>11</strong></div><div class="backlog-row"><span>data-plane-review-signoff label</span><div class="track"><div class="fill" style="width:12.962962962962962%"></div></div><strong>7</strong></div><div class="backlog-row"><span>Skip-ReleasePlan-Automation label</span><div class="track"><div class="fill" style="width:25.925925925925924%"></div></div><strong>14</strong></div><div class="backlog-row"><span>breaking-change approval labels</span><div class="track"><div class="fill" style="width:48.148148148148145%"></div></div><strong>26</strong></div><div class="backlog-row"><span>other protected labels</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>54</strong></div></div>
       </div>
       <div>
         <h3>PR outcome after correction</h3>
-        <div class="backlog"><div class="backlog-row"><span>later merged</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>56</strong></div><div class="backlog-row"><span>closed unmerged</span><div class="track"><div class="fill" style="width:7.142857142857142%"></div></div><strong>4</strong></div><div class="backlog-row"><span>still open</span><div class="track"><div class="fill" style="width:5.357142857142857%"></div></div><strong>3</strong></div></div>
+        <div class="backlog"><div class="backlog-row"><span>later merged</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>58</strong></div><div class="backlog-row"><span>closed unmerged</span><div class="track"><div class="fill" style="width:8.620689655172415%"></div></div><strong>5</strong></div><div class="backlog-row"><span>still open</span><div class="track"><div class="fill" style="width:3.4482758620689653%"></div></div><strong>2</strong></div></div>
       </div>
     </div>
     <h3>Flagged attempts, month over month</h3>
     <p class="subtle">Every entry below was an unauthorized protected-label state that automation detected and reversed.</p>
-    <div class="backlog"><div class="backlog-row"><span>Jul 26</span><div class="track"><div class="fill" style="width:2.1739130434782608%"></div></div><strong>1</strong></div><div class="backlog-row"><span>Aug 26</span><div class="track"><div class="fill" style="width:8.695652173913043%"></div></div><strong>4</strong></div><div class="backlog-row"><span>Sep 26</span><div class="track"><div class="fill" style="width:34.78260869565217%"></div></div><strong>16</strong></div><div class="backlog-row"><span>Oct 26</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>46</strong></div><div class="backlog-row"><span>Nov 26</span><div class="track"><div class="fill" style="width:93.47826086956522%"></div></div><strong>43</strong></div></div>
+    <div class="backlog"><div class="backlog-row"><span>Jul 26</span><div class="track"><div class="fill" style="width:2.1739130434782608%"></div></div><strong>1</strong></div><div class="backlog-row"><span>Aug 26</span><div class="track"><div class="fill" style="width:8.695652173913043%"></div></div><strong>4</strong></div><div class="backlog-row"><span>Sep 26</span><div class="track"><div class="fill" style="width:34.78260869565217%"></div></div><strong>16</strong></div><div class="backlog-row"><span>Oct 26</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>46</strong></div><div class="backlog-row"><span>Nov 26</span><div class="track"><div class="fill" style="width:97.82608695652173%"></div></div><strong>45</strong></div></div>
     <div class="proved">
       <h4>Supported finding</h4>
-      <p>110 unauthorized protected-label attempts were detected and reversed across 63 PRs. 56 affected PRs later continued to merge after correction.</p>
+      <p>112 unauthorized protected-label attempts were detected and reversed across 65 PRs. 58 affected PRs later continued to merge after correction.</p>
     </div>
     <p><strong>Proposed target:</strong> at least 99.5% execution success, 100% reversal of observed unauthorized actions, and no unauthorized protected state at merge.</p>
   </section>
@@ -318,8 +323,8 @@
     <div class="split">
       <div>
         <h3>Open package-name backlog</h3>
-        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:16.666666666666664%"></div></div><strong>1</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:50%"></div></div><strong>3</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:16.666666666666664%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>6</strong></div></div>
-        <p>11 new review cycles are on PRs that are still open. 6 have been open longer than 14 days.</p>
+        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:20%"></div></div><strong>1</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:20%"></div></div><strong>1</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:60%"></div></div><strong>3</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:20%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>5</strong></div></div>
+        <p>11 new review cycles are on PRs that are still open. 5 have been open longer than 14 days.</p>
       </div>
       <div>
         <h3>Process funnel</h3>
@@ -341,91 +346,96 @@
     <svg viewBox="0 0 820 300" role="img" aria-label="Weekly package-name review flow">
       <line x1="48" y1="242" x2="800" y2="242" stroke="#dfe6ee"/><text x="40" y="246" text-anchor="end">0</text><line x1="48" y1="190" x2="800" y2="190" stroke="#dfe6ee"/><text x="40" y="194" text-anchor="end">3</text><line x1="48" y1="138" x2="800" y2="138" stroke="#dfe6ee"/><text x="40" y="142" text-anchor="end">5</text><line x1="48" y1="86" x2="800" y2="86" stroke="#dfe6ee"/><text x="40" y="90" text-anchor="end">8</text><line x1="48" y1="34" x2="800" y2="34" stroke="#dfe6ee"/><text x="40" y="38" text-anchor="end">10</text>
       
-        <rect x="53.962352941176476" y="96.4" width="14.15529411764706" height="145.6" rx="3" fill="#0078d4"><title>7 opened</title></rect>
-        <text x="61.040000000000006" y="90.4" text-anchor="middle" class="bar-value">7</text>
-        <rect x="72.11764705882354" y="179.6" width="14.15529411764706" height="62.4" rx="3" fill="#107c10"><title>3 completed</title></rect>
-        <text x="79.19529411764707" y="173.6" text-anchor="middle" class="bar-value">3</text>
-        <text x="70.11764705882354" y="270" text-anchor="middle">Aug 3</text>
-        <rect x="98.19764705882352" y="75.6" width="14.15529411764706" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
-        <text x="105.27529411764705" y="69.6" text-anchor="middle" class="bar-value">8</text>
-        <rect x="116.35294117647058" y="242" width="14.15529411764706" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
-        <text x="123.43058823529411" y="236" text-anchor="middle" class="bar-value">0</text>
-        <text x="114.35294117647058" y="270" text-anchor="middle">Aug 10</text>
-        <rect x="142.4329411764706" y="75.6" width="14.15529411764706" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
-        <text x="149.5105882352941" y="69.6" text-anchor="middle" class="bar-value">8</text>
-        <rect x="160.58823529411765" y="179.6" width="14.15529411764706" height="62.4" rx="3" fill="#107c10"><title>3 completed</title></rect>
-        <text x="167.6658823529412" y="173.6" text-anchor="middle" class="bar-value">3</text>
-        <text x="158.58823529411765" y="270" text-anchor="middle">Aug 17</text>
-        <rect x="186.66823529411764" y="34" width="14.15529411764706" height="208" rx="3" fill="#0078d4"><title>10 opened</title></rect>
-        <text x="193.74588235294118" y="28" text-anchor="middle" class="bar-value">10</text>
-        <rect x="204.8235294117647" y="138" width="14.15529411764706" height="104" rx="3" fill="#107c10"><title>5 completed</title></rect>
-        <text x="211.9011764705882" y="132" text-anchor="middle" class="bar-value">5</text>
-        <text x="202.8235294117647" y="270" text-anchor="middle">Aug 24</text>
-        <rect x="230.9035294117647" y="158.8" width="14.15529411764706" height="83.2" rx="3" fill="#0078d4"><title>4 opened</title></rect>
-        <text x="237.98117647058825" y="152.8" text-anchor="middle" class="bar-value">4</text>
-        <rect x="249.05882352941177" y="179.6" width="14.15529411764706" height="62.4" rx="3" fill="#107c10"><title>3 completed</title></rect>
-        <text x="256.1364705882353" y="173.6" text-anchor="middle" class="bar-value">3</text>
-        <text x="247.05882352941177" y="270" text-anchor="middle">Aug 31</text>
-        <rect x="275.13882352941175" y="242" width="14.15529411764706" height="0" rx="3" fill="#0078d4"><title>0 opened</title></rect>
-        <text x="282.2164705882353" y="236" text-anchor="middle" class="bar-value">0</text>
-        <rect x="293.29411764705884" y="242" width="14.15529411764706" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
-        <text x="300.37176470588236" y="236" text-anchor="middle" class="bar-value">0</text>
-        <text x="291.29411764705884" y="270" text-anchor="middle">Sep 7</text>
-        <rect x="319.3741176470588" y="75.6" width="14.15529411764706" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
-        <text x="326.45176470588234" y="69.6" text-anchor="middle" class="bar-value">8</text>
-        <rect x="337.52941176470586" y="117.2" width="14.15529411764706" height="124.8" rx="3" fill="#107c10"><title>6 completed</title></rect>
-        <text x="344.60705882352937" y="111.2" text-anchor="middle" class="bar-value">6</text>
-        <text x="335.52941176470586" y="270" text-anchor="middle">Sep 14</text>
-        <rect x="363.6094117647059" y="138" width="14.15529411764706" height="104" rx="3" fill="#0078d4"><title>5 opened</title></rect>
-        <text x="370.6870588235294" y="132" text-anchor="middle" class="bar-value">5</text>
-        <rect x="381.7647058823529" y="221.2" width="14.15529411764706" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
-        <text x="388.84235294117644" y="215.2" text-anchor="middle" class="bar-value">1</text>
-        <text x="379.7647058823529" y="270" text-anchor="middle">Sep 21</text>
-        <rect x="407.84470588235297" y="138" width="14.15529411764706" height="104" rx="3" fill="#0078d4"><title>5 opened</title></rect>
-        <text x="414.9223529411765" y="132" text-anchor="middle" class="bar-value">5</text>
-        <rect x="426" y="221.2" width="14.15529411764706" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
-        <text x="433.0776470588235" y="215.2" text-anchor="middle" class="bar-value">1</text>
-        <text x="424" y="270" text-anchor="middle">Sep 28</text>
-        <rect x="452.08000000000004" y="138" width="14.15529411764706" height="104" rx="3" fill="#0078d4"><title>5 opened</title></rect>
-        <text x="459.15764705882356" y="132" text-anchor="middle" class="bar-value">5</text>
-        <rect x="470.2352941176471" y="221.2" width="14.15529411764706" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
-        <text x="477.3129411764706" y="215.2" text-anchor="middle" class="bar-value">1</text>
-        <text x="468.2352941176471" y="270" text-anchor="middle">Oct 5</text>
-        <rect x="496.3152941176471" y="117.2" width="14.15529411764706" height="124.8" rx="3" fill="#0078d4"><title>6 opened</title></rect>
-        <text x="503.39294117647063" y="111.2" text-anchor="middle" class="bar-value">6</text>
-        <rect x="514.4705882352941" y="200.4" width="14.15529411764706" height="41.6" rx="3" fill="#107c10"><title>2 completed</title></rect>
-        <text x="521.5482352941177" y="194.4" text-anchor="middle" class="bar-value">2</text>
-        <text x="512.4705882352941" y="270" text-anchor="middle">Oct 12</text>
-        <rect x="540.5505882352941" y="179.6" width="14.15529411764706" height="62.4" rx="3" fill="#0078d4"><title>3 opened</title></rect>
-        <text x="547.6282352941175" y="173.6" text-anchor="middle" class="bar-value">3</text>
-        <rect x="558.7058823529411" y="179.6" width="14.15529411764706" height="62.4" rx="3" fill="#107c10"><title>3 completed</title></rect>
-        <text x="565.7835294117647" y="173.6" text-anchor="middle" class="bar-value">3</text>
-        <text x="556.7058823529411" y="270" text-anchor="middle">Oct 19</text>
-        <rect x="584.7858823529411" y="75.6" width="14.15529411764706" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
-        <text x="591.8635294117646" y="69.6" text-anchor="middle" class="bar-value">8</text>
-        <rect x="602.9411764705882" y="221.2" width="14.15529411764706" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
-        <text x="610.0188235294117" y="215.2" text-anchor="middle" class="bar-value">1</text>
-        <text x="600.9411764705882" y="270" text-anchor="middle">Oct 26</text>
-        <rect x="629.0211764705882" y="179.6" width="14.15529411764706" height="62.4" rx="3" fill="#0078d4"><title>3 opened</title></rect>
-        <text x="636.0988235294117" y="173.6" text-anchor="middle" class="bar-value">3</text>
-        <rect x="647.1764705882352" y="200.4" width="14.15529411764706" height="41.6" rx="3" fill="#107c10"><title>2 completed</title></rect>
-        <text x="654.2541176470588" y="194.4" text-anchor="middle" class="bar-value">2</text>
-        <text x="645.1764705882352" y="270" text-anchor="middle">Nov 2</text>
-        <rect x="673.2564705882353" y="179.6" width="14.15529411764706" height="62.4" rx="3" fill="#0078d4"><title>3 opened</title></rect>
-        <text x="680.3341176470587" y="173.6" text-anchor="middle" class="bar-value">3</text>
-        <rect x="691.4117647058823" y="200.4" width="14.15529411764706" height="41.6" rx="3" fill="#107c10"><title>2 completed</title></rect>
-        <text x="698.4894117647059" y="194.4" text-anchor="middle" class="bar-value">2</text>
-        <text x="689.4117647058823" y="270" text-anchor="middle">Nov 9</text>
-        <rect x="717.4917647058824" y="158.8" width="14.15529411764706" height="83.2" rx="3" fill="#0078d4"><title>4 opened</title></rect>
-        <text x="724.5694117647058" y="152.8" text-anchor="middle" class="bar-value">4</text>
-        <rect x="735.6470588235294" y="158.8" width="14.15529411764706" height="83.2" rx="3" fill="#107c10"><title>4 completed</title></rect>
-        <text x="742.724705882353" y="152.8" text-anchor="middle" class="bar-value">4</text>
-        <text x="733.6470588235294" y="270" text-anchor="middle">Nov 16</text>
-        <rect x="761.7270588235294" y="138" width="14.15529411764706" height="104" rx="3" fill="#0078d4"><title>5 opened</title></rect>
-        <text x="768.8047058823529" y="132" text-anchor="middle" class="bar-value">5</text>
-        <rect x="779.8823529411765" y="221.2" width="14.15529411764706" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
-        <text x="786.96" y="215.2" text-anchor="middle" class="bar-value">1</text>
-        <text x="777.8823529411765" y="270" text-anchor="middle">Nov 23</text>
+        <rect x="53.519999999999996" y="96.4" width="13.36888888888889" height="145.6" rx="3" fill="#0078d4"><title>7 opened</title></rect>
+        <text x="60.20444444444444" y="90.4" text-anchor="middle" class="bar-value">7</text>
+        <rect x="70.88888888888889" y="179.6" width="13.36888888888889" height="62.4" rx="3" fill="#107c10"><title>3 completed</title></rect>
+        <text x="77.57333333333332" y="173.6" text-anchor="middle" class="bar-value">3</text>
+        <text x="68.88888888888889" y="270" text-anchor="middle">Aug 3</text>
+        <rect x="95.29777777777777" y="75.6" width="13.36888888888889" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
+        <text x="101.98222222222222" y="69.6" text-anchor="middle" class="bar-value">8</text>
+        <rect x="112.66666666666666" y="242" width="13.36888888888889" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
+        <text x="119.3511111111111" y="236" text-anchor="middle" class="bar-value">0</text>
+        <text x="110.66666666666666" y="270" text-anchor="middle">Aug 10</text>
+        <rect x="137.07555555555552" y="75.6" width="13.36888888888889" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
+        <text x="143.76" y="69.6" text-anchor="middle" class="bar-value">8</text>
+        <rect x="154.44444444444443" y="179.6" width="13.36888888888889" height="62.4" rx="3" fill="#107c10"><title>3 completed</title></rect>
+        <text x="161.12888888888887" y="173.6" text-anchor="middle" class="bar-value">3</text>
+        <text x="152.44444444444443" y="270" text-anchor="middle">Aug 17</text>
+        <rect x="178.85333333333335" y="34" width="13.36888888888889" height="208" rx="3" fill="#0078d4"><title>10 opened</title></rect>
+        <text x="185.5377777777778" y="28" text-anchor="middle" class="bar-value">10</text>
+        <rect x="196.22222222222223" y="138" width="13.36888888888889" height="104" rx="3" fill="#107c10"><title>5 completed</title></rect>
+        <text x="202.90666666666667" y="132" text-anchor="middle" class="bar-value">5</text>
+        <text x="194.22222222222223" y="270" text-anchor="middle">Aug 24</text>
+        <rect x="220.63111111111112" y="158.8" width="13.36888888888889" height="83.2" rx="3" fill="#0078d4"><title>4 opened</title></rect>
+        <text x="227.31555555555556" y="152.8" text-anchor="middle" class="bar-value">4</text>
+        <rect x="238" y="179.6" width="13.36888888888889" height="62.4" rx="3" fill="#107c10"><title>3 completed</title></rect>
+        <text x="244.68444444444444" y="173.6" text-anchor="middle" class="bar-value">3</text>
+        <text x="236" y="270" text-anchor="middle">Aug 31</text>
+        <rect x="262.40888888888895" y="242" width="13.36888888888889" height="0" rx="3" fill="#0078d4"><title>0 opened</title></rect>
+        <text x="269.09333333333336" y="236" text-anchor="middle" class="bar-value">0</text>
+        <rect x="279.7777777777778" y="242" width="13.36888888888889" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
+        <text x="286.4622222222223" y="236" text-anchor="middle" class="bar-value">0</text>
+        <text x="277.7777777777778" y="270" text-anchor="middle">Sep 7</text>
+        <rect x="304.1866666666667" y="75.6" width="13.36888888888889" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
+        <text x="310.87111111111113" y="69.6" text-anchor="middle" class="bar-value">8</text>
+        <rect x="321.5555555555556" y="117.2" width="13.36888888888889" height="124.8" rx="3" fill="#107c10"><title>6 completed</title></rect>
+        <text x="328.24000000000007" y="111.2" text-anchor="middle" class="bar-value">6</text>
+        <text x="319.5555555555556" y="270" text-anchor="middle">Sep 14</text>
+        <rect x="345.9644444444445" y="138" width="13.36888888888889" height="104" rx="3" fill="#0078d4"><title>5 opened</title></rect>
+        <text x="352.6488888888889" y="132" text-anchor="middle" class="bar-value">5</text>
+        <rect x="363.33333333333337" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
+        <text x="370.01777777777784" y="215.2" text-anchor="middle" class="bar-value">1</text>
+        <text x="361.33333333333337" y="270" text-anchor="middle">Sep 21</text>
+        <rect x="387.74222222222227" y="138" width="13.36888888888889" height="104" rx="3" fill="#0078d4"><title>5 opened</title></rect>
+        <text x="394.4266666666667" y="132" text-anchor="middle" class="bar-value">5</text>
+        <rect x="405.11111111111114" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
+        <text x="411.7955555555556" y="215.2" text-anchor="middle" class="bar-value">1</text>
+        <text x="403.11111111111114" y="270" text-anchor="middle">Sep 28</text>
+        <rect x="429.52000000000004" y="158.8" width="13.36888888888889" height="83.2" rx="3" fill="#0078d4"><title>4 opened</title></rect>
+        <text x="436.20444444444445" y="152.8" text-anchor="middle" class="bar-value">4</text>
+        <rect x="446.8888888888889" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
+        <text x="453.5733333333334" y="215.2" text-anchor="middle" class="bar-value">1</text>
+        <text x="444.8888888888889" y="270" text-anchor="middle">Oct 5</text>
+        <rect x="471.2977777777778" y="117.2" width="13.36888888888889" height="124.8" rx="3" fill="#0078d4"><title>6 opened</title></rect>
+        <text x="477.9822222222222" y="111.2" text-anchor="middle" class="bar-value">6</text>
+        <rect x="488.6666666666667" y="200.4" width="13.36888888888889" height="41.6" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="495.35111111111115" y="194.4" text-anchor="middle" class="bar-value">2</text>
+        <text x="486.6666666666667" y="270" text-anchor="middle">Oct 12</text>
+        <rect x="513.0755555555555" y="179.6" width="13.36888888888889" height="62.4" rx="3" fill="#0078d4"><title>3 opened</title></rect>
+        <text x="519.76" y="173.6" text-anchor="middle" class="bar-value">3</text>
+        <rect x="530.4444444444445" y="179.6" width="13.36888888888889" height="62.4" rx="3" fill="#107c10"><title>3 completed</title></rect>
+        <text x="537.1288888888889" y="173.6" text-anchor="middle" class="bar-value">3</text>
+        <text x="528.4444444444445" y="270" text-anchor="middle">Oct 19</text>
+        <rect x="554.8533333333334" y="75.6" width="13.36888888888889" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
+        <text x="561.5377777777778" y="69.6" text-anchor="middle" class="bar-value">8</text>
+        <rect x="572.2222222222223" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
+        <text x="578.9066666666668" y="215.2" text-anchor="middle" class="bar-value">1</text>
+        <text x="570.2222222222223" y="270" text-anchor="middle">Oct 26</text>
+        <rect x="596.6311111111111" y="179.6" width="13.36888888888889" height="62.4" rx="3" fill="#0078d4"><title>3 opened</title></rect>
+        <text x="603.3155555555555" y="173.6" text-anchor="middle" class="bar-value">3</text>
+        <rect x="614" y="200.4" width="13.36888888888889" height="41.6" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="620.6844444444445" y="194.4" text-anchor="middle" class="bar-value">2</text>
+        <text x="612" y="270" text-anchor="middle">Nov 2</text>
+        <rect x="638.4088888888889" y="179.6" width="13.36888888888889" height="62.4" rx="3" fill="#0078d4"><title>3 opened</title></rect>
+        <text x="645.0933333333334" y="173.6" text-anchor="middle" class="bar-value">3</text>
+        <rect x="655.7777777777778" y="200.4" width="13.36888888888889" height="41.6" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="662.4622222222223" y="194.4" text-anchor="middle" class="bar-value">2</text>
+        <text x="653.7777777777778" y="270" text-anchor="middle">Nov 9</text>
+        <rect x="680.1866666666666" y="158.8" width="13.36888888888889" height="83.2" rx="3" fill="#0078d4"><title>4 opened</title></rect>
+        <text x="686.8711111111111" y="152.8" text-anchor="middle" class="bar-value">4</text>
+        <rect x="697.5555555555555" y="158.8" width="13.36888888888889" height="83.2" rx="3" fill="#107c10"><title>4 completed</title></rect>
+        <text x="704.24" y="152.8" text-anchor="middle" class="bar-value">4</text>
+        <text x="695.5555555555555" y="270" text-anchor="middle">Nov 16</text>
+        <rect x="721.9644444444444" y="138" width="13.36888888888889" height="104" rx="3" fill="#0078d4"><title>5 opened</title></rect>
+        <text x="728.6488888888889" y="132" text-anchor="middle" class="bar-value">5</text>
+        <rect x="739.3333333333334" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
+        <text x="746.0177777777778" y="215.2" text-anchor="middle" class="bar-value">1</text>
+        <text x="737.3333333333334" y="270" text-anchor="middle">Nov 23</text>
+        <rect x="763.7422222222223" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#0078d4"><title>1 opened</title></rect>
+        <text x="770.4266666666667" y="215.2" text-anchor="middle" class="bar-value">1</text>
+        <rect x="781.1111111111112" y="242" width="13.36888888888889" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
+        <text x="787.7955555555557" y="236" text-anchor="middle" class="bar-value">0</text>
+        <text x="779.1111111111112" y="270" text-anchor="middle">Nov 30</text>
       <g class="legend"><rect x="48" y="286" width="12" height="12" fill="#0078d4"/><text x="66" y="296">Opened that week</text><rect x="188" y="286" width="12" height="12" fill="#107c10"/><text x="206" y="296">Completed that week</text></g>
     </svg>
   </figure>
@@ -433,25 +443,25 @@
       <thead><tr><th>Workflow component</th><th class="number">Runs</th><th class="number">Successful</th><th class="number">Operational success</th><th class="number">Skipped</th><th class="number">P50 duration</th></tr></thead>
       <tbody><tr>
       <td>analyze</td>
-      <td class="number">3074</td>
-      <td class="number">2931</td>
+      <td class="number">3094</td>
+      <td class="number">2951</td>
       <td class="number">95.4%</td>
       <td class="number">0</td>
       <td class="number">3.0 minutes</td>
     </tr><tr>
       <td>setStatus</td>
-      <td class="number">2930</td>
-      <td class="number">2856</td>
+      <td class="number">2950</td>
+      <td class="number">2875</td>
       <td class="number">97.5%</td>
       <td class="number">0</td>
       <td class="number">26 seconds</td>
     </tr><tr>
       <td>validateLabels</td>
-      <td class="number">8527</td>
+      <td class="number">8637</td>
       <td class="number">4602</td>
       <td class="number">92.4%</td>
-      <td class="number">3549</td>
-      <td class="number">19 seconds</td>
+      <td class="number">3659</td>
+      <td class="number">18 seconds</td>
     </tr></tbody>
     </table>
     <p><strong>Proposed target:</strong> 90% of new review cycles complete within five days, no unauthorized approval, and every reset produces an inspectable explanation.</p>
