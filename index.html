@@ -105,8 +105,8 @@
     <h1>Azure SDK Automation: Process Impact Review</h1>
     <div class="subtle">Aggregate report covering data-plane review routing, protected-label enforcement, and package-name approval.</div>
     <div class="report-meta">
-      <span><strong>Evidence through:</strong> Dec 2, 2026</span>
-      <span><strong>Refreshed:</strong> <time datetime="2026-12-02T13:06:36.261Z">2026-12-02T13:06:36.261Z</time></span>
+      <span><strong>Evidence through:</strong> Dec 3, 2026</span>
+      <span><strong>Refreshed:</strong> <time datetime="2026-12-03T17:18:39.391Z">2026-12-03T17:18:39.391Z</time></span>
       <span><strong>Source:</strong> Azure/azure-rest-api-specs workflow and PR history</span>
       <span><strong>Status:</strong> Ongoing measurement</span>
     </div>
@@ -125,9 +125,9 @@
       <p>6,977 succeeded (98.8% of success/failure outcomes).</p>
     </section>
     <section class="card">
-      <div class="metric">92</div>
+      <div class="metric">98</div>
       <div class="label">new package-name review cycles after activation</div>
-      <p>38 completed; 11 still open.</p>
+      <p>45 completed; 9 still open.</p>
     </section>
   </div>
   <div class="story-callout"><strong>Current assessment:</strong> automation has materially reduced reviewer-routing delay and established measurable controls for approval integrity. End-to-end reviewer effort remains under evaluation through lifecycle metrics and reviewer feedback.</div>
@@ -153,7 +153,7 @@
       </div>
     </div>
     <p class="good">The typical completed routing wait moved from 15.8 hours to 5 seconds.</p>
-    <p><strong>End-to-end review:</strong> 17 of 47 treatment requests reached signoff. 5 remain open; the oldest has been open 56.9 days.</p>
+    <p><strong>End-to-end review:</strong> 17 of 47 treatment requests reached signoff. 5 remain open; the oldest has been open 58.0 days.</p>
     <div class="split">
       <div>
         <h3>Treatment funnel</h3>
@@ -279,30 +279,30 @@
     <p>How reliably does automation enforce approval policy, and can the legacy baseline survive the move into the Automation App?</p>
     <div class="grid">
       <div class="period"><div class="metric">98.8%</div><div>legacy operational success</div><p>6977 succeeded and 86 failed. Skipped or cancelled runs are not silently treated as failures.</p></div>
-      <div class="period"><div class="metric">1101</div><div>protected-label applications</div><p>Evaluated against the configuration active at each event time.</p></div>
-      <div class="period"><div class="metric">113</div><div>unauthorized attempts reversed</div><p>Across 66 pull requests.</p></div>
+      <div class="period"><div class="metric">1153</div><div>protected-label applications</div><p>Evaluated against the configuration active at each event time.</p></div>
+      <div class="period"><div class="metric">115</div><div>unauthorized attempts reversed</div><p>Across 68 pull requests.</p></div>
       <div class="period"><div class="metric">22</div><div>configuration revisions retained</div><p>Workflow first committed Jul 20, 2026.</p></div>
     </div>
     <div class="headline-stat">
-      <div class="big">113<small>unauthorized bypass attempts caught</small></div>
-      <div class="big">89.4%<small>of affected PRs later merged after correction</small></div>
+      <div class="big">115<small>unauthorized bypass attempts caught</small></div>
+      <div class="big">86.8%<small>of affected PRs later merged after correction</small></div>
     </div>
     <div class="split">
       <div>
         <h3>Unauthorized protected-label events by policy</h3>
-        <div class="backlog"><div class="backlog-row"><span>package-name approval labels</span><div class="track"><div class="fill" style="width:20.37037037037037%"></div></div><strong>11</strong></div><div class="backlog-row"><span>data-plane-review-signoff label</span><div class="track"><div class="fill" style="width:12.962962962962962%"></div></div><strong>7</strong></div><div class="backlog-row"><span>Skip-ReleasePlan-Automation label</span><div class="track"><div class="fill" style="width:27.77777777777778%"></div></div><strong>15</strong></div><div class="backlog-row"><span>breaking-change approval labels</span><div class="track"><div class="fill" style="width:48.148148148148145%"></div></div><strong>26</strong></div><div class="backlog-row"><span>other protected labels</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>54</strong></div></div>
+        <div class="backlog"><div class="backlog-row"><span>package-name approval labels</span><div class="track"><div class="fill" style="width:20%"></div></div><strong>11</strong></div><div class="backlog-row"><span>data-plane-review-signoff label</span><div class="track"><div class="fill" style="width:12.727272727272727%"></div></div><strong>7</strong></div><div class="backlog-row"><span>Skip-ReleasePlan-Automation label</span><div class="track"><div class="fill" style="width:27.27272727272727%"></div></div><strong>15</strong></div><div class="backlog-row"><span>breaking-change approval labels</span><div class="track"><div class="fill" style="width:49.09090909090909%"></div></div><strong>27</strong></div><div class="backlog-row"><span>other protected labels</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>55</strong></div></div>
       </div>
       <div>
         <h3>PR outcome after correction</h3>
-        <div class="backlog"><div class="backlog-row"><span>later merged</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>59</strong></div><div class="backlog-row"><span>closed unmerged</span><div class="track"><div class="fill" style="width:10.16949152542373%"></div></div><strong>6</strong></div><div class="backlog-row"><span>still open</span><div class="track"><div class="fill" style="width:1.694915254237288%"></div></div><strong>1</strong></div></div>
+        <div class="backlog"><div class="backlog-row"><span>later merged</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>59</strong></div><div class="backlog-row"><span>closed unmerged</span><div class="track"><div class="fill" style="width:10.16949152542373%"></div></div><strong>6</strong></div><div class="backlog-row"><span>still open</span><div class="track"><div class="fill" style="width:5.084745762711865%"></div></div><strong>3</strong></div></div>
       </div>
     </div>
     <h3>Flagged attempts, month over month</h3>
     <p class="subtle">Every entry below was an unauthorized protected-label state that automation detected and reversed.</p>
-    <div class="backlog"><div class="backlog-row"><span>Jul 26</span><div class="track"><div class="fill" style="width:2.1739130434782608%"></div></div><strong>1</strong></div><div class="backlog-row"><span>Aug 26</span><div class="track"><div class="fill" style="width:8.695652173913043%"></div></div><strong>4</strong></div><div class="backlog-row"><span>Sep 26</span><div class="track"><div class="fill" style="width:36.95652173913043%"></div></div><strong>17</strong></div><div class="backlog-row"><span>Oct 26</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>46</strong></div><div class="backlog-row"><span>Nov 26</span><div class="track"><div class="fill" style="width:97.82608695652173%"></div></div><strong>45</strong></div></div>
+    <div class="backlog"><div class="backlog-row"><span>Jul 26</span><div class="track"><div class="fill" style="width:2.127659574468085%"></div></div><strong>1</strong></div><div class="backlog-row"><span>Aug 26</span><div class="track"><div class="fill" style="width:8.51063829787234%"></div></div><strong>4</strong></div><div class="backlog-row"><span>Sep 26</span><div class="track"><div class="fill" style="width:36.17021276595745%"></div></div><strong>17</strong></div><div class="backlog-row"><span>Oct 26</span><div class="track"><div class="fill" style="width:97.87234042553192%"></div></div><strong>46</strong></div><div class="backlog-row"><span>Nov 26</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>47</strong></div></div>
     <div class="proved">
       <h4>Supported finding</h4>
-      <p>113 unauthorized protected-label attempts were detected and reversed across 66 PRs. 59 affected PRs later continued to merge after correction.</p>
+      <p>115 unauthorized protected-label attempts were detected and reversed across 68 PRs. 59 affected PRs later continued to merge after correction.</p>
     </div>
     <p><strong>Proposed target:</strong> at least 99.5% execution success, 100% reversal of observed unauthorized actions, and no unauthorized protected state at merge.</p>
   </section>
@@ -314,29 +314,29 @@
     <p>How much review demand enters the process, how quickly does it finish, and how much old work was already waiting when the current workflow set became active?</p>
     <div class="grid">
       <div class="period"><div class="metric">17</div><div>observed carryover reviews at activation</div><p>2 later completed; 0 remain open.</p></div>
-      <div class="period"><div class="metric">92</div><div>new reviews after activation</div><p>38 completed; 11 are actively open.</p></div>
+      <div class="period"><div class="metric">98</div><div>new reviews after activation</div><p>45 completed; 9 are actively open.</p></div>
       <div class="period"><div class="metric">1.9 days</div><div>new-review P50 to full approval</div><p>Open reviews are excluded from this percentile and remain in backlog.</p></div>
       <div class="period"><div class="metric">11</div><div>observed unauthorized corrections</div><p>Derived only from durable warning evidence.</p></div>
     </div>
     <h3>How quickly the new cohort reaches full approval</h3>
-    <div class="target-grid"><div class="target-card"><strong>15.2%</strong><span>completed within 1d</span><small>14 of 92 new reviews</small></div><div class="target-card"><strong>23.9%</strong><span>completed within 3d</span><small>22 of 92 new reviews</small></div><div class="target-card"><strong>26.1%</strong><span>completed within 5d</span><small>24 of 92 new reviews</small></div></div>
+    <div class="target-grid"><div class="target-card"><strong>18.4%</strong><span>completed within 1d</span><small>18 of 98 new reviews</small></div><div class="target-card"><strong>27.6%</strong><span>completed within 3d</span><small>27 of 98 new reviews</small></div><div class="target-card"><strong>29.6%</strong><span>completed within 5d</span><small>29 of 98 new reviews</small></div></div>
     <div class="split">
       <div>
         <h3>Open package-name backlog</h3>
-        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:20%"></div></div><strong>1</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:40%"></div></div><strong>2</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:60%"></div></div><strong>3</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>5</strong></div></div>
-        <p>11 new review cycles are on PRs that are still open. 5 have been open longer than 14 days.</p>
+        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:20%"></div></div><strong>1</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:60%"></div></div><strong>3</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>5</strong></div></div>
+        <p>9 new review cycles are on PRs that are still open. 5 have been open longer than 14 days.</p>
       </div>
       <div>
         <h3>Process funnel</h3>
         <div class="funnel"><div class="funnel-row">
-        <div class="funnel-label"><strong>92</strong><span>new review cycles</span></div>
+        <div class="funnel-label"><strong>98</strong><span>new review cycles</span></div>
         <div class="track"><div class="fill " style="width:100%"></div></div>
       </div><div class="funnel-row">
-        <div class="funnel-label"><strong>38</strong><span>fully approved</span></div>
-        <div class="track"><div class="fill complete" style="width:41.30434782608695%"></div></div>
+        <div class="funnel-label"><strong>45</strong><span>fully approved</span></div>
+        <div class="track"><div class="fill complete" style="width:45.91836734693878%"></div></div>
       </div><div class="funnel-row">
-        <div class="funnel-label"><strong>24</strong><span>approved within 5 days</span></div>
-        <div class="track"><div class="fill complete" style="width:26.08695652173913%"></div></div>
+        <div class="funnel-label"><strong>29</strong><span>approved within 5 days</span></div>
+        <div class="track"><div class="fill complete" style="width:29.591836734693878%"></div></div>
       </div></div>
       </div>
     </div>
@@ -391,8 +391,8 @@
         <rect x="405.11111111111114" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
         <text x="411.7955555555556" y="215.2" text-anchor="middle" class="bar-value">1</text>
         <text x="403.11111111111114" y="270" text-anchor="middle">Sep 28</text>
-        <rect x="429.52000000000004" y="158.8" width="13.36888888888889" height="83.2" rx="3" fill="#0078d4"><title>4 opened</title></rect>
-        <text x="436.20444444444445" y="152.8" text-anchor="middle" class="bar-value">4</text>
+        <rect x="429.52000000000004" y="138" width="13.36888888888889" height="104" rx="3" fill="#0078d4"><title>5 opened</title></rect>
+        <text x="436.20444444444445" y="132" text-anchor="middle" class="bar-value">5</text>
         <rect x="446.8888888888889" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
         <text x="453.5733333333334" y="215.2" text-anchor="middle" class="bar-value">1</text>
         <text x="444.8888888888889" y="270" text-anchor="middle">Oct 5</text>
@@ -431,10 +431,10 @@
         <rect x="739.3333333333334" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#107c10"><title>1 completed</title></rect>
         <text x="746.0177777777778" y="215.2" text-anchor="middle" class="bar-value">1</text>
         <text x="737.3333333333334" y="270" text-anchor="middle">Nov 23</text>
-        <rect x="763.7422222222223" y="221.2" width="13.36888888888889" height="20.8" rx="3" fill="#0078d4"><title>1 opened</title></rect>
-        <text x="770.4266666666667" y="215.2" text-anchor="middle" class="bar-value">1</text>
-        <rect x="781.1111111111112" y="242" width="13.36888888888889" height="0" rx="3" fill="#107c10"><title>0 completed</title></rect>
-        <text x="787.7955555555557" y="236" text-anchor="middle" class="bar-value">0</text>
+        <rect x="763.7422222222223" y="117.2" width="13.36888888888889" height="124.8" rx="3" fill="#0078d4"><title>6 opened</title></rect>
+        <text x="770.4266666666667" y="111.2" text-anchor="middle" class="bar-value">6</text>
+        <rect x="781.1111111111112" y="96.4" width="13.36888888888889" height="145.6" rx="3" fill="#107c10"><title>7 completed</title></rect>
+        <text x="787.7955555555557" y="90.4" text-anchor="middle" class="bar-value">7</text>
         <text x="779.1111111111112" y="270" text-anchor="middle">Nov 30</text>
       <g class="legend"><rect x="48" y="286" width="12" height="12" fill="#0078d4"/><text x="66" y="296">Opened that week</text><rect x="188" y="286" width="12" height="12" fill="#107c10"/><text x="206" y="296">Completed that week</text></g>
     </svg>
@@ -443,24 +443,24 @@
       <thead><tr><th>Workflow component</th><th class="number">Runs</th><th class="number">Successful</th><th class="number">Operational success</th><th class="number">Skipped</th><th class="number">P50 duration</th></tr></thead>
       <tbody><tr>
       <td>analyze</td>
-      <td class="number">3108</td>
-      <td class="number">2965</td>
+      <td class="number">3134</td>
+      <td class="number">2991</td>
       <td class="number">95.5%</td>
       <td class="number">0</td>
       <td class="number">3.0 minutes</td>
     </tr><tr>
       <td>setStatus</td>
-      <td class="number">2964</td>
-      <td class="number">2888</td>
-      <td class="number">97.4%</td>
+      <td class="number">2990</td>
+      <td class="number">2914</td>
+      <td class="number">97.5%</td>
       <td class="number">0</td>
       <td class="number">26 seconds</td>
     </tr><tr>
       <td>validateLabels</td>
-      <td class="number">8737</td>
-      <td class="number">4603</td>
-      <td class="number">92.4%</td>
-      <td class="number">3758</td>
+      <td class="number">8864</td>
+      <td class="number">4622</td>
+      <td class="number">92.5%</td>
+      <td class="number">3866</td>
       <td class="number">18 seconds</td>
     </tr></tbody>
     </table>
