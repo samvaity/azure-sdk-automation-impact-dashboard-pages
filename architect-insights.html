@@ -105,8 +105,8 @@
     <h1>Architect Interaction Patterns</h1>
     <div class="subtle">An evidence extension to the Azure SDK Automation impact dashboard.</div>
     <div class="report-meta">
-      <span><strong>Evidence through:</strong> Dec 3, 2026</span>
-      <span><strong>Refreshed:</strong> <time datetime="2026-12-03T17:18:39.391Z">2026-12-03T17:18:39.391Z</time></span>
+      <span><strong>Evidence through:</strong> Dec 4, 2026</span>
+      <span><strong>Refreshed:</strong> <time datetime="2026-12-04T22:30:40.819Z">2026-12-04T22:30:40.819Z</time></span>
       <span><strong>Period:</strong> Cumulative since Sep 22, 2026</span>
     </div>
   </div>
@@ -118,7 +118,7 @@
   <h2>Observed interaction summary</h2>
   <div class="grid">
     <section class="card">
-      <div class="metric">27</div>
+      <div class="metric">29</div>
       <div class="label">automation routing selections</div>
     </section>
     <section class="card">
@@ -126,7 +126,7 @@
       <div class="label">valid approvals applied</div>
     </section>
     <section class="card">
-      <div class="metric">3</div>
+      <div class="metric">5</div>
       <div class="label">open routing selections</div>
     </section>
   </div>
@@ -181,7 +181,13 @@
       <td class="number">14.2 days (n=1)</td>
     </tr><tr>
       <td><code>jeremymeng</code></td>
-      <td class="number">2</td>
+      <td class="number">3</td>
+      <td class="number">0</td>
+      <td class="number">0</td>
+      <td class="number">Unavailable (n=0)</td>
+    </tr><tr>
+      <td><code>tjprescott</code></td>
+      <td class="number">3</td>
       <td class="number">0</td>
       <td class="number">0</td>
       <td class="number">Unavailable (n=0)</td>
@@ -213,12 +219,6 @@
       <td><code>qiaozha</code></td>
       <td class="number">2</td>
       <td class="number">3</td>
-      <td class="number">0</td>
-      <td class="number">Unavailable (n=0)</td>
-    </tr><tr>
-      <td><code>tjprescott</code></td>
-      <td class="number">2</td>
-      <td class="number">0</td>
       <td class="number">0</td>
       <td class="number">Unavailable (n=0)</td>
     </tr><tr>
@@ -513,7 +513,7 @@
           </details><details class="architect-evidence" data-refresh-key="architect:jeremymeng">
             <summary data-refresh-key="summary:jeremymeng">
               <span><code>jeremymeng</code></span>
-              <span>2 automation selections · 0 GitHub approvals · 0 valid approval labels · 0 open selections</span>
+              <span>3 automation selections · 0 GitHub approvals · 0 valid approval labels · 1 open selections</span>
             </summary>
             <div class="evidence-content">
               <div class="table-scroll">
@@ -534,6 +534,51 @@
                 <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected jeremymeng</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
                 <td>MERGED</td>
                 <td class="number">23.2 hours</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48721" data-refresh-key="pr:jeremymeng:48721:2026-12-04T01:20:23Z" rel="noreferrer">#48721</a></td>
+                <td>Dec 4, 2026<br><small>Automation selected jeremymeng</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected jeremymeng</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>OPEN</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr></tbody>
+                </table>
+              </div>
+            </div>
+          </details><details class="architect-evidence" data-refresh-key="architect:tjprescott">
+            <summary data-refresh-key="summary:tjprescott">
+              <span><code>tjprescott</code></span>
+              <span>3 automation selections · 0 GitHub approvals · 0 valid approval labels · 1 open selections</span>
+            </summary>
+            <div class="evidence-content">
+              <div class="table-scroll">
+                <table class="evidence-table">
+                  <thead><tr><th>PR</th><th>Automation routing selection</th><th>Valid approval label</th><th>Routing context from timeline</th><th>State</th><th class="number">Request to valid approval</th><th>Counted evidence</th></tr></thead>
+                  <tbody><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47112" data-refresh-key="pr:tjprescott:47112:2026-10-07T21:57:43Z" rel="noreferrer">#47112</a></td>
+                <td>Oct 7, 2026<br><small>Automation selected tjprescott</small></td>
+                <td>Oct 7, 2026<br><small>Applied by heaths</small></td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected tjprescott</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>MERGED</td>
+                <td class="number">1.4 hours</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47694" data-refresh-key="pr:tjprescott:47694:2026-11-03T06:00:56Z" rel="noreferrer">#47694</a></td>
+                <td>Nov 3, 2026<br><small>Automation selected tjprescott</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected tjprescott</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>MERGED</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48586" data-refresh-key="pr:tjprescott:48586:2026-12-03T20:13:32Z" rel="noreferrer">#48586</a></td>
+                <td>Dec 3, 2026<br><small>Automation selected tjprescott</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected tjprescott</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>OPEN</td>
+                <td class="number">Unavailable</td>
                 <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
               </tr></tbody>
                 </table>
@@ -702,35 +747,6 @@
                 <td>No valid approval label observed</td>
                 <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected qiaozha</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
                 <td>OPEN</td>
-                <td class="number">Unavailable</td>
-                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
-              </tr></tbody>
-                </table>
-              </div>
-            </div>
-          </details><details class="architect-evidence" data-refresh-key="architect:tjprescott">
-            <summary data-refresh-key="summary:tjprescott">
-              <span><code>tjprescott</code></span>
-              <span>2 automation selections · 0 GitHub approvals · 0 valid approval labels · 0 open selections</span>
-            </summary>
-            <div class="evidence-content">
-              <div class="table-scroll">
-                <table class="evidence-table">
-                  <thead><tr><th>PR</th><th>Automation routing selection</th><th>Valid approval label</th><th>Routing context from timeline</th><th>State</th><th class="number">Request to valid approval</th><th>Counted evidence</th></tr></thead>
-                  <tbody><tr>
-                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47112" data-refresh-key="pr:tjprescott:47112:2026-10-07T21:57:43Z" rel="noreferrer">#47112</a></td>
-                <td>Oct 7, 2026<br><small>Automation selected tjprescott</small></td>
-                <td>Oct 7, 2026<br><small>Applied by heaths</small></td>
-                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected tjprescott</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
-                <td>MERGED</td>
-                <td class="number">1.4 hours</td>
-                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
-              </tr><tr>
-                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47694" data-refresh-key="pr:tjprescott:47694:2026-11-03T06:00:56Z" rel="noreferrer">#47694</a></td>
-                <td>Nov 3, 2026<br><small>Automation selected tjprescott</small></td>
-                <td>No valid approval label observed</td>
-                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected tjprescott</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
-                <td>MERGED</td>
                 <td class="number">Unavailable</td>
                 <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
               </tr></tbody>
