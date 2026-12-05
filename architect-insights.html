@@ -105,8 +105,8 @@
     <h1>Architect Interaction Patterns</h1>
     <div class="subtle">An evidence extension to the Azure SDK Automation impact dashboard.</div>
     <div class="report-meta">
-      <span><strong>Evidence through:</strong> Dec 4, 2026</span>
-      <span><strong>Refreshed:</strong> <time datetime="2026-12-04T22:30:40.819Z">2026-12-04T22:30:40.819Z</time></span>
+      <span><strong>Evidence through:</strong> Dec 5, 2026</span>
+      <span><strong>Refreshed:</strong> <time datetime="2026-12-05T22:19:10.455Z">2026-12-05T22:19:10.455Z</time></span>
       <span><strong>Period:</strong> Cumulative since Sep 22, 2026</span>
     </div>
   </div>
@@ -118,7 +118,7 @@
   <h2>Observed interaction summary</h2>
   <div class="grid">
     <section class="card">
-      <div class="metric">29</div>
+      <div class="metric">30</div>
       <div class="label">automation routing selections</div>
     </section>
     <section class="card">
@@ -126,7 +126,7 @@
       <div class="label">valid approvals applied</div>
     </section>
     <section class="card">
-      <div class="metric">5</div>
+      <div class="metric">6</div>
       <div class="label">open routing selections</div>
     </section>
   </div>
@@ -186,6 +186,12 @@
       <td class="number">0</td>
       <td class="number">Unavailable (n=0)</td>
     </tr><tr>
+      <td><code>LarryOsterman</code></td>
+      <td class="number">3</td>
+      <td class="number">0</td>
+      <td class="number">0</td>
+      <td class="number">Unavailable (n=0)</td>
+    </tr><tr>
       <td><code>tjprescott</code></td>
       <td class="number">3</td>
       <td class="number">0</td>
@@ -193,12 +199,6 @@
       <td class="number">Unavailable (n=0)</td>
     </tr><tr>
       <td><code>JonathanGiles</code></td>
-      <td class="number">2</td>
-      <td class="number">0</td>
-      <td class="number">0</td>
-      <td class="number">Unavailable (n=0)</td>
-    </tr><tr>
-      <td><code>LarryOsterman</code></td>
       <td class="number">2</td>
       <td class="number">0</td>
       <td class="number">0</td>
@@ -547,6 +547,43 @@
                 </table>
               </div>
             </div>
+          </details><details class="architect-evidence" data-refresh-key="architect:LarryOsterman">
+            <summary data-refresh-key="summary:LarryOsterman">
+              <span><code>LarryOsterman</code></span>
+              <span>3 automation selections · 0 GitHub approvals · 0 valid approval labels · 2 open selections</span>
+            </summary>
+            <div class="evidence-content">
+              <div class="table-scroll">
+                <table class="evidence-table">
+                  <thead><tr><th>PR</th><th>Automation routing selection</th><th>Valid approval label</th><th>Routing context from timeline</th><th>State</th><th class="number">Request to valid approval</th><th>Counted evidence</th></tr></thead>
+                  <tbody><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47166" data-refresh-key="pr:LarryOsterman:47166:2026-10-09T20:54:18Z" rel="noreferrer">#47166</a></td>
+                <td>Oct 9, 2026<br><small>Automation selected LarryOsterman</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected LarryOsterman</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>CLOSED</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48106" data-refresh-key="pr:LarryOsterman:48106:2026-11-10T18:13:28Z" rel="noreferrer">#48106</a></td>
+                <td>Nov 10, 2026<br><small>Automation selected LarryOsterman</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected LarryOsterman</span><span class="evidence-badge verified">Verified: PR requested team azure-sdk-write-contentsafety</span><span class="evidence-badge verified">Verified: PR requested team azure-rest-api-specs-maintainers</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>OPEN</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48744" data-refresh-key="pr:LarryOsterman:48744:2026-12-04T22:58:19Z" rel="noreferrer">#48744</a></td>
+                <td>Dec 4, 2026<br><small>Automation selected LarryOsterman</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected LarryOsterman</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>OPEN</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr></tbody>
+                </table>
+              </div>
+            </div>
           </details><details class="architect-evidence" data-refresh-key="architect:tjprescott">
             <summary data-refresh-key="summary:tjprescott">
               <span><code>tjprescott</code></span>
@@ -608,35 +645,6 @@
                 <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected JonathanGiles</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
                 <td>MERGED</td>
                 <td class="number">6.3 days</td>
-                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
-              </tr></tbody>
-                </table>
-              </div>
-            </div>
-          </details><details class="architect-evidence" data-refresh-key="architect:LarryOsterman">
-            <summary data-refresh-key="summary:LarryOsterman">
-              <span><code>LarryOsterman</code></span>
-              <span>2 automation selections · 0 GitHub approvals · 0 valid approval labels · 1 open selections</span>
-            </summary>
-            <div class="evidence-content">
-              <div class="table-scroll">
-                <table class="evidence-table">
-                  <thead><tr><th>PR</th><th>Automation routing selection</th><th>Valid approval label</th><th>Routing context from timeline</th><th>State</th><th class="number">Request to valid approval</th><th>Counted evidence</th></tr></thead>
-                  <tbody><tr>
-                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47166" data-refresh-key="pr:LarryOsterman:47166:2026-10-09T20:54:18Z" rel="noreferrer">#47166</a></td>
-                <td>Oct 9, 2026<br><small>Automation selected LarryOsterman</small></td>
-                <td>No valid approval label observed</td>
-                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected LarryOsterman</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
-                <td>CLOSED</td>
-                <td class="number">Unavailable</td>
-                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
-              </tr><tr>
-                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48106" data-refresh-key="pr:LarryOsterman:48106:2026-11-10T18:13:28Z" rel="noreferrer">#48106</a></td>
-                <td>Nov 10, 2026<br><small>Automation selected LarryOsterman</small></td>
-                <td>No valid approval label observed</td>
-                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected LarryOsterman</span><span class="evidence-badge verified">Verified: PR requested team azure-sdk-write-contentsafety</span><span class="evidence-badge verified">Verified: PR requested team azure-rest-api-specs-maintainers</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
-                <td>OPEN</td>
-                <td class="number">Unavailable</td>
                 <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
               </tr></tbody>
                 </table>
