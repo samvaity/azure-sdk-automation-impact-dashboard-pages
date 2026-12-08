@@ -8,69 +8,168 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <title>Azure SDK Architect Interaction Patterns</title>
   <style>
-    :root { color-scheme: light; font-family: "Segoe UI", system-ui, Arial, sans-serif; }
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      --ink: #172033;
+      --muted: #536174;
+      --line: #d8e0ea;
+      --surface: #ffffff;
+      --surface-subtle: #f5f7fa;
+      --canvas: #edf2f7;
+      --azure: #0067b8;
+      --azure-dark: #004578;
+      --azure-soft: #e8f3fc;
+      --success: #107c10;
+      --success-soft: #edf7ed;
+      --warning: #8a5700;
+      --warning-soft: #fff6db;
+      --danger: #a4262c;
+      --shadow: 0 10px 30px rgb(23 32 51 / 8%);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #eef2f8; color: #17202a; }
-    main { max-width: 1180px; margin: 0 auto; padding: 32px; }
-    .hero { background: linear-gradient(135deg, #0a3d75 0%, #0078d4 100%); color: #fff; border-radius: 16px; padding: 32px 36px; margin-bottom: 24px; box-shadow: 0 8px 24px #0a3d7533; }
-    .hero h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.01em; }
-    .hero .subtle { color: #dceaff; }
-    .report-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #ffffff44; font-size: 13px; color: #dceaff; }
-    .activation-line { color: #536779; font-size: 13px; margin: -4px 0 18px; }
-    .banner { background: #fff4ce; border-left: 5px solid #ffb900; padding: 14px 18px; margin: 22px 0; border-radius: 0 8px 8px 0; }
-    h2 { margin-top: 42px; border-bottom: 1px solid #d8e1eb; padding-bottom: 8px; color: #0a3d75; }
-    h3 { margin-top: 0; }
-    p { line-height: 1.5; }
-    .subtle { color: #536779; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 16px; }
-    .card, .story { background: white; border: 1px solid #dbe4ed; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px #0a3d7514; }
-    .story { margin: 16px 0; }
-    .metric { font-size: 32px; font-weight: 750; color: #005a9e; }
-    .label { color: #536779; margin-top: 3px; }
-    .before-after { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 14px; }
-    .period { background: #f8fafc; border: 1px solid #dbe4ed; border-radius: 8px; padding: 16px; }
-    .arrow { align-self: center; color: #107c10; font-size: 28px; font-weight: 700; }
-    .good { color: #107c10; font-weight: 650; }
-    .story-callout { background: #eef7ee; border-left: 5px solid #107c10; padding: 16px 18px; margin: 20px 0; font-size: 18px; line-height: 1.45; border-radius: 0 8px 8px 0; }
-    .split { display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 20px; align-items: start; }
-    .chart { margin: 18px 0; background: #fff; border: 1px solid #dbe4ed; border-radius: 8px; padding: 14px; overflow-x: auto; }
-    .chart figcaption { font-weight: 650; margin-bottom: 6px; }
-    .chart-note { color: #536779; font-size: 13px; margin: 4px 0 10px; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.55; }
+    main { max-width: 1240px; margin: 0 auto; padding: 24px 32px 56px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 { max-width: 18ch; margin-bottom: 12px; font-size: clamp(2.2rem, 5vw, 4.25rem); line-height: 1.02; letter-spacing: -0.045em; }
+    h2 { margin-bottom: 8px; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); }
+    h3 { font-size: 1.12rem; line-height: 1.3; }
+    p { max-width: 75ch; }
+    a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--azure); }
+    a:focus-visible, summary:focus-visible, button:focus-visible {
+      outline: 3px solid #ffb900;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 8px;
+      left: 8px;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 6px;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .hero {
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 12%, rgb(91 192 255 / 35%), transparent 28%),
+        linear-gradient(135deg, #071f3d 0%, #004578 52%, #0067b8 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px clamp(22px, 5vw, 58px) clamp(30px, 5vw, 54px);
+      box-shadow: 0 18px 45px rgb(0 69 120 / 24%);
+    }
+    .report-topbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: clamp(28px, 5vw, 48px); }
+    .report-brand { font-size: 0.88rem; font-weight: 700; letter-spacing: 0.045em; text-transform: uppercase; }
+    .primary-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .primary-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 13px; color: #e8f3fc; text-decoration: none; border: 1px solid transparent; border-radius: 999px; }
+    .primary-nav a:hover { background: rgb(255 255 255 / 10%); color: #fff; }
+    .primary-nav a[aria-current="page"] { color: #fff; background: rgb(255 255 255 / 16%); border-color: rgb(255 255 255 / 28%); }
+    .hero .lede { max-width: 68ch; margin-bottom: 0; color: #e6f4ff; font-size: clamp(1rem, 2vw, 1.22rem); }
+    .report-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 30px; overflow: hidden; background: rgb(255 255 255 / 20%); border: 1px solid rgb(255 255 255 / 20%); border-radius: 12px; }
+    .report-meta span { min-height: 78px; padding: 14px 16px; background: rgb(2 35 65 / 34%); color: #e6f4ff; font-size: 0.82rem; }
+    .report-meta strong { display: block; margin-bottom: 3px; color: #fff; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .section-nav {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 42px;
+      padding: 9px;
+      overflow-x: auto;
+      background: rgb(255 255 255 / 94%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      scrollbar-width: thin;
+    }
+    .section-nav a { min-height: 44px; display: inline-flex; flex: 0 0 auto; align-items: center; padding: 8px 13px; color: #344258; font-size: 0.88rem; font-weight: 650; text-decoration: none; border-radius: 9px; }
+    .section-nav a:hover { background: var(--azure-soft); color: var(--azure-dark); }
+    .report-section { scroll-margin-top: 88px; margin: 0 0 58px; }
+    .section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.65fr); gap: 28px; align-items: end; margin-bottom: 18px; }
+    .section-heading p { margin-bottom: 2px; color: var(--muted); }
+    .section-number { display: block; margin-bottom: 8px; color: var(--azure); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
+    .story, .outcome-card, .kpi-card, .attention-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 3px 14px rgb(23 32 51 / 5%);
+    }
+    .story { padding: clamp(20px, 4vw, 32px); }
+    .outcome-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .outcome-card { position: relative; min-height: 210px; padding: 22px; }
+    .outcome-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--azure); border-radius: 16px 0 0 16px; }
+    .outcome-card h3 { margin: 14px 0 8px; }
+    .outcome-card p { margin-bottom: 0; color: var(--muted); font-size: 0.92rem; }
+    .metric { color: var(--azure-dark); font-size: clamp(2rem, 4vw, 3rem); font-weight: 760; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+    .label { margin-top: 7px; color: var(--muted); font-size: 0.9rem; }
+    .status-label { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 9px; color: var(--azure-dark); background: var(--azure-soft); border: 1px solid #b8dbf2; border-radius: 999px; font-size: 0.72rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
+    .status-label::before { content: ""; width: 7px; height: 7px; margin-right: 7px; background: currentColor; border-radius: 50%; }
+    .before-after { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 14px; margin: 18px 0; }
+    .period { padding: 18px; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; }
+    .period p { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .arrow { align-self: center; color: var(--success); font-size: 1.8rem; font-weight: 750; }
+    .story-callout { padding: 16px 18px; margin: 20px 0; border-radius: 10px; }
+    .story-callout { background: var(--success-soft); border: 1px solid #b7d8b7; border-left: 5px solid var(--success); font-size: 1.02rem; }
+    .data-quality-alert { display: grid; grid-template-columns: auto 1fr; gap: 13px; padding: 18px; margin: 18px 0; background: var(--warning-soft); border: 1px solid #ead18a; border-radius: 12px; }
+    .data-quality-alert .alert-mark { width: 30px; height: 30px; display: inline-grid; place-items: center; color: #fff; background: var(--warning); border-radius: 50%; font-weight: 800; }
+    .data-quality-alert h3 { margin-bottom: 4px; }
+    .data-quality-alert p { margin-bottom: 0; }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .chart { margin: 20px 0; padding: 18px; overflow-x: auto; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; }
+    .chart figcaption { margin-bottom: 6px; font-weight: 700; }
+    .chart-note { margin: 4px 0 10px; color: var(--muted); font-size: 0.82rem; }
     .chart svg { width: 100%; min-width: 620px; height: auto; }
-    .chart text { font: 12px "Segoe UI", Arial, sans-serif; fill: #34495e; }
-    .chart .bar-value { font-weight: 700; fill: #17202a; }
+    .chart text { font: 12px "Segoe UI", Arial, sans-serif; fill: #344258; }
+    .chart .bar-value { fill: var(--ink); font-weight: 700; }
     .funnel-row, .backlog-row { display: grid; grid-template-columns: 145px 1fr 32px; gap: 10px; align-items: center; margin: 12px 0; }
     .funnel-row { grid-template-columns: 190px 1fr; }
     .funnel-label { display: flex; gap: 8px; align-items: baseline; }
-    .funnel-label strong { font-size: 22px; color: #005a9e; min-width: 34px; }
-    .track { height: 18px; background: #e8eef4; border-radius: 9px; overflow: hidden; }
-    .fill { height: 100%; background: #0078d4; border-radius: 9px; }
-    .fill.complete { background: #107c10; }
+    .funnel-label strong { min-width: 34px; color: var(--azure-dark); font-size: 1.4rem; }
+    .track { height: 16px; overflow: hidden; background: #e1e8f0; border-radius: 999px; }
+    .fill { height: 100%; background: var(--azure); border-radius: inherit; }
+    .fill.complete { background: var(--success); }
     .backlog-fill { background: #d83b01; }
-    .target-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 18px 0; }
-    .target-card { background: #f8fafc; border: 1px solid #dbe4ed; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-    .target-card strong { color: #005a9e; font-size: 26px; }
-    .target-card small { color: #536779; }
-    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
-    .proved, .unproved { border-radius: 8px; padding: 16px; }
-    .proved { background: #eef7ee; border: 1px solid #bad7b8; }
-    .unproved { background: #fff4ce; border: 1px solid #e5c365; }
-    .proved h4, .unproved h4 { margin: 0 0 8px; }
-    table { width: 100%; border-collapse: collapse; background: white; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e4e9ef; }
-    th { background: #eef3f8; }
+    .target-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .target-card { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; }
+    .target-card strong { color: var(--azure-dark); font-size: 1.7rem; }
+    .target-card small { color: var(--muted); }
+    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+    .proved, .unproved { padding: 18px; border-radius: 12px; }
+    .proved { background: var(--success-soft); border: 1px solid #b7d8b7; }
+    .unproved { background: var(--warning-soft); border: 1px solid #ead18a; }
+    .proved h4, .unproved h4 { margin-bottom: 6px; }
+    .proved p, .unproved p { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); }
+    caption { padding: 0 0 12px; color: var(--muted); text-align: left; font-size: 0.88rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e4e9ef; }
+    th { color: #344258; background: #edf3f8; font-size: 0.78rem; letter-spacing: 0.025em; }
+    tbody tr:hover { background: #f7fbff; }
     .number { text-align: right; font-variant-numeric: tabular-nums; }
-    .rule { border-left: 4px solid #0078d4; padding: 2px 0 2px 14px; margin: 12px 0; }
+    .rule { padding: 12px 14px; margin: 10px 0; background: var(--surface-subtle); border-left: 4px solid var(--azure); border-radius: 0 8px 8px 0; }
     .confidence-key { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-    .evidence-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+    .evidence-badge { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
     .evidence-badge.verified { color: #0b5a0b; background: #dff3df; }
     .evidence-badge.likely { color: #704d00; background: #fff0c2; }
-    .evidence-badge.unknown { color: #5b6270; background: #e8ebef; }
-    .architect-evidence { background: #fff; border: 1px solid #dbe4ed; border-radius: 10px; margin: 12px 0; box-shadow: 0 2px 8px #0a3d7510; }
-    .architect-evidence summary { cursor: pointer; display: flex; justify-content: space-between; gap: 18px; padding: 16px 18px; font-weight: 650; }
-    .architect-evidence[open] summary { border-bottom: 1px solid #dbe4ed; }
-    .evidence-content { padding: 4px 18px 18px; }
-    .evidence-table { min-width: 1300px; font-size: 13px; }
+    .evidence-badge.unknown { color: #4b5565; background: #e8ebef; }
+    .architect-evidence { margin: 12px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .architect-evidence summary { min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 15px 18px; cursor: pointer; font-weight: 680; }
+    .architect-evidence summary::-webkit-details-marker { display: none; }
+    .architect-evidence summary::after { content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin-left: auto; border-right: 2px solid var(--azure-dark); border-bottom: 2px solid var(--azure-dark); transform: rotate(45deg); }
+    .architect-evidence[open] summary::after { transform: rotate(225deg); }
+    .architect-evidence summary:hover { background: #f7fbff; }
+    .architect-evidence[open] summary { border-bottom: 1px solid var(--line); }
+    .evidence-content { padding: 6px 18px 18px; }
+    .evidence-table { min-width: 1300px; font-size: 0.82rem; }
     .evidence-table th, .evidence-table td { vertical-align: top; }
     .evidence-table th:nth-child(1), .evidence-table td:nth-child(1),
     .evidence-table th:nth-child(2), .evidence-table td:nth-child(2),
@@ -78,68 +177,250 @@
     .evidence-table th:nth-child(5), .evidence-table td:nth-child(5),
     .evidence-table th:nth-child(6), .evidence-table td:nth-child(6),
     .evidence-table th:nth-child(7), .evidence-table td:nth-child(7) { white-space: nowrap; }
-    .evidence-table small { color: #536779; }
-    .routing-context { display: flex; align-items: flex-start; flex-direction: column; gap: 6px; }
-    .method-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 16px; }
-    .method-grid h3 { color: #0a3d75; margin-bottom: 6px; }
-    footer { margin-top: 40px; color: #536779; font-size: 13px; }
-    a { color: #005a9e; }
-    .table-scroll { overflow-x: auto; scrollbar-gutter: stable; }
+    .evidence-table small { color: var(--muted); }
+    .routing-context { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+                    footer { margin-top: 56px; padding: 24px 0 0; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); }
+    .table-scroll { overflow-x: auto; scrollbar-gutter: stable; border: 1px solid var(--line); border-radius: 12px; }
     code { overflow-wrap: anywhere; }
-    @media (max-width: 720px) {
-      main { padding: 18px; }
-      .before-after { grid-template-columns: 1fr; }
-      .architect-evidence summary { align-items: flex-start; flex-direction: column; gap: 6px; }
-      .arrow { transform: rotate(90deg); justify-self: center; }
-      .proof-grid { grid-template-columns: 1fr; }
-      .target-grid { grid-template-columns: 1fr; }
+    .hero .tagline { margin: 0 0 10px; color: #fff; font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-weight: 700; letter-spacing: -0.01em; }
+    .scope-line { max-width: none; margin: 16px 0 0; color: #e6f4ff; font-size: 0.92rem; }
+    .scope-line strong { color: #fff; }
+    .header-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+    .header-links a { min-height: 44px; display: inline-flex; align-items: center; color: #fff; font-weight: 650; }
+    .kpi-groups { display: grid; gap: 26px; }
+.kpi-group { padding-left: 14px; border-left: 3px solid var(--azure); }
+.kpi-group-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; }
+.kpi-group-head p { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+.kpi-group-head a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; font-size: 0.88rem; }
+    .kpi-group-title { margin: 0; color: var(--azure-dark); font-size: 1.15rem; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .kpi-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+    .kpi-card h4 { margin: 0; font-size: 1rem; }
+    .kpi-card .label { margin-top: 0; }
+    .kpi-project { color: var(--azure-dark); font-size: 0.84rem; font-weight: 750; }
+.kpi-outcome { color: var(--success); font-size: 0.78rem; font-weight: 750; }
+.kpi-impact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border-left: 4px solid var(--success); border-radius: 6px; background: var(--success-soft); }
+.kpi-impact-before { display: grid; gap: 2px; }
+.kpi-impact-before span { color: var(--muted); font-size: 0.76rem; font-weight: 650; }
+.kpi-impact-before strong { color: var(--ink); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.kpi-impact-change { color: var(--success); font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi-facts, .attention-facts { display: grid; gap: 8px; margin: 4px 0 0; }
+    .kpi-facts div, .attention-facts div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; }
+    .kpi-facts dt, .attention-facts dt { color: var(--muted); font-size: 0.78rem; font-weight: 650; }
+    .kpi-facts dd, .attention-facts dd { margin: 0; font-size: 0.86rem; }
+    .target-text { margin-left: 6px; }
+    .kpi-trend { padding-top: 10px; border-top: 1px solid var(--line); }
+    .kpi-trend-title { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.78rem; font-weight: 650; }
+    .trend-unavailable { margin: 0; color: var(--muted); font-size: 0.84rem; font-style: italic; }
+    .mini-trend { height: 44px; display: flex; align-items: flex-end; gap: 4px; }
+    .mini-bar { flex: 1; min-width: 6px; background: var(--azure); border-radius: 3px 3px 0 0; }
+    .mini-trend-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.74rem; }
+.member-note { margin-left: 6px; color: var(--muted); font-size: 0.78rem; }
+    .kpi-definition { margin: 0; color: var(--muted); font-size: 0.84rem; }
+    .kpi-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; margin-top: auto; color: var(--muted); font-size: 0.78rem; }
+    .kpi-footer a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid; border-radius: 999px; font-size: 0.74rem; font-weight: 750; white-space: nowrap; }
+    .status-badge.met { color: #0b5a0b; background: var(--success-soft); border-color: #b7d8b7; }
+    .status-badge.below { color: var(--danger); background: #fdecee; border-color: #f1bbbf; }
+    .status-badge.aging, .status-badge.concentration { color: var(--warning); background: var(--warning-soft); border-color: #ead18a; }
+    .status-badge.confidence, .status-badge.none { color: #4b5565; background: #eef1f4; border-color: #cfd6de; }
+    .attention-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: attention; }
+    .attention-item { position: relative; padding: 18px 20px 18px 62px; counter-increment: attention; }
+    .attention-item::before { content: counter(attention); position: absolute; top: 18px; left: 18px; width: 30px; height: 30px; display: grid; place-items: center; color: #fff; background: var(--azure-dark); border-radius: 50%; font-weight: 750; }
+    .attention-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; margin-bottom: 12px; }
+    .attention-head h3 { margin: 0; }
+    .attention-head a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }
+    .attention-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .attention-facts div { grid-template-columns: 1fr; gap: 2px; }
+    .empty-state { padding: 18px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+    .action-table td { vertical-align: top; font-size: 0.9rem; }
+    .action-signal { display: block; margin-top: 6px; font-weight: 650; }
+    .diagnostic-block { scroll-margin-top: 88px; margin-bottom: 18px; }
+    .diagnostic-block h3 { margin-bottom: 14px; font-size: 1.3rem; }
+    .data-disclosure { margin: 10px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .data-disclosure summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; cursor: pointer; font-weight: 680; }
+    .data-disclosure summary::-webkit-details-marker { display: none; }
+    .data-disclosure summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--azure-dark); border-bottom: 2px solid var(--azure-dark); transform: rotate(45deg); }
+    .data-disclosure[open] summary::after { transform: rotate(225deg); }
+    .disclosure-content { display: grid; gap: 16px; padding: 4px 18px 18px; }
+    .limitations-list { margin: 18px 0 0; padding-left: 20px; }
+    .limitations-list li { margin: 6px 0; }
+    @media (max-width: 900px) {
+      .report-meta, .outcome-grid { grid-template-columns: 1fr 1fr; }
+          .section-heading { grid-template-columns: 1fr; gap: 8px; }
     }
-    .headline-stat { display: flex; align-items: center; gap: 22px; background: #f0f7ff; border: 1px solid #bcdcff; border-radius: 10px; padding: 18px 22px; margin: 18px 0; }
-    .headline-stat .big { font-size: 40px; font-weight: 800; color: #005a9e; line-height: 1; }
-    .headline-stat .big small { display: block; font-size: 13px; font-weight: 600; color: #536779; margin-top: 4px; }
+    @media (max-width: 720px) {
+      main { padding: 12px 14px 40px; }
+      .hero { padding: 20px 20px 30px; border-radius: 16px; }
+      .report-topbar { align-items: flex-start; flex-direction: column; margin-bottom: 42px; }
+      .primary-nav { width: 100%; }
+      .primary-nav a { flex: 1; justify-content: center; }
+      .report-meta, .outcome-grid, .split, .proof-grid, .target-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .attention-head { grid-template-columns: 1fr; }
+      .report-meta span { min-height: auto; }
+      .section-nav { margin-bottom: 34px; border-radius: 10px; }
+      .before-after { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); justify-self: center; }
+      .architect-evidence summary { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .funnel-row { grid-template-columns: 1fr; }
+      .backlog-row { grid-template-columns: 90px 1fr 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media print {
+      body { background: #fff; }
+      main { max-width: none; padding: 0; }
+      .hero { color: #000; background: #fff; border: 2px solid #000; box-shadow: none; }
+      .hero .lede, .report-meta span, .report-meta strong, .scope-line strong { color: #000; }
+      .report-meta { background: #fff; border-color: #999; }
+      .report-meta span { background: #fff; }
+      .primary-nav, .section-nav, .skip-link, .header-links { display: none; }
+      .story, .outcome-card, .kpi-card, .attention-item, .chart, .architect-evidence { box-shadow: none; break-inside: avoid; }
+      .hero .tagline, .scope-line, .header-links a { color: #000; }
+      details > :not(summary) { display: block !important; }
+      .architect-evidence { break-inside: auto; }
+      .table-scroll { overflow: visible; border: 0; }
+      .chart svg, .evidence-table { min-width: 0; width: 100%; }
+      .evidence-table { font-size: 8pt; }
+      .evidence-table th, .evidence-table td { white-space: normal !important; }
+      a { color: #000; }
+    }
 </style>
 </head>
 <body>
 <main>
-  <div class="hero">
-    <h1>Architect Interaction Patterns</h1>
-    <div class="subtle">An evidence extension to the Azure SDK Automation impact dashboard.</div>
-    <div class="report-meta">
-      <span><strong>Evidence through:</strong> Dec 8, 2026</span>
-      <span><strong>Refreshed:</strong> <time datetime="2026-12-08T04:24:15.691Z">2026-12-08T04:24:15.691Z</time></span>
-      <span><strong>Period:</strong> Cumulative since Sep 22, 2026</span>
+  <a class="skip-link" href="#architect-attention" data-refresh-key="skip:architect-attention">Skip to report content</a>
+  <header class="hero">
+    <div class="report-topbar">
+      <div class="report-brand">Azure SDK Engineering System</div>
+      <nav class="primary-nav" aria-label="Report pages">
+        <a href="index.html" data-refresh-key="page:impact-overview">Impact overview</a>
+        <a href="architect-insights.html" aria-current="page" data-refresh-key="page:architect-insights">Architect insights</a>
+      </nav>
     </div>
-  </div>
+    <h1>Architect Interaction Patterns</h1>
+    <p class="lede">Who automation selected, who approved in GitHub, and who applied the valid signoff. These are separate events, not the same work.</p>
+    <div class="report-meta">
+      <span><strong>Last refreshed</strong><time datetime="2026-12-08T23:18:01.246Z">Dec 8, 2026</time></span>
+      <span><strong>Data through</strong>Dec 8, 2026</span>
+      <span><strong>Source</strong>GitHub reviewer requests, reviews, and labels</span>
+    </div>
+    <p class="scope-line"><strong>Active scope:</strong> Showing data-plane architecture review activity, cumulative since sep 22, 2026 through Dec 8, 2026.</p>
+    <nav class="header-links" aria-label="Report reference">
+      <a href="#architect-definitions" data-refresh-key="header:architect-definitions">How columns are counted</a>
+      <a href="#architect-limitations" data-refresh-key="header:architect-limitations">What this data can and cannot show</a>
+    </nav>
+  </header>
 
-  <p><a href="index.html">Back to the main impact dashboard</a></p>
+  <nav class="section-nav" aria-label="Architect report sections">
+    <a href="#architect-attention" data-refresh-key="section:architect-attention">What needs attention?</a>
+    <a href="#routing-distribution" data-refresh-key="section:routing-distribution">Is routing distributed?</a>
+    <a href="#decision-work" data-refresh-key="section:decision-work">Who completed the work?</a>
+    <a href="#linked-evidence" data-refresh-key="section:linked-evidence">Supporting evidence</a>
+    <a href="#architect-definitions" data-refresh-key="section:architect-definitions">Definitions</a>
+    <a href="#architect-limitations" data-refresh-key="section:architect-limitations">Limitations</a>
+  </nav>
 
-  <div class="story-callout"><strong>How to use this view:</strong> compare automation routing, GitHub review approvals, and valid approval labels. A GitHub approval does not count as a valid approval unless the signoff label was also applied.</div>
+  <section id="architect-attention" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Exceptions</span>
+        <h2>What needs attention?</h2>
+      </div>
+      <p>Review-process exceptions, ranked with the same fixed rules as the impact overview.</p>
+    </div>
+    <ol class="attention-list"><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span>
+          <h3>Architecture reviews waiting longer than 14 days</h3>
+          <a href="index.html#why-routing" data-refresh-key="attention:architecture-review-aging">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>1 of 6 open requests</dd></div>
+          <div><dt>Threshold</dt><dd>Attention rule: open longer than 14 days. Target not yet defined.</dd></div>
+          <div><dt>Affected scope</dt><dd>Open data-plane review requests</dd></div>
+          <div><dt>Duration</dt><dd>Oldest open: 28.2 days</dd></div>
+          <div><dt>Data confidence</dt><dd>High: current PR state</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge concentration"><span aria-hidden="true">◆</span>Concentration</span>
+          <h3>Valid signoffs concentrated on one reviewer</h3>
+          <a href="#decision-work" data-refresh-key="attention:signoff-concentration">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>One reviewer applied 10 of 17 valid signoffs (58.8%)</dd></div>
+          <div><dt>Threshold</dt><dd>Attention rule: one reviewer above 50% of signoffs. Target not yet defined.</dd></div>
+          <div><dt>Affected scope</dt><dd>Observed valid signoffs since activation</dd></div>
+          <div><dt>Duration</dt><dd>Cumulative</dd></div>
+          <div><dt>Data confidence</dt><dd>High: observed signoff labels</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge confidence"><span aria-hidden="true">?</span>Data confidence</span>
+          <h3>Reviewer membership not read from the live team</h3>
+          <a href="#decision-work" data-refresh-key="attention:reviewer-roster-not-live">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>11 current and 4 former members from the saved ledger</dd></div>
+          <div><dt>Threshold</dt><dd>Expected: membership read from the live GitHub team each refresh</dd></div>
+          <div><dt>Affected scope</dt><dd>Per-reviewer views on the architect page</dd></div>
+          <div><dt>Duration</dt><dd>Ledger last refreshed Dec 8, 2026</dd></div>
+          <div><dt>Data confidence</dt><dd>Limited: recent membership changes may be missing</dd></div>
+        </dl>
+      </li></ol>
+  </section>
 
-  <h2>Observed interaction summary</h2>
-  <div class="grid">
-    <section class="card">
-      <div class="metric">31</div>
-      <div class="label">automation routing selections</div>
-    </section>
-    <section class="card">
-      <div class="metric">15</div>
-      <div class="label">valid approvals applied</div>
-    </section>
-    <section class="card">
-      <div class="metric">7</div>
-      <div class="label">open routing selections</div>
-    </section>
-  </div>
+  <section id="routing-distribution" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Overview</span>
+        <h2>Is routing distributed?</h2>
+      </div>
+      <p>Selections show how automation spreads requests. Approvals and signoffs show who completed the decision work.</p>
+    </div>
+    <div class="outcome-grid">
+      <article class="outcome-card">
+        <span class="status-label">Routing event</span>
+        <h3>Automation selections</h3>
+        <div class="metric">34</div>
+        <div class="label">displayed selections for roster-matched handles</div>
+        <p>6 displayed selections remain open.</p>
+      </article>
+      <article class="outcome-card">
+        <span class="status-label">Review event</span>
+        <h3>GitHub approvals</h3>
+        <div class="metric">21</div>
+        <div class="label">unique approved pull requests</div>
+        <p>A GitHub approval is not the architecture signoff.</p>
+      </article>
+      <article class="outcome-card">
+        <span class="status-label">Decision event</span>
+        <h3>Valid signoffs</h3>
+        <div class="metric">17</div>
+        <div class="label">displayed valid approval labels applied</div>
+        <p>The signoff belongs to the person who applied <code>data-plane-review-signoff</code>.</p>
+      </article>
+    </div>
+    <div class="story-callout"><strong>How to read this:</strong> compare routing, approval, and signoff separately. Concentrated signoffs do not prove concentrated routing.</div>
+  </section>
 
-  <h2>Per-architect interaction data</h2>
-  <section class="story">
-    <p>This view is limited to the verified membership snapshot of <a href="https://github.com/orgs/Azure/teams/azure-data-plane-api-reviewers/members" rel="noreferrer">Azure Data Plane API Reviewers</a>. Automation selection, GitHub review approval, and valid approval are separate events. A valid approval belongs to the person who applied <code>data-plane-review-signoff</code>.</p>
-    <div class="rule"><strong>Automation routing selection:</strong> an individual review request created by <code>azure-sdk-automation</code> within 24 hours of the review entering the queue. It measures routing, not completed review work. Team, manual, and later requests are shown as context but are not counted as automation routing selections.</div>
-    <div class="rule"><strong>GitHub review approvals:</strong> unique pull requests where the handle submitted an <code>APPROVED</code> review. Repeated approvals by the same person on one PR count once.</div>
-    <div class="rule"><strong>Valid approval:</strong> a human application of <code>data-plane-review-signoff</code>. An application removed by automation within two minutes is excluded.</div>
-    <div class="rule"><strong>Median request-to-valid-approval:</strong> elapsed time from the review entering the queue to a valid approval label.</div>
+  <section id="decision-work" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Diagnostics</span>
+        <h2>Who completed the decision work?</h2>
+      </div>
+      <p>Cumulative observed GitHub events. Counts are not hours worked and do not show whether a notification was delivered.</p>
+    </div>
+    <div class="story">
+    
+    <p>Covers current and former members of <a href="https://github.com/orgs/Azure/teams/azure-data-plane-api-reviewers/members" rel="noreferrer">Azure Data Plane API Reviewers</a>: 11 current and 4 former members, matched by GitHub user id and read from the saved ledger last refreshed Dec 8, 2026. Column definitions are under <a href="#architect-definitions" data-refresh-key="inline:architect-definitions">metric definitions</a>.</p>
     <div class="table-scroll">
       <table>
+        <caption>Roster-matched architect activity during the measured treatment period</caption>
         <thead>
           <tr>
             <th>GitHub handle</th>
@@ -155,6 +436,12 @@
       <td class="number">12</td>
       <td class="number">10</td>
       <td class="number">1.4 days (n=10)</td>
+    </tr><tr>
+      <td><code>JoshLove01</code> <span class="member-note">former member</span></td>
+      <td class="number">3</td>
+      <td class="number">1</td>
+      <td class="number">2</td>
+      <td class="number">22.8 minutes (n=2)</td>
     </tr><tr>
       <td><code>alzimmermsft</code></td>
       <td class="number">2</td>
@@ -174,7 +461,7 @@
       <td class="number">1</td>
       <td class="number">7.7 days (n=1)</td>
     </tr><tr>
-      <td><code>samvaity</code></td>
+      <td><code>samvaity</code> <span class="member-note">former member</span></td>
       <td class="number">1</td>
       <td class="number">0</td>
       <td class="number">1</td>
@@ -204,7 +491,7 @@
       <td class="number">0</td>
       <td class="number">Unavailable (n=0)</td>
     </tr><tr>
-      <td><code>JonathanGiles</code></td>
+      <td><code>JonathanGiles</code> <span class="member-note">former member</span></td>
       <td class="number">2</td>
       <td class="number">0</td>
       <td class="number">0</td>
@@ -228,7 +515,7 @@
       <td class="number">0</td>
       <td class="number">Unavailable (n=0)</td>
     </tr><tr>
-      <td><code>xirzec</code></td>
+      <td><code>xirzec</code> <span class="member-note">former member</span></td>
       <td class="number">2</td>
       <td class="number">0</td>
       <td class="number">0</td>
@@ -236,11 +523,18 @@
     </tr></tbody>
       </table>
     </div>
+    </div>
   </section>
 
-  <h2>Linked pull-request evidence</h2>
-  <section class="story">
-    <p>Expand a handle to inspect the PRs behind each automation-routing, GitHub review-approval, and valid-approval count. A PR may appear under multiple handles because selection, GitHub approval, and signoff are separate events. Timeline evidence lists observed direct and team review requests without inferring why they were created.</p>
+  <section id="linked-evidence" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Details</span>
+        <h2>Explore supporting evidence</h2>
+      </div>
+      <p>Expand a handle to see the PRs behind each count. A PR can appear under several handles because selection, approval, and signoff are separate events.</p>
+    </div>
+    <div class="story">
     <div class="confidence-key">
       <span class="evidence-badge verified">Verified: directly observed event</span>
       <span class="evidence-badge unknown">Unknown: the timeline does not prove how the signer joined</span>
@@ -358,6 +652,59 @@
                 <td>MERGED</td>
                 <td class="number">3.0 hours</td>
                 <td><span class="evidence-badge verified">Verified: Automation routing selection</span> <span class="evidence-badge verified">Verified: GitHub review approval</span> <span class="evidence-badge verified">Verified: valid approval</span></td>
+              </tr></tbody>
+                </table>
+              </div>
+            </div>
+          </details><details class="architect-evidence" data-refresh-key="architect:JoshLove01">
+            <summary data-refresh-key="summary:JoshLove01">
+              <span><code>JoshLove01</code></span>
+              <span>3 automation selections · 1 GitHub approvals · 2 valid approval labels · 0 open selections</span>
+            </summary>
+            <div class="evidence-content">
+              <div class="table-scroll">
+                <table class="evidence-table">
+                  <thead><tr><th>PR</th><th>Automation routing selection</th><th>Valid approval label</th><th>Routing context from timeline</th><th>State</th><th class="number">Request to valid approval</th><th>Counted evidence</th></tr></thead>
+                  <tbody><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/46693" data-refresh-key="pr:JoshLove01:46693:2026-09-24T21:34:06Z" rel="noreferrer">#46693</a></td>
+                <td>Sep 24, 2026<br><small>Automation selected JoshLove01</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected JoshLove01</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>CLOSED</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/46776" data-refresh-key="pr:JoshLove01:46776:2026-09-28T15:55:43Z" rel="noreferrer">#46776</a></td>
+                <td>Not selected by automation</td>
+                <td>Sep 28, 2026<br><small>Applied by JoshLove01</small></td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: direct request to JoshLove01</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span><span class="evidence-badge verified">Verified: Automation selected xirzec</span></div></td>
+                <td>MERGED</td>
+                <td class="number">30.7 minutes</td>
+                <td><span class="evidence-badge verified">Verified: GitHub review approval</span> <span class="evidence-badge verified">Verified: valid approval</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47341" data-refresh-key="pr:JoshLove01:47341:2026-10-15T21:59:14Z" rel="noreferrer">#47341</a></td>
+                <td>Not selected by automation</td>
+                <td>Oct 15, 2026<br><small>Applied by JoshLove01</small></td>
+                <td><div class="routing-context"><span class="evidence-badge unknown">Unknown: how JoshLove01 joined the review</span></div></td>
+                <td>CLOSED</td>
+                <td class="number">22.8 minutes</td>
+                <td><span class="evidence-badge verified">Verified: valid approval</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/47476" data-refresh-key="pr:JoshLove01:47476:2026-10-21T03:28:57Z" rel="noreferrer">#47476</a></td>
+                <td>Oct 21, 2026<br><small>Automation selected JoshLove01</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected JoshLove01</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>CLOSED</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48021" data-refresh-key="pr:JoshLove01:48021:2026-11-18T19:28:34Z" rel="noreferrer">#48021</a></td>
+                <td>Nov 18, 2026<br><small>Automation selected JoshLove01</small></td>
+                <td>Dec 1, 2026<br><small>Applied by heaths</small></td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected JoshLove01</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
+                <td>OPEN</td>
+                <td class="number">12.2 days</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
               </tr></tbody>
                 </table>
               </div>
@@ -740,7 +1087,7 @@
           </details><details class="architect-evidence" data-refresh-key="architect:qiaozha">
             <summary data-refresh-key="summary:qiaozha">
               <span><code>qiaozha</code></span>
-              <span>2 automation selections · 3 GitHub approvals · 0 valid approval labels · 1 open selections</span>
+              <span>2 automation selections · 3 GitHub approvals · 0 valid approval labels · 0 open selections</span>
             </summary>
             <div class="evidence-content">
               <div class="table-scroll">
@@ -783,7 +1130,7 @@
                 <td>Nov 20, 2026<br><small>Automation selected qiaozha</small></td>
                 <td>No valid approval label observed</td>
                 <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected qiaozha</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
-                <td>OPEN</td>
+                <td>CLOSED</td>
                 <td class="number">Unavailable</td>
                 <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
               </tr></tbody>
@@ -820,31 +1167,43 @@
               </div>
             </div>
           </details>
-  </section>
-
-  <h2>What can be learned</h2>
-  <section class="story">
-    <div class="method-grid">
-      <div>
-        <h3>Workload distribution</h3>
-        <p>Assignments and open work show whether review demand is concentrated and where balancing or additional coverage may help.</p>
-      </div>
-      <div>
-        <h3>Waiting patterns</h3>
-        <p>Request-to-signoff timing can identify review paths worth examining, but it includes service-team responses, PR readiness, and review complexity.</p>
-      </div>
-      <div>
-        <h3>Automation opportunities</h3>
-        <p>Repeatedly slow paths can be inspected for missing context, manual coordination, or routine checks that automation could prepare earlier.</p>
-      </div>
-      <div>
-        <h3>Evidence limits</h3>
-        <p>GitHub events measure workflow elapsed time, not cognitive effort. This page links the PRs that support displayed counts, but it does not publish raw event payloads, comments, tokens, or private telemetry.</p>
-      </div>
     </div>
   </section>
 
-  <footer>Public architect evidence extension. Handles are plain text and do not create GitHub mentions.</footer>
+  <section id="architect-definitions" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Definitions</span>
+        <h2>How columns are counted</h2>
+      </div>
+      <p>Selection, approval, and signoff are separate events.</p>
+    </div>
+    <div class="story">
+    <div class="rule"><strong>Automation routing selection:</strong> an individual review request created by <code>azure-sdk-automation</code> within 24 hours of the review entering the queue. It measures routing, not completed review work. Team, manual, and later requests are context only.</div>
+    <div class="rule"><strong>GitHub review approvals:</strong> unique pull requests where the handle submitted an <code>APPROVED</code> review. Repeated approvals on one PR count once.</div>
+    <div class="rule"><strong>Valid approval:</strong> a human application of <code>data-plane-review-signoff</code>. An application removed by automation within two minutes is excluded.</div>
+    <div class="rule"><strong>Median request-to-valid-approval:</strong> elapsed time from the review entering the queue to a valid approval label.</div>
+    </div>
+  </section>
+
+  <section id="architect-limitations" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Limitations</span>
+        <h2>What this data can and cannot show</h2>
+      </div>
+      <p>Read the counts above with these boundaries in mind.</p>
+    </div>
+    <div class="story">
+      <ul class="limitations-list">
+        <li><strong>Waiting time:</strong> request-to-signoff includes service-team responses, PR readiness, and review complexity, not only reviewer time.</li>
+        <li><strong>Effort and notifications:</strong> GitHub events do not show effort spent or whether a notification was delivered or noticed.</li>
+        <li><strong>Privacy:</strong> only PR numbers and plain-text handles are shown. Raw payloads, comments, and tokens are excluded.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Architect evidence extension. Handles are plain text and do not create GitHub mentions.</footer>
 </main>
 </body>
 </html>

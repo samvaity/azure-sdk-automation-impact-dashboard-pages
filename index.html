@@ -8,69 +8,168 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <title>Azure SDK Automation Impact</title>
   <style>
-    :root { color-scheme: light; font-family: "Segoe UI", system-ui, Arial, sans-serif; }
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      --ink: #172033;
+      --muted: #536174;
+      --line: #d8e0ea;
+      --surface: #ffffff;
+      --surface-subtle: #f5f7fa;
+      --canvas: #edf2f7;
+      --azure: #0067b8;
+      --azure-dark: #004578;
+      --azure-soft: #e8f3fc;
+      --success: #107c10;
+      --success-soft: #edf7ed;
+      --warning: #8a5700;
+      --warning-soft: #fff6db;
+      --danger: #a4262c;
+      --shadow: 0 10px 30px rgb(23 32 51 / 8%);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #eef2f8; color: #17202a; }
-    main { max-width: 1180px; margin: 0 auto; padding: 32px; }
-    .hero { background: linear-gradient(135deg, #0a3d75 0%, #0078d4 100%); color: #fff; border-radius: 16px; padding: 32px 36px; margin-bottom: 24px; box-shadow: 0 8px 24px #0a3d7533; }
-    .hero h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.01em; }
-    .hero .subtle { color: #dceaff; }
-    .report-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #ffffff44; font-size: 13px; color: #dceaff; }
-    .activation-line { color: #536779; font-size: 13px; margin: -4px 0 18px; }
-    .banner { background: #fff4ce; border-left: 5px solid #ffb900; padding: 14px 18px; margin: 22px 0; border-radius: 0 8px 8px 0; }
-    h2 { margin-top: 42px; border-bottom: 1px solid #d8e1eb; padding-bottom: 8px; color: #0a3d75; }
-    h3 { margin-top: 0; }
-    p { line-height: 1.5; }
-    .subtle { color: #536779; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 16px; }
-    .card, .story { background: white; border: 1px solid #dbe4ed; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px #0a3d7514; }
-    .story { margin: 16px 0; }
-    .metric { font-size: 32px; font-weight: 750; color: #005a9e; }
-    .label { color: #536779; margin-top: 3px; }
-    .before-after { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 14px; }
-    .period { background: #f8fafc; border: 1px solid #dbe4ed; border-radius: 8px; padding: 16px; }
-    .arrow { align-self: center; color: #107c10; font-size: 28px; font-weight: 700; }
-    .good { color: #107c10; font-weight: 650; }
-    .story-callout { background: #eef7ee; border-left: 5px solid #107c10; padding: 16px 18px; margin: 20px 0; font-size: 18px; line-height: 1.45; border-radius: 0 8px 8px 0; }
-    .split { display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 20px; align-items: start; }
-    .chart { margin: 18px 0; background: #fff; border: 1px solid #dbe4ed; border-radius: 8px; padding: 14px; overflow-x: auto; }
-    .chart figcaption { font-weight: 650; margin-bottom: 6px; }
-    .chart-note { color: #536779; font-size: 13px; margin: 4px 0 10px; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.55; }
+    main { max-width: 1240px; margin: 0 auto; padding: 24px 32px 56px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 { max-width: 18ch; margin-bottom: 12px; font-size: clamp(2.2rem, 5vw, 4.25rem); line-height: 1.02; letter-spacing: -0.045em; }
+    h2 { margin-bottom: 8px; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); }
+    h3 { font-size: 1.12rem; line-height: 1.3; }
+    p { max-width: 75ch; }
+    a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--azure); }
+    a:focus-visible, summary:focus-visible, button:focus-visible {
+      outline: 3px solid #ffb900;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 8px;
+      left: 8px;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 6px;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .hero {
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 12%, rgb(91 192 255 / 35%), transparent 28%),
+        linear-gradient(135deg, #071f3d 0%, #004578 52%, #0067b8 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px clamp(22px, 5vw, 58px) clamp(30px, 5vw, 54px);
+      box-shadow: 0 18px 45px rgb(0 69 120 / 24%);
+    }
+    .report-topbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: clamp(28px, 5vw, 48px); }
+    .report-brand { font-size: 0.88rem; font-weight: 700; letter-spacing: 0.045em; text-transform: uppercase; }
+    .primary-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .primary-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 13px; color: #e8f3fc; text-decoration: none; border: 1px solid transparent; border-radius: 999px; }
+    .primary-nav a:hover { background: rgb(255 255 255 / 10%); color: #fff; }
+    .primary-nav a[aria-current="page"] { color: #fff; background: rgb(255 255 255 / 16%); border-color: rgb(255 255 255 / 28%); }
+    .hero .lede { max-width: 68ch; margin-bottom: 0; color: #e6f4ff; font-size: clamp(1rem, 2vw, 1.22rem); }
+    .report-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 30px; overflow: hidden; background: rgb(255 255 255 / 20%); border: 1px solid rgb(255 255 255 / 20%); border-radius: 12px; }
+    .report-meta span { min-height: 78px; padding: 14px 16px; background: rgb(2 35 65 / 34%); color: #e6f4ff; font-size: 0.82rem; }
+    .report-meta strong { display: block; margin-bottom: 3px; color: #fff; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .section-nav {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 42px;
+      padding: 9px;
+      overflow-x: auto;
+      background: rgb(255 255 255 / 94%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      scrollbar-width: thin;
+    }
+    .section-nav a { min-height: 44px; display: inline-flex; flex: 0 0 auto; align-items: center; padding: 8px 13px; color: #344258; font-size: 0.88rem; font-weight: 650; text-decoration: none; border-radius: 9px; }
+    .section-nav a:hover { background: var(--azure-soft); color: var(--azure-dark); }
+    .report-section { scroll-margin-top: 88px; margin: 0 0 58px; }
+    .section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.65fr); gap: 28px; align-items: end; margin-bottom: 18px; }
+    .section-heading p { margin-bottom: 2px; color: var(--muted); }
+    .section-number { display: block; margin-bottom: 8px; color: var(--azure); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
+    .story, .outcome-card, .kpi-card, .attention-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 3px 14px rgb(23 32 51 / 5%);
+    }
+    .story { padding: clamp(20px, 4vw, 32px); }
+    .outcome-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .outcome-card { position: relative; min-height: 210px; padding: 22px; }
+    .outcome-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--azure); border-radius: 16px 0 0 16px; }
+    .outcome-card h3 { margin: 14px 0 8px; }
+    .outcome-card p { margin-bottom: 0; color: var(--muted); font-size: 0.92rem; }
+    .metric { color: var(--azure-dark); font-size: clamp(2rem, 4vw, 3rem); font-weight: 760; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+    .label { margin-top: 7px; color: var(--muted); font-size: 0.9rem; }
+    .status-label { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 9px; color: var(--azure-dark); background: var(--azure-soft); border: 1px solid #b8dbf2; border-radius: 999px; font-size: 0.72rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
+    .status-label::before { content: ""; width: 7px; height: 7px; margin-right: 7px; background: currentColor; border-radius: 50%; }
+    .before-after { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 14px; margin: 18px 0; }
+    .period { padding: 18px; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; }
+    .period p { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .arrow { align-self: center; color: var(--success); font-size: 1.8rem; font-weight: 750; }
+    .story-callout { padding: 16px 18px; margin: 20px 0; border-radius: 10px; }
+    .story-callout { background: var(--success-soft); border: 1px solid #b7d8b7; border-left: 5px solid var(--success); font-size: 1.02rem; }
+    .data-quality-alert { display: grid; grid-template-columns: auto 1fr; gap: 13px; padding: 18px; margin: 18px 0; background: var(--warning-soft); border: 1px solid #ead18a; border-radius: 12px; }
+    .data-quality-alert .alert-mark { width: 30px; height: 30px; display: inline-grid; place-items: center; color: #fff; background: var(--warning); border-radius: 50%; font-weight: 800; }
+    .data-quality-alert h3 { margin-bottom: 4px; }
+    .data-quality-alert p { margin-bottom: 0; }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .chart { margin: 20px 0; padding: 18px; overflow-x: auto; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; }
+    .chart figcaption { margin-bottom: 6px; font-weight: 700; }
+    .chart-note { margin: 4px 0 10px; color: var(--muted); font-size: 0.82rem; }
     .chart svg { width: 100%; min-width: 620px; height: auto; }
-    .chart text { font: 12px "Segoe UI", Arial, sans-serif; fill: #34495e; }
-    .chart .bar-value { font-weight: 700; fill: #17202a; }
+    .chart text { font: 12px "Segoe UI", Arial, sans-serif; fill: #344258; }
+    .chart .bar-value { fill: var(--ink); font-weight: 700; }
     .funnel-row, .backlog-row { display: grid; grid-template-columns: 145px 1fr 32px; gap: 10px; align-items: center; margin: 12px 0; }
     .funnel-row { grid-template-columns: 190px 1fr; }
     .funnel-label { display: flex; gap: 8px; align-items: baseline; }
-    .funnel-label strong { font-size: 22px; color: #005a9e; min-width: 34px; }
-    .track { height: 18px; background: #e8eef4; border-radius: 9px; overflow: hidden; }
-    .fill { height: 100%; background: #0078d4; border-radius: 9px; }
-    .fill.complete { background: #107c10; }
+    .funnel-label strong { min-width: 34px; color: var(--azure-dark); font-size: 1.4rem; }
+    .track { height: 16px; overflow: hidden; background: #e1e8f0; border-radius: 999px; }
+    .fill { height: 100%; background: var(--azure); border-radius: inherit; }
+    .fill.complete { background: var(--success); }
     .backlog-fill { background: #d83b01; }
-    .target-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 18px 0; }
-    .target-card { background: #f8fafc; border: 1px solid #dbe4ed; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-    .target-card strong { color: #005a9e; font-size: 26px; }
-    .target-card small { color: #536779; }
-    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
-    .proved, .unproved { border-radius: 8px; padding: 16px; }
-    .proved { background: #eef7ee; border: 1px solid #bad7b8; }
-    .unproved { background: #fff4ce; border: 1px solid #e5c365; }
-    .proved h4, .unproved h4 { margin: 0 0 8px; }
-    table { width: 100%; border-collapse: collapse; background: white; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e4e9ef; }
-    th { background: #eef3f8; }
+    .target-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .target-card { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; }
+    .target-card strong { color: var(--azure-dark); font-size: 1.7rem; }
+    .target-card small { color: var(--muted); }
+    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+    .proved, .unproved { padding: 18px; border-radius: 12px; }
+    .proved { background: var(--success-soft); border: 1px solid #b7d8b7; }
+    .unproved { background: var(--warning-soft); border: 1px solid #ead18a; }
+    .proved h4, .unproved h4 { margin-bottom: 6px; }
+    .proved p, .unproved p { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); }
+    caption { padding: 0 0 12px; color: var(--muted); text-align: left; font-size: 0.88rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e4e9ef; }
+    th { color: #344258; background: #edf3f8; font-size: 0.78rem; letter-spacing: 0.025em; }
+    tbody tr:hover { background: #f7fbff; }
     .number { text-align: right; font-variant-numeric: tabular-nums; }
-    .rule { border-left: 4px solid #0078d4; padding: 2px 0 2px 14px; margin: 12px 0; }
+    .rule { padding: 12px 14px; margin: 10px 0; background: var(--surface-subtle); border-left: 4px solid var(--azure); border-radius: 0 8px 8px 0; }
     .confidence-key { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-    .evidence-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+    .evidence-badge { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
     .evidence-badge.verified { color: #0b5a0b; background: #dff3df; }
     .evidence-badge.likely { color: #704d00; background: #fff0c2; }
-    .evidence-badge.unknown { color: #5b6270; background: #e8ebef; }
-    .architect-evidence { background: #fff; border: 1px solid #dbe4ed; border-radius: 10px; margin: 12px 0; box-shadow: 0 2px 8px #0a3d7510; }
-    .architect-evidence summary { cursor: pointer; display: flex; justify-content: space-between; gap: 18px; padding: 16px 18px; font-weight: 650; }
-    .architect-evidence[open] summary { border-bottom: 1px solid #dbe4ed; }
-    .evidence-content { padding: 4px 18px 18px; }
-    .evidence-table { min-width: 1300px; font-size: 13px; }
+    .evidence-badge.unknown { color: #4b5565; background: #e8ebef; }
+    .architect-evidence { margin: 12px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .architect-evidence summary { min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 15px 18px; cursor: pointer; font-weight: 680; }
+    .architect-evidence summary::-webkit-details-marker { display: none; }
+    .architect-evidence summary::after { content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin-left: auto; border-right: 2px solid var(--azure-dark); border-bottom: 2px solid var(--azure-dark); transform: rotate(45deg); }
+    .architect-evidence[open] summary::after { transform: rotate(225deg); }
+    .architect-evidence summary:hover { background: #f7fbff; }
+    .architect-evidence[open] summary { border-bottom: 1px solid var(--line); }
+    .evidence-content { padding: 6px 18px 18px; }
+    .evidence-table { min-width: 1300px; font-size: 0.82rem; }
     .evidence-table th, .evidence-table td { vertical-align: top; }
     .evidence-table th:nth-child(1), .evidence-table td:nth-child(1),
     .evidence-table th:nth-child(2), .evidence-table td:nth-child(2),
@@ -78,86 +177,413 @@
     .evidence-table th:nth-child(5), .evidence-table td:nth-child(5),
     .evidence-table th:nth-child(6), .evidence-table td:nth-child(6),
     .evidence-table th:nth-child(7), .evidence-table td:nth-child(7) { white-space: nowrap; }
-    .evidence-table small { color: #536779; }
-    .routing-context { display: flex; align-items: flex-start; flex-direction: column; gap: 6px; }
-    .method-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 16px; }
-    .method-grid h3 { color: #0a3d75; margin-bottom: 6px; }
-    footer { margin-top: 40px; color: #536779; font-size: 13px; }
-    a { color: #005a9e; }
-    .table-scroll { overflow-x: auto; scrollbar-gutter: stable; }
+    .evidence-table small { color: var(--muted); }
+    .routing-context { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+                    footer { margin-top: 56px; padding: 24px 0 0; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); }
+    .table-scroll { overflow-x: auto; scrollbar-gutter: stable; border: 1px solid var(--line); border-radius: 12px; }
     code { overflow-wrap: anywhere; }
-    @media (max-width: 720px) {
-      main { padding: 18px; }
-      .before-after { grid-template-columns: 1fr; }
-      .architect-evidence summary { align-items: flex-start; flex-direction: column; gap: 6px; }
-      .arrow { transform: rotate(90deg); justify-self: center; }
-      .proof-grid { grid-template-columns: 1fr; }
-      .target-grid { grid-template-columns: 1fr; }
+    .hero .tagline { margin: 0 0 10px; color: #fff; font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-weight: 700; letter-spacing: -0.01em; }
+    .scope-line { max-width: none; margin: 16px 0 0; color: #e6f4ff; font-size: 0.92rem; }
+    .scope-line strong { color: #fff; }
+    .header-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+    .header-links a { min-height: 44px; display: inline-flex; align-items: center; color: #fff; font-weight: 650; }
+    .kpi-groups { display: grid; gap: 26px; }
+.kpi-group { padding-left: 14px; border-left: 3px solid var(--azure); }
+.kpi-group-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; }
+.kpi-group-head p { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+.kpi-group-head a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; font-size: 0.88rem; }
+    .kpi-group-title { margin: 0; color: var(--azure-dark); font-size: 1.15rem; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .kpi-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+    .kpi-card h4 { margin: 0; font-size: 1rem; }
+    .kpi-card .label { margin-top: 0; }
+    .kpi-project { color: var(--azure-dark); font-size: 0.84rem; font-weight: 750; }
+.kpi-outcome { color: var(--success); font-size: 0.78rem; font-weight: 750; }
+.kpi-impact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border-left: 4px solid var(--success); border-radius: 6px; background: var(--success-soft); }
+.kpi-impact-before { display: grid; gap: 2px; }
+.kpi-impact-before span { color: var(--muted); font-size: 0.76rem; font-weight: 650; }
+.kpi-impact-before strong { color: var(--ink); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.kpi-impact-change { color: var(--success); font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi-facts, .attention-facts { display: grid; gap: 8px; margin: 4px 0 0; }
+    .kpi-facts div, .attention-facts div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; }
+    .kpi-facts dt, .attention-facts dt { color: var(--muted); font-size: 0.78rem; font-weight: 650; }
+    .kpi-facts dd, .attention-facts dd { margin: 0; font-size: 0.86rem; }
+    .target-text { margin-left: 6px; }
+    .kpi-trend { padding-top: 10px; border-top: 1px solid var(--line); }
+    .kpi-trend-title { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.78rem; font-weight: 650; }
+    .trend-unavailable { margin: 0; color: var(--muted); font-size: 0.84rem; font-style: italic; }
+    .mini-trend { height: 44px; display: flex; align-items: flex-end; gap: 4px; }
+    .mini-bar { flex: 1; min-width: 6px; background: var(--azure); border-radius: 3px 3px 0 0; }
+    .mini-trend-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.74rem; }
+.member-note { margin-left: 6px; color: var(--muted); font-size: 0.78rem; }
+    .kpi-definition { margin: 0; color: var(--muted); font-size: 0.84rem; }
+    .kpi-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; margin-top: auto; color: var(--muted); font-size: 0.78rem; }
+    .kpi-footer a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid; border-radius: 999px; font-size: 0.74rem; font-weight: 750; white-space: nowrap; }
+    .status-badge.met { color: #0b5a0b; background: var(--success-soft); border-color: #b7d8b7; }
+    .status-badge.below { color: var(--danger); background: #fdecee; border-color: #f1bbbf; }
+    .status-badge.aging, .status-badge.concentration { color: var(--warning); background: var(--warning-soft); border-color: #ead18a; }
+    .status-badge.confidence, .status-badge.none { color: #4b5565; background: #eef1f4; border-color: #cfd6de; }
+    .attention-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: attention; }
+    .attention-item { position: relative; padding: 18px 20px 18px 62px; counter-increment: attention; }
+    .attention-item::before { content: counter(attention); position: absolute; top: 18px; left: 18px; width: 30px; height: 30px; display: grid; place-items: center; color: #fff; background: var(--azure-dark); border-radius: 50%; font-weight: 750; }
+    .attention-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; margin-bottom: 12px; }
+    .attention-head h3 { margin: 0; }
+    .attention-head a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }
+    .attention-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .attention-facts div { grid-template-columns: 1fr; gap: 2px; }
+    .empty-state { padding: 18px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+    .action-table td { vertical-align: top; font-size: 0.9rem; }
+    .action-signal { display: block; margin-top: 6px; font-weight: 650; }
+    .diagnostic-block { scroll-margin-top: 88px; margin-bottom: 18px; }
+    .diagnostic-block h3 { margin-bottom: 14px; font-size: 1.3rem; }
+    .data-disclosure { margin: 10px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .data-disclosure summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; cursor: pointer; font-weight: 680; }
+    .data-disclosure summary::-webkit-details-marker { display: none; }
+    .data-disclosure summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--azure-dark); border-bottom: 2px solid var(--azure-dark); transform: rotate(45deg); }
+    .data-disclosure[open] summary::after { transform: rotate(225deg); }
+    .disclosure-content { display: grid; gap: 16px; padding: 4px 18px 18px; }
+    .limitations-list { margin: 18px 0 0; padding-left: 20px; }
+    .limitations-list li { margin: 6px 0; }
+    @media (max-width: 900px) {
+      .report-meta, .outcome-grid { grid-template-columns: 1fr 1fr; }
+          .section-heading { grid-template-columns: 1fr; gap: 8px; }
     }
-    .headline-stat { display: flex; align-items: center; gap: 22px; background: #f0f7ff; border: 1px solid #bcdcff; border-radius: 10px; padding: 18px 22px; margin: 18px 0; }
-    .headline-stat .big { font-size: 40px; font-weight: 800; color: #005a9e; line-height: 1; }
-    .headline-stat .big small { display: block; font-size: 13px; font-weight: 600; color: #536779; margin-top: 4px; }
+    @media (max-width: 720px) {
+      main { padding: 12px 14px 40px; }
+      .hero { padding: 20px 20px 30px; border-radius: 16px; }
+      .report-topbar { align-items: flex-start; flex-direction: column; margin-bottom: 42px; }
+      .primary-nav { width: 100%; }
+      .primary-nav a { flex: 1; justify-content: center; }
+      .report-meta, .outcome-grid, .split, .proof-grid, .target-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .attention-head { grid-template-columns: 1fr; }
+      .report-meta span { min-height: auto; }
+      .section-nav { margin-bottom: 34px; border-radius: 10px; }
+      .before-after { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); justify-self: center; }
+      .architect-evidence summary { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .funnel-row { grid-template-columns: 1fr; }
+      .backlog-row { grid-template-columns: 90px 1fr 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media print {
+      body { background: #fff; }
+      main { max-width: none; padding: 0; }
+      .hero { color: #000; background: #fff; border: 2px solid #000; box-shadow: none; }
+      .hero .lede, .report-meta span, .report-meta strong, .scope-line strong { color: #000; }
+      .report-meta { background: #fff; border-color: #999; }
+      .report-meta span { background: #fff; }
+      .primary-nav, .section-nav, .skip-link, .header-links { display: none; }
+      .story, .outcome-card, .kpi-card, .attention-item, .chart, .architect-evidence { box-shadow: none; break-inside: avoid; }
+      .hero .tagline, .scope-line, .header-links a { color: #000; }
+      details > :not(summary) { display: block !important; }
+      .architect-evidence { break-inside: auto; }
+      .table-scroll { overflow: visible; border: 0; }
+      .chart svg, .evidence-table { min-width: 0; width: 100%; }
+      .evidence-table { font-size: 8pt; }
+      .evidence-table th, .evidence-table td { white-space: normal !important; }
+      a { color: #000; }
+    }
 </style>
 </head>
 <body>
 <main>
-  <div class="hero">
-    <h1>Azure SDK Automation: Process Impact Review</h1>
-    <div class="subtle">Aggregate report covering data-plane review routing, protected-label enforcement, and package-name approval.</div>
+  <a class="skip-link" href="#outcomes" data-refresh-key="skip:outcomes">Skip to report content</a>
+  <header class="hero">
+    <div class="report-topbar">
+      <div class="report-brand">Azure SDK Engineering System</div>
+      <nav class="primary-nav" aria-label="Report pages">
+        <a href="index.html" aria-current="page" data-refresh-key="page:impact-overview">Impact overview</a>
+        <a href="architect-insights.html" data-refresh-key="page:architect-insights">Architect insights</a>
+      </nav>
+    </div>
+    <h1>Azure SDK Automation Impact</h1>
+    <p class="tagline">Build the System. Own the Outcome.</p>
+    <p class="lede">See where automation is improving engineering outcomes, where risk is accumulating, and which system-level intervention deserves attention next.</p>
     <div class="report-meta">
-      <span><strong>Evidence through:</strong> Dec 8, 2026</span>
-      <span><strong>Refreshed:</strong> <time datetime="2026-12-08T04:24:15.691Z">2026-12-08T04:24:15.691Z</time></span>
-      <span><strong>Source:</strong> Azure/azure-rest-api-specs workflow and PR history</span>
-      <span><strong>Status:</strong> Ongoing measurement</span>
+      <span><strong>Last refreshed</strong><time datetime="2026-12-08T23:18:01.246Z">Dec 8, 2026</time></span>
+      <span><strong>Data through</strong>Dec 8, 2026</span>
+      <span><strong>Source</strong>Azure/azure-rest-api-specs workflow runs and PR history</span>
     </div>
-  </div>
+    <p class="scope-line"><strong>Active scope:</strong> Showing reviewer routing, protected-label enforcement, and package-name approval for cumulative windows from each workflow's activation through Dec 8, 2026, compared with the pre-activation baseline where one exists.</p>
+    <nav class="header-links" aria-label="Report reference">
+      <a href="#limitations" data-refresh-key="header:limitations">What this data can and cannot show</a>
+    </nav>
+  </header>
 
-  <h2>Executive summary</h2>
-  <div class="grid">
-    <section class="card">
-      <div class="metric">5 seconds</div>
-      <div class="label">typical completed reviewer assignment after activation</div>
-      <p>Previously 15.8 hours.</p>
-    </section>
-    <section class="card">
-      <div class="metric">7,063</div>
-      <div class="label">legacy protected-label runs preserved</div>
-      <p>6,977 succeeded (98.8% of success/failure outcomes).</p>
-    </section>
-    <section class="card">
-      <div class="metric">100</div>
-      <div class="label">new package-name review cycles after activation</div>
-      <p>45 completed; 8 still open.</p>
-    </section>
-  </div>
-  <div class="story-callout"><strong>Current assessment:</strong> automation has materially reduced reviewer-routing delay and established measurable controls for approval integrity. End-to-end reviewer effort remains under evaluation through lifecycle metrics and reviewer feedback.</div>
+  <nav class="section-nav" aria-label="Impact report sections">
+    <a href="#outcomes" data-refresh-key="section:outcomes">Outcomes</a>
+    <a href="#attention" data-refresh-key="section:attention">What needs attention?</a>
+    <a href="#diagnostics" data-refresh-key="section:diagnostics">Why did it change?</a>
+    <a href="#next-actions" data-refresh-key="section:next-actions">What next?</a>
+    <a href="#supporting-data" data-refresh-key="section:supporting-data">Supporting data</a>
+    <a href="#limitations" data-refresh-key="section:limitations">Limitations</a>
+  </nav>
 
-  <h2 id="data-plane-routing">1. Data-plane reviewer routing</h2>
-  <section class="story">
-    <p class="activation-line"><strong>Measurement activation:</strong> Sep 22, 2026</p>
-    <h3>Measurement objective</h3>
-    <p>Did automation remove the delay between a service team requesting data-plane review and the reviewer team being assigned?</p>
-    <div class="before-after">
-      <div class="period">
-        <strong>Before measured activation</strong>
-        <div class="metric">15.8 hours</div>
-        <div>completed-pair P50</div>
-        <p>5 completed assignments from 28 observed triggers. P95 was 20.7 hours.</p>
-      </div>
-      <div class="arrow">→</div>
-      <div class="period">
-        <strong>After measured activation</strong>
-        <div class="metric">5 seconds</div>
-        <div>completed-pair P50</div>
-        <p>39 completed assignments from 52 observed triggers. P95 was 7 seconds.</p>
-      </div>
-    </div>
-    <p class="good">The typical completed routing wait moved from 15.8 hours to 5 seconds.</p>
-    <p><strong>End-to-end review:</strong> 17 of 51 treatment requests reached signoff. 7 remain open; the oldest has been open 27.4 days.</p>
-    <div class="split">
+  <section id="outcomes" class="report-section">
+    <div class="section-heading">
       <div>
-        <h3>Treatment funnel</h3>
-        <div class="funnel"><div class="funnel-row">
+        <span class="section-number">Overview</span>
+        <h2>Outcomes and system health</h2>
+      </div>
+      <p>Grouped by automation, in the same order as the diagnostics below. Each card states its window, comparison, better direction, target, and monthly trend. Targets are proposals until owners agree them.</p>
+    </div>
+    <div class="kpi-groups"><div class="kpi-group">
+        <div class="kpi-group-head">
+          <div>
+            <h3 class="kpi-group-title">Data-plane reviewer routing</h3>
+            <p>Assigns the data-plane API reviewer team when a spec PR requests review.</p>
+          </div>
+          <a href="#why-routing" data-refresh-key="group:routing">Diagnostics for Data-plane reviewer routing</a>
+        </div>
+        <div class="kpi-grid"><article class="kpi-card">
+    <div class="kpi-project">Data-plane reviewer routing</div>
+    <div class="kpi-outcome">Outcome: more requests reach reviewers</div>
+    <h4>Review requests that reached reviewers</h4>
+    <div class="metric">75.0%</div>
+    <div class="label">39 of 52 eligible requests</div>
+    <div class="kpi-impact">
+      <div class="kpi-impact-before"><span>Before activation</span><strong>17.9%</strong><span>5 of 28 requests</span></div>
+      <div class="kpi-impact-change">+57.1 points</div>
+    </div>
+    <dl class="kpi-facts">
+      <div><dt>Window</dt><dd>Since Sep 22, 2026</dd></div>
+      
+      <div><dt>Better direction</dt><dd>Higher is better</dd></div>
+      <div><dt>Target</dt><dd><span class="status-badge none"><span aria-hidden="true">○</span>Target not yet defined</span><span class="target-text"></span></dd></div>
+    </dl>
+    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Share of review requests routed by month: Sep 26 44.4%, Oct 26 70.4%, Nov 26 100.0%, Dec 26 100.0%"><span class="mini-bar" style="height:44.44444444444444%" title="Sep 26: 44.4%"></span><span class="mini-bar" style="height:70.37037037037037%" title="Oct 26: 70.4%"></span><span class="mini-bar" style="height:100%" title="Nov 26: 100.0%"></span><span class="mini-bar" style="height:100%" title="Dec 26: 100.0%"></span></div>
+    <div class="mini-trend-axis"><span>Sep 26: 44.4%</span><span>Dec 26: 100.0%</span></div></div>
+    <p class="kpi-definition">Eligible data-plane review requests that received a reviewer-team assignment.</p>
+    <div class="kpi-footer"><span>Data through Dec 8, 2026</span><a href="#why-routing" data-refresh-key="kpi:routing-coverage">View diagnostics</a></div>
+  </article><article class="kpi-card">
+    <div class="kpi-project">Data-plane reviewer routing</div>
+    <div class="kpi-outcome">Outcome: reduced wait time</div>
+    <h4>Typical wait for reviewer routing</h4>
+    <div class="metric">5 seconds</div>
+    <div class="label">P50 of 39 completed assignments. P95 7 seconds.</div>
+    <div class="kpi-impact">
+      <div class="kpi-impact-before"><span>Before activation</span><strong>15.8 hours</strong><span>typical wait</span></div>
+      <div class="kpi-impact-change">11,377x faster</div>
+    </div>
+    <dl class="kpi-facts">
+      <div><dt>Window</dt><dd>Since Sep 22, 2026</dd></div>
+      
+      <div><dt>Better direction</dt><dd>Lower is better</dd></div>
+      <div><dt>Target</dt><dd><span class="status-badge met"><span aria-hidden="true">✓</span>Meeting proposed target</span><span class="target-text">Proposed, not yet agreed: under 1 minute</span></dd></div>
+    </dl>
+    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="P50 wait for routing by month: Sep 26 5 seconds, Oct 26 5 seconds, Nov 26 5 seconds, Dec 26 5 seconds"><span class="mini-bar" style="height:100%" title="Sep 26: 5 seconds"></span><span class="mini-bar" style="height:100%" title="Oct 26: 5 seconds"></span><span class="mini-bar" style="height:100%" title="Nov 26: 5 seconds"></span><span class="mini-bar" style="height:100%" title="Dec 26: 5 seconds"></span></div>
+    <div class="mini-trend-axis"><span>Sep 26: 5 seconds</span><span>Dec 26: 5 seconds</span></div></div>
+    <p class="kpi-definition">Time from a review request to the reviewer-team assignment. Excludes time spent reviewing.</p>
+    <div class="kpi-footer"><span>Data through Dec 8, 2026</span><a href="#why-routing" data-refresh-key="kpi:routing-wait">View diagnostics</a></div>
+  </article></div>
+      </div><div class="kpi-group">
+        <div class="kpi-group-head">
+          <div>
+            <h3 class="kpi-group-title">Protected-label enforcement</h3>
+            <p>Reverses approval labels applied by people who are not authorized to apply them.</p>
+          </div>
+          <a href="#why-integrity" data-refresh-key="group:integrity">Diagnostics for Protected-label enforcement</a>
+        </div>
+        <div class="kpi-grid"><article class="kpi-card">
+    <div class="kpi-project">Protected-label enforcement</div>
+    <div class="kpi-outcome">Outcome: dependable enforcement</div>
+    <h4>Protected-label workflow success</h4>
+    <div class="metric">98.8%</div>
+    <div class="label">6,977 succeeded, 86 failed</div>
+    
+    <dl class="kpi-facts">
+      <div><dt>Window</dt><dd>Since Jul 20, 2026. Last run Oct 15, 2026.</dd></div>
+      <div><dt>Compared with</dt><dd>No pre-automation baseline exists</dd></div>
+      <div><dt>Better direction</dt><dd>Higher is better</dd></div>
+      <div><dt>Target</dt><dd><span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span><span class="target-text">Proposed, not yet agreed: 99.5%</span></dd></div>
+    </dl>
+    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Workflow success rate by month: Jul 26 100.0%, Aug 26 97.5%, Sep 26 99.5%, Oct 26 98.4%"><span class="mini-bar" style="height:100%" title="Jul 26: 100.0%"></span><span class="mini-bar" style="height:97.50752041254835%" title="Aug 26: 97.5%"></span><span class="mini-bar" style="height:99.53982300884957%" title="Sep 26: 99.5%"></span><span class="mini-bar" style="height:98.4423676012461%" title="Oct 26: 98.4%"></span></div>
+    <div class="mini-trend-axis"><span>Jul 26: 100.0%</span><span>Oct 26: 98.4%</span></div></div>
+    <p class="kpi-definition">Successful runs divided by successful plus failed runs. Skipped and cancelled runs are excluded.</p>
+    <div class="kpi-footer"><span>Data through Dec 8, 2026</span><a href="#why-integrity" data-refresh-key="kpi:protected-label-reliability">View diagnostics</a></div>
+  </article><article class="kpi-card">
+    <div class="kpi-project">Protected-label enforcement</div>
+    <div class="kpi-outcome">Outcome: unauthorized approvals undone</div>
+    <h4>Unauthorized protected labels reversed</h4>
+    <div class="metric">116</div>
+    <div class="label">across 69 PRs, from 1,205 protected-label applications</div>
+    
+    <dl class="kpi-facts">
+      <div><dt>Window</dt><dd>Since Jul 20, 2026</dd></div>
+      <div><dt>Compared with</dt><dd>59 affected PRs later merged after correction</dd></div>
+      <div><dt>Better direction</dt><dd>Context only: volume reflects attempts</dd></div>
+      <div><dt>Target</dt><dd><span class="status-badge none"><span aria-hidden="true">○</span>Target not yet defined</span><span class="target-text"></span></dd></div>
+    </dl>
+    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Unauthorized label corrections by month: Jul 26 1, Aug 26 4, Sep 26 17, Oct 26 46, Nov 26 47, Dec 26 1"><span class="mini-bar" style="height:6%" title="Jul 26: 1"></span><span class="mini-bar" style="height:8.51063829787234%" title="Aug 26: 4"></span><span class="mini-bar" style="height:36.17021276595745%" title="Sep 26: 17"></span><span class="mini-bar" style="height:97.87234042553192%" title="Oct 26: 46"></span><span class="mini-bar" style="height:100%" title="Nov 26: 47"></span><span class="mini-bar" style="height:6%" title="Dec 26: 1"></span></div>
+    <div class="mini-trend-axis"><span>Jul 26: 1</span><span>Dec 26: 1</span></div></div>
+    <p class="kpi-definition">Counted once per label removal. Each reversal replaces a manual correction; minutes saved are not yet measured.</p>
+    <div class="kpi-footer"><span>Data through Dec 8, 2026</span><a href="#why-integrity" data-refresh-key="kpi:labels-reversed">View diagnostics</a></div>
+  </article></div>
+      </div><div class="kpi-group">
+        <div class="kpi-group-head">
+          <div>
+            <h3 class="kpi-group-title">Package-name approval</h3>
+            <p>Routes new SDK package names to approvers and tracks each review cycle.</p>
+          </div>
+          <a href="#why-package-names" data-refresh-key="group:package-names">Diagnostics for Package-name approval</a>
+        </div>
+        <div class="kpi-grid"><article class="kpi-card">
+    <div class="kpi-project">Package-name approval</div>
+    <div class="kpi-outcome">Outcome: faster package-name decisions</div>
+    <h4>Package-name reviews completed within five days</h4>
+    <div class="metric">27.7%</div>
+    <div class="label">28 of 101 new review cycles</div>
+    
+    <dl class="kpi-facts">
+      <div><dt>Window</dt><dd>Since Jul 24, 2026</dd></div>
+      <div><dt>Compared with</dt><dd>No pre-automation baseline exists</dd></div>
+      <div><dt>Better direction</dt><dd>Higher is better</dd></div>
+      <div><dt>Target</dt><dd><span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span><span class="target-text">Proposed, not yet agreed: 90.0%</span></dd></div>
+    </dl>
+    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Five-day completion rate by request month: Aug 26 23.5%, Sep 26 28.6%, Oct 26 22.7%, Nov 26 29.4%, Dec 26 66.7%"><span class="mini-bar" style="height:23.52941176470588%" title="Aug 26: 23.5%"></span><span class="mini-bar" style="height:28.57142857142857%" title="Sep 26: 28.6%"></span><span class="mini-bar" style="height:22.727272727272727%" title="Oct 26: 22.7%"></span><span class="mini-bar" style="height:29.411764705882355%" title="Nov 26: 29.4%"></span><span class="mini-bar" style="height:66.66666666666666%" title="Dec 26: 66.7%"></span></div>
+    <div class="mini-trend-axis"><span>Aug 26: 23.5%</span><span>Dec 26: 66.7%</span></div></div>
+    <p class="kpi-definition">New cycles fully approved within five days of the request, with open cycles included. The trend counts only cycles at least five days old.</p>
+    <div class="kpi-footer"><span>Data through Dec 8, 2026</span><a href="#why-package-names" data-refresh-key="kpi:package-name-five-day">View diagnostics</a></div>
+  </article></div>
+      </div></div>
+  </section>
+
+  <section id="attention" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Exceptions</span>
+        <h2>What needs attention?</h2>
+      </div>
+      <p>Exceptions requiring investigation, ranked by materiality: missed targets first, then aging work, concentration, data confidence, and signals without a target. The rules are fixed, so the order is reproducible.</p>
+    </div>
+    <ol class="attention-list"><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span>
+          <h3>Package-name reviews completed within five days</h3>
+          <a href="#why-package-names" data-refresh-key="attention:package-name-five-day">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>27.7% (28 of 101)</dd></div>
+          <div><dt>Threshold</dt><dd>Proposed target, not yet agreed: 90.0%</dd></div>
+          <div><dt>Affected scope</dt><dd>101 new review cycles</dd></div>
+          <div><dt>Duration</dt><dd>Cumulative since Jul 24, 2026</dd></div>
+          <div><dt>Data confidence</dt><dd>High: observed PR label history</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span>
+          <h3>Protected-label workflow operational success</h3>
+          <a href="#why-integrity" data-refresh-key="attention:protected-label-reliability">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>98.8% (86 failed of 7,063 runs)</dd></div>
+          <div><dt>Threshold</dt><dd>Proposed target, not yet agreed: 99.5%</dd></div>
+          <div><dt>Affected scope</dt><dd>All protected-label workflow runs</dd></div>
+          <div><dt>Duration</dt><dd>Cumulative since Jul 20, 2026. Last run Oct 15, 2026</dd></div>
+          <div><dt>Data confidence</dt><dd>High: GitHub Actions run conclusions</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span>
+          <h3>Package-name reviews waiting longer than 14 days</h3>
+          <a href="#why-package-names" data-refresh-key="attention:package-name-aging">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>3 of 7 open cycles</dd></div>
+          <div><dt>Threshold</dt><dd>Attention rule: open longer than 14 days. Target not yet defined.</dd></div>
+          <div><dt>Affected scope</dt><dd>Open PRs only</dd></div>
+          <div><dt>Duration</dt><dd>Each has been open longer than 14 days</dd></div>
+          <div><dt>Data confidence</dt><dd>High: current PR state</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span>
+          <h3>Architecture reviews waiting longer than 14 days</h3>
+          <a href="#why-routing" data-refresh-key="attention:architecture-review-aging">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>1 of 6 open requests</dd></div>
+          <div><dt>Threshold</dt><dd>Attention rule: open longer than 14 days. Target not yet defined.</dd></div>
+          <div><dt>Affected scope</dt><dd>Open data-plane review requests</dd></div>
+          <div><dt>Duration</dt><dd>Oldest open: 28.2 days</dd></div>
+          <div><dt>Data confidence</dt><dd>High: current PR state</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge concentration"><span aria-hidden="true">◆</span>Concentration</span>
+          <h3>Valid signoffs concentrated on one reviewer</h3>
+          <a href="architect-insights.html#decision-work" data-refresh-key="attention:signoff-concentration">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>One reviewer applied 10 of 17 valid signoffs (58.8%)</dd></div>
+          <div><dt>Threshold</dt><dd>Attention rule: one reviewer above 50% of signoffs. Target not yet defined.</dd></div>
+          <div><dt>Affected scope</dt><dd>Observed valid signoffs since activation</dd></div>
+          <div><dt>Duration</dt><dd>Cumulative</dd></div>
+          <div><dt>Data confidence</dt><dd>High: observed signoff labels</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge confidence"><span aria-hidden="true">?</span>Data confidence</span>
+          <h3>Reviewer membership not read from the live team</h3>
+          <a href="architect-insights.html#decision-work" data-refresh-key="attention:reviewer-roster-not-live">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>11 current and 4 former members from the saved ledger</dd></div>
+          <div><dt>Threshold</dt><dd>Expected: membership read from the live GitHub team each refresh</dd></div>
+          <div><dt>Affected scope</dt><dd>Per-reviewer views on the architect page</dd></div>
+          <div><dt>Duration</dt><dd>Ledger last refreshed Dec 8, 2026</dd></div>
+          <div><dt>Data confidence</dt><dd>Limited: recent membership changes may be missing</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge none"><span aria-hidden="true">○</span>No target set</span>
+          <h3>Lowest package-name workflow success rate</h3>
+          <a href="#supporting-data" data-refresh-key="attention:package-name-workflow-reliability">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>validateLabels: 92.5% operational success</dd></div>
+          <div><dt>Threshold</dt><dd>Target not yet defined</dd></div>
+          <div><dt>Affected scope</dt><dd>9,215 runs, 4,215 skipped</dd></div>
+          <div><dt>Duration</dt><dd>Cumulative since Jul 24, 2026</dd></div>
+          <div><dt>Data confidence</dt><dd>High: GitHub Actions run conclusions</dd></div>
+        </dl>
+      </li></ol>
+  </section>
+
+  <section id="diagnostics" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Diagnostics</span>
+        <h2>Why did it change?</h2>
+      </div>
+      <p>The evidence behind each signal. Charts use one axis, and each has a table alternative under supporting data.</p>
+    </div>
+
+    <div id="why-routing" class="story diagnostic-block">
+      <h3>Reviewer routing: requests reach reviewers in seconds</h3>
+      <div class="before-after">
+        <div class="period">
+          <strong>Before activation</strong>
+          <div class="metric">15.8 hours</div>
+          <div>P50 wait for routing</div>
+          <p>5 completed assignments from 28 observed triggers. P95 was 20.7 hours.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="period">
+          <strong>After activation</strong>
+          <div class="metric">5 seconds</div>
+          <div>P50 wait for routing</div>
+          <p>39 completed assignments from 52 observed triggers. P95 was 7 seconds.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <h4>From request to signoff</h4>
+          <div class="funnel"><div class="funnel-row">
         <div class="funnel-label"><strong>51</strong><span>review requested</span></div>
         <div class="track"><div class="fill " style="width:100%"></div></div>
       </div><div class="funnel-row">
@@ -167,16 +593,17 @@
         <div class="funnel-label"><strong>17</strong><span>architecture signoff</span></div>
         <div class="track"><div class="fill complete" style="width:33.33333333333333%"></div></div>
       </div></div>
+          <p>17 of 51 requests reached signoff. 6 remain open; the oldest has waited 28.2 days.</p>
+        </div>
+        <div>
+          <h4>Open architecture reviews by age</h4>
+          <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>3</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div></div>
+          <p>6 requests are waiting for an architecture outcome. These are open reviews, not automation failures.</p>
+        </div>
       </div>
-      <div>
-        <h3>Open architecture-review backlog</h3>
-        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>3</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:66.66666666666666%"></div></div><strong>2</strong></div></div>
-        <p>7 requests remain open. This is work still waiting for a completed architecture outcome, not automation failures.</p>
-      </div>
-    </div>
-    <figure class="chart">
+      <figure class="chart">
     <figcaption>Weekly architecture-review flow</figcaption>
-    <p class="chart-note">Blue bars show requests opened in each week. Green bars show signoffs completed in each week; those signoffs may relate to requests opened earlier.</p>
+    <p class="chart-note">Opened and completed requests per week. A completion may belong to a request opened earlier.</p>
     <svg viewBox="0 0 820 300" role="img" aria-label="Weekly architecture-review flow">
       <line x1="48" y1="242" x2="800" y2="242" stroke="#dfe6ee"/><text x="40" y="246" text-anchor="end">0</text><line x1="48" y1="190" x2="800" y2="190" stroke="#dfe6ee"/><text x="40" y="194" text-anchor="end">3</text><line x1="48" y1="138" x2="800" y2="138" stroke="#dfe6ee"/><text x="40" y="142" text-anchor="end">6</text><line x1="48" y1="86" x2="800" y2="86" stroke="#dfe6ee"/><text x="40" y="90" text-anchor="end">8</text><line x1="48" y1="34" x2="800" y2="34" stroke="#dfe6ee"/><text x="40" y="38" text-anchor="end">11</text>
       
@@ -263,98 +690,67 @@
       <g class="legend"><rect x="48" y="286" width="12" height="12" fill="#0078d4"/><text x="66" y="296">Opened that week</text><rect x="188" y="286" width="12" height="12" fill="#107c10"/><text x="206" y="296">Completed that week</text></g>
     </svg>
   </figure>
-    <div class="proof-grid">
-      <div class="proved">
-        <h4>Supported finding</h4>
-        <p>The routing queue was removed for matched completed assignments. Requests now reach the reviewer team in seconds instead of hours.</p>
-      </div>
-      <div class="unproved">
-        <h4>Evidence still required</h4>
-        <p>Only 15 treatment reviews have a complete request, assignment, and signoff trace. That is not enough to claim architects review faster or save hours.</p>
+      <div class="proof-grid">
+        <div class="proved"><h4>Supported</h4><p>Routing delay was removed for matched completed assignments.</p></div>
+        <div class="unproved"><h4>Not yet supported</h4><p>Only 15 reviews have a full request, assignment, and signoff trace. That is not enough to claim faster architecture decisions.</p></div>
       </div>
     </div>
-    <p><strong>Evidence basis:</strong> 5 matched assignments before activation and 39 after activation. End-to-end signoff is reported separately from routing latency.</p>
-    <p><strong>Proposed target:</strong> P50 under one minute for eligible PRs, then measure request-to-signoff separately from routing.</p>
-  </section>
 
-  <h2 id="protected-label-integrity">2. Protected-label approval integrity</h2>
-  <section class="story">
-    <p class="activation-line"><strong>Workflow activation:</strong> Jul 20, 2026</p>
-    <h3>Measurement objective</h3>
-    <p>How reliably does automation enforce approval policy, and can the legacy baseline survive the move into the Automation App?</p>
-    <div class="grid">
-      <div class="period"><div class="metric">98.8%</div><div>legacy operational success</div><p>6977 succeeded and 86 failed. Skipped or cancelled runs are not silently treated as failures.</p></div>
-      <div class="period"><div class="metric">1176</div><div>protected-label applications</div><p>Evaluated against the configuration active at each event time.</p></div>
-      <div class="period"><div class="metric">116</div><div>unauthorized attempts reversed</div><p>Across 69 pull requests.</p></div>
-      <div class="period"><div class="metric">22</div><div>configuration revisions retained</div><p>Workflow first committed Jul 20, 2026.</p></div>
-    </div>
-    <div class="headline-stat">
-      <div class="big">116<small>unauthorized bypass attempts caught</small></div>
-      <div class="big">85.5%<small>of affected PRs later merged after correction</small></div>
-    </div>
-    <div class="split">
-      <div>
-        <h3>Unauthorized protected-label events by policy</h3>
-        <div class="backlog"><div class="backlog-row"><span>package-name approval labels</span><div class="track"><div class="fill" style="width:19.642857142857142%"></div></div><strong>11</strong></div><div class="backlog-row"><span>data-plane-review-signoff label</span><div class="track"><div class="fill" style="width:12.5%"></div></div><strong>7</strong></div><div class="backlog-row"><span>Skip-ReleasePlan-Automation label</span><div class="track"><div class="fill" style="width:26.785714285714285%"></div></div><strong>15</strong></div><div class="backlog-row"><span>breaking-change approval labels</span><div class="track"><div class="fill" style="width:48.214285714285715%"></div></div><strong>27</strong></div><div class="backlog-row"><span>other protected labels</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>56</strong></div></div>
+    <div id="why-integrity" class="story diagnostic-block">
+      <h3>Approval integrity: where corrections come from</h3>
+      <div class="split">
+        <div>
+          <h4>Corrections by policy</h4>
+          <div class="backlog"><div class="backlog-row"><span>package-name approval labels</span><div class="track"><div class="fill" style="width:19.642857142857142%"></div></div><strong>11</strong></div><div class="backlog-row"><span>data-plane-review-signoff label</span><div class="track"><div class="fill" style="width:12.5%"></div></div><strong>7</strong></div><div class="backlog-row"><span>Skip-ReleasePlan-Automation label</span><div class="track"><div class="fill" style="width:26.785714285714285%"></div></div><strong>15</strong></div><div class="backlog-row"><span>breaking-change approval labels</span><div class="track"><div class="fill" style="width:48.214285714285715%"></div></div><strong>27</strong></div><div class="backlog-row"><span>other protected labels</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>56</strong></div></div>
+        </div>
+        <div>
+          <h4>PR outcome after correction</h4>
+          <div class="backlog"><div class="backlog-row"><span>later merged</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>59</strong></div><div class="backlog-row"><span>closed unmerged</span><div class="track"><div class="fill" style="width:10.16949152542373%"></div></div><strong>6</strong></div><div class="backlog-row"><span>still open</span><div class="track"><div class="fill" style="width:6.779661016949152%"></div></div><strong>4</strong></div></div>
+        </div>
       </div>
-      <div>
-        <h3>PR outcome after correction</h3>
-        <div class="backlog"><div class="backlog-row"><span>later merged</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>59</strong></div><div class="backlog-row"><span>closed unmerged</span><div class="track"><div class="fill" style="width:10.16949152542373%"></div></div><strong>6</strong></div><div class="backlog-row"><span>still open</span><div class="track"><div class="fill" style="width:6.779661016949152%"></div></div><strong>4</strong></div></div>
+      <h4>Corrections by month</h4>
+      <div class="backlog"><div class="backlog-row"><span>Jul 26</span><div class="track"><div class="fill" style="width:2.127659574468085%"></div></div><strong>1</strong></div><div class="backlog-row"><span>Aug 26</span><div class="track"><div class="fill" style="width:8.51063829787234%"></div></div><strong>4</strong></div><div class="backlog-row"><span>Sep 26</span><div class="track"><div class="fill" style="width:36.17021276595745%"></div></div><strong>17</strong></div><div class="backlog-row"><span>Oct 26</span><div class="track"><div class="fill" style="width:97.87234042553192%"></div></div><strong>46</strong></div><div class="backlog-row"><span>Nov 26</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>47</strong></div><div class="backlog-row"><span>Dec 26</span><div class="track"><div class="fill" style="width:2.127659574468085%"></div></div><strong>1</strong></div></div>
+      <p>The workflow ran 7,063 times with 98.8% operational success. The 86 failed runs are not yet classified by cause, so the gap to the 99.5% target cannot be attributed yet.</p>
+      <div class="proof-grid">
+        <div class="proved"><h4>Supported</h4><p>116 unauthorized protected-label states were detected and reversed across 69 PRs, evaluated against 22 retained policy revisions.</p></div>
+        <div class="unproved"><h4>Not yet supported</h4><p>Reversal is observed. Blocking at merge is not measured, so it is not claimed.</p></div>
       </div>
     </div>
-    <h3>Flagged attempts, month over month</h3>
-    <p class="subtle">Every entry below was an unauthorized protected-label state that automation detected and reversed.</p>
-    <div class="backlog"><div class="backlog-row"><span>Jul 26</span><div class="track"><div class="fill" style="width:2.127659574468085%"></div></div><strong>1</strong></div><div class="backlog-row"><span>Aug 26</span><div class="track"><div class="fill" style="width:8.51063829787234%"></div></div><strong>4</strong></div><div class="backlog-row"><span>Sep 26</span><div class="track"><div class="fill" style="width:36.17021276595745%"></div></div><strong>17</strong></div><div class="backlog-row"><span>Oct 26</span><div class="track"><div class="fill" style="width:97.87234042553192%"></div></div><strong>46</strong></div><div class="backlog-row"><span>Nov 26</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>47</strong></div><div class="backlog-row"><span>Dec 26</span><div class="track"><div class="fill" style="width:2.127659574468085%"></div></div><strong>1</strong></div></div>
-    <div class="proved">
-      <h4>Supported finding</h4>
-      <p>116 unauthorized protected-label attempts were detected and reversed across 69 PRs. 59 affected PRs later continued to merge after correction.</p>
-    </div>
-    <p><strong>Proposed target:</strong> at least 99.5% execution success, 100% reversal of observed unauthorized actions, and no unauthorized protected state at merge.</p>
-  </section>
 
-  <h2>3. Package-name approval lifecycle</h2>
-  <section class="story">
-    <p class="activation-line"><strong>Workflow-set activation:</strong> Jul 24, 2026</p>
-    <h3>Measurement objective</h3>
-    <p>How much review demand enters the process, how quickly does it finish, and how much old work was already waiting when the current workflow set became active?</p>
-    <div class="grid">
-      <div class="period"><div class="metric">17</div><div>observed carryover reviews at activation</div><p>2 later completed; 0 remain open.</p></div>
-      <div class="period"><div class="metric">100</div><div>new reviews after activation</div><p>45 completed; 8 are actively open.</p></div>
-      <div class="period"><div class="metric">1.9 days</div><div>new-review P50 to full approval</div><p>Open reviews are excluded from this percentile and remain in backlog.</p></div>
-      <div class="period"><div class="metric">11</div><div>observed unauthorized corrections</div><p>Derived only from durable warning evidence.</p></div>
-    </div>
-    <h3>How quickly the new cohort reaches full approval</h3>
-    <div class="target-grid"><div class="target-card"><strong>18.0%</strong><span>completed within 1d</span><small>18 of 100 new reviews</small></div><div class="target-card"><strong>27.0%</strong><span>completed within 3d</span><small>27 of 100 new reviews</small></div><div class="target-card"><strong>29.0%</strong><span>completed within 5d</span><small>29 of 100 new reviews</small></div></div>
-    <div class="split">
-      <div>
-        <h3>Open package-name backlog</h3>
-        <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:25%"></div></div><strong>1</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:75%"></div></div><strong>3</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>4</strong></div></div>
-        <p>8 new review cycles are on PRs that are still open. 4 have been open longer than 14 days.</p>
-      </div>
-      <div>
-        <h3>Process funnel</h3>
-        <div class="funnel"><div class="funnel-row">
-        <div class="funnel-label"><strong>100</strong><span>new review cycles</span></div>
+    <div id="why-package-names" class="story diagnostic-block">
+      <h3>Package names: why completion lags the target</h3>
+      <div class="target-grid"><div class="target-card"><strong>17.8%</strong><span>completed within 1d</span><small>18 of 101 new reviews</small></div><div class="target-card"><strong>25.7%</strong><span>completed within 3d</span><small>26 of 101 new reviews</small></div><div class="target-card"><strong>27.7%</strong><span>completed within 5d</span><small>28 of 101 new reviews</small></div></div>
+      <div class="split">
+        <div>
+          <h4>From new cycle to approval</h4>
+          <div class="funnel"><div class="funnel-row">
+        <div class="funnel-label"><strong>101</strong><span>new review cycles</span></div>
         <div class="track"><div class="fill " style="width:100%"></div></div>
       </div><div class="funnel-row">
         <div class="funnel-label"><strong>45</strong><span>fully approved</span></div>
-        <div class="track"><div class="fill complete" style="width:45%"></div></div>
+        <div class="track"><div class="fill complete" style="width:44.554455445544555%"></div></div>
       </div><div class="funnel-row">
-        <div class="funnel-label"><strong>29</strong><span>approved within 5 days</span></div>
-        <div class="track"><div class="fill complete" style="width:28.999999999999996%"></div></div>
+        <div class="funnel-label"><strong>28</strong><span>approved within 5 days</span></div>
+        <div class="track"><div class="fill complete" style="width:27.722772277227726%"></div></div>
       </div></div>
+          <p>P50 to full approval is 1.9 days. Open cycles stay in the denominator.</p>
+        </div>
+        <div>
+          <h4>Open package-name reviews by age</h4>
+          <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>3</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>3</strong></div></div>
+          <p>7 cycles are on open PRs; 3 have waited longer than 14 days. 15 reviews were already waiting at activation.</p>
+        </div>
       </div>
-    </div>
-    <figure class="chart">
+      <figure class="chart">
     <figcaption>Weekly package-name review flow</figcaption>
-    <p class="chart-note">Blue bars show review cycles opened in each week. Green bars show cycles completed in each week; a completed cycle may have opened in a prior week.</p>
+    <p class="chart-note">Opened and completed review cycles per week. A completion may belong to a cycle opened earlier.</p>
     <svg viewBox="0 0 820 300" role="img" aria-label="Weekly package-name review flow">
       <line x1="48" y1="242" x2="800" y2="242" stroke="#dfe6ee"/><text x="40" y="246" text-anchor="end">0</text><line x1="48" y1="190" x2="800" y2="190" stroke="#dfe6ee"/><text x="40" y="194" text-anchor="end">3</text><line x1="48" y1="138" x2="800" y2="138" stroke="#dfe6ee"/><text x="40" y="142" text-anchor="end">5</text><line x1="48" y1="86" x2="800" y2="86" stroke="#dfe6ee"/><text x="40" y="90" text-anchor="end">8</text><line x1="48" y1="34" x2="800" y2="34" stroke="#dfe6ee"/><text x="40" y="38" text-anchor="end">10</text>
       
-        <rect x="53.519999999999996" y="96.4" width="13.36888888888889" height="145.6" rx="3" fill="#0078d4"><title>7 opened</title></rect>
-        <text x="60.20444444444444" y="90.4" text-anchor="middle" class="bar-value">7</text>
-        <rect x="70.88888888888889" y="179.6" width="13.36888888888889" height="62.4" rx="3" fill="#107c10"><title>3 completed</title></rect>
-        <text x="77.57333333333332" y="173.6" text-anchor="middle" class="bar-value">3</text>
+        <rect x="53.519999999999996" y="75.6" width="13.36888888888889" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
+        <text x="60.20444444444444" y="69.6" text-anchor="middle" class="bar-value">8</text>
+        <rect x="70.88888888888889" y="200.4" width="13.36888888888889" height="41.6" rx="3" fill="#107c10"><title>2 completed</title></rect>
+        <text x="77.57333333333332" y="194.4" text-anchor="middle" class="bar-value">2</text>
         <text x="68.88888888888889" y="270" text-anchor="middle">Aug 3</text>
         <rect x="95.29777777777777" y="75.6" width="13.36888888888889" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
         <text x="101.98222222222222" y="69.6" text-anchor="middle" class="bar-value">8</text>
@@ -438,84 +834,240 @@
         <text x="737.3333333333334" y="270" text-anchor="middle">Nov 23</text>
         <rect x="763.7422222222223" y="75.6" width="13.36888888888889" height="166.4" rx="3" fill="#0078d4"><title>8 opened</title></rect>
         <text x="770.4266666666667" y="69.6" text-anchor="middle" class="bar-value">8</text>
-        <rect x="781.1111111111112" y="96.4" width="13.36888888888889" height="145.6" rx="3" fill="#107c10"><title>7 completed</title></rect>
-        <text x="787.7955555555557" y="90.4" text-anchor="middle" class="bar-value">7</text>
+        <rect x="781.1111111111112" y="75.6" width="13.36888888888889" height="166.4" rx="3" fill="#107c10"><title>8 completed</title></rect>
+        <text x="787.7955555555557" y="69.6" text-anchor="middle" class="bar-value">8</text>
         <text x="779.1111111111112" y="270" text-anchor="middle">Nov 30</text>
       <g class="legend"><rect x="48" y="286" width="12" height="12" fill="#0078d4"/><text x="66" y="296">Opened that week</text><rect x="188" y="286" width="12" height="12" fill="#107c10"/><text x="206" y="296">Completed that week</text></g>
     </svg>
   </figure>
-    <table>
-      <thead><tr><th>Workflow component</th><th class="number">Runs</th><th class="number">Successful</th><th class="number">Operational success</th><th class="number">Skipped</th><th class="number">P50 duration</th></tr></thead>
+    </div>
+  </section>
+
+  <section id="next-actions" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Actions</span>
+        <h2>What should we do next?</h2>
+      </div>
+      <p>One action per exception or evidence gap, with the signal that will show whether the intervention worked.</p>
+    </div>
+    <div class="table-scroll">
+    <table class="action-table">
+      <caption>Each row is derived from an exception or evidence gap above. Owners are systems, not individuals.</caption>
+      <thead><tr><th>Signal</th><th>Owning system</th><th>Next action</th><th>How we will know it worked</th><th>Evidence</th></tr></thead>
       <tbody><tr>
-      <td>analyze</td>
-      <td class="number">3211</td>
-      <td class="number">3065</td>
-      <td class="number">95.5%</td>
-      <td class="number">0</td>
-      <td class="number">3.0 minutes</td>
-    </tr><tr>
-      <td>setStatus</td>
-      <td class="number">3067</td>
-      <td class="number">2990</td>
-      <td class="number">97.5%</td>
-      <td class="number">0</td>
-      <td class="number">26 seconds</td>
-    </tr><tr>
-      <td>validateLabels</td>
-      <td class="number">9175</td>
-      <td class="number">4623</td>
-      <td class="number">92.5%</td>
-      <td class="number">4176</td>
-      <td class="number">17 seconds</td>
-    </tr></tbody>
+        <td><span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span><span class="action-signal">Package-name reviews completed within five days</span></td>
+        <td>Package-name approval workflow</td>
+        <td>Inspect cycles open longer than 14 days and find the step where they stall.</td>
+        <td>Five-day completion rate moves toward 90%.</td>
+        <td><a href="#why-package-names" data-refresh-key="action:package-name-five-day">Open evidence</a></td>
+      </tr><tr>
+        <td><span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span><span class="action-signal">Protected-label workflow operational success</span></td>
+        <td>Protected-labels workflow</td>
+        <td>Classify the 86 failed runs by cause and period, then fix recurring causes.</td>
+        <td>Operational success at or above 99.5%.</td>
+        <td><a href="#why-integrity" data-refresh-key="action:protected-label-reliability">Open evidence</a></td>
+      </tr><tr>
+        <td><span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span><span class="action-signal">Package-name reviews waiting longer than 14 days</span></td>
+        <td>Package-name approval workflow</td>
+        <td>Confirm whether each aged cycle is waiting on reviewers or on the service team.</td>
+        <td>No package-name cycle open longer than 14 days.</td>
+        <td><a href="#why-package-names" data-refresh-key="action:package-name-aging">Open evidence</a></td>
+      </tr><tr>
+        <td><span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span><span class="action-signal">Architecture reviews waiting longer than 14 days</span></td>
+        <td>Data-plane architecture review</td>
+        <td>Check whether aged requests are blocked on PR readiness or on reviewer availability.</td>
+        <td>No architecture review open longer than 14 days.</td>
+        <td><a href="#why-routing" data-refresh-key="action:architecture-review-aging">Open evidence</a></td>
+      </tr><tr>
+        <td><span class="status-badge concentration"><span aria-hidden="true">◆</span>Concentration</span><span class="action-signal">Valid signoffs concentrated on one reviewer</span></td>
+        <td>Data-plane architecture review</td>
+        <td>Compare with routing selections to see whether other selected reviewers receive and act on requests.</td>
+        <td>Signoff share moves closer to routing share.</td>
+        <td><a href="architect-insights.html#decision-work" data-refresh-key="action:signoff-concentration">Open evidence</a></td>
+      </tr><tr>
+        <td><span class="status-badge confidence"><span aria-hidden="true">?</span>Data confidence</span><span class="action-signal">Reviewer membership not read from the live team</span></td>
+        <td>Dashboard data pipeline</td>
+        <td>Configure a read:org token for the refresh so membership is read live.</td>
+        <td>Membership source shows the live team.</td>
+        <td><a href="architect-insights.html#decision-work" data-refresh-key="action:reviewer-roster-not-live">Open evidence</a></td>
+      </tr><tr>
+        <td><span class="status-badge none"><span aria-hidden="true">○</span>No target set</span><span class="action-signal">Lowest package-name workflow success rate</span></td>
+        <td>Package-name approval workflow</td>
+        <td>Define a reliability target and classify non-successful runs.</td>
+        <td>A reliability target exists and is tracked.</td>
+        <td><a href="#supporting-data" data-refresh-key="action:package-name-workflow-reliability">Open evidence</a></td>
+      </tr><tr>
+        <td><span class="status-badge confidence"><span aria-hidden="true">?</span>Not yet measured</span><span class="action-signal">Reviewer and architect time saved</span></td>
+        <td>Dashboard data pipeline</td>
+        <td>Collect aggregate reviewer feedback with at least three responses per role: administrative minutes per PR before and now, and context usefulness on a 1 to 5 scale.</td>
+        <td>Median minutes saved per PR times monthly volume, reported separately from elapsed time.</td>
+        <td><a href="#limitations" data-refresh-key="action:human-time-saved">Open evidence</a></td>
+      </tr><tr>
+        <td><span class="status-badge confidence"><span aria-hidden="true">?</span>Not yet measured</span><span class="action-signal">Unauthorized protected state at merge</span></td>
+        <td>Protected-labels workflow</td>
+        <td>Record protected-label state at merge time.</td>
+        <td>Zero unauthorized protected states at merge.</td>
+        <td><a href="#limitations" data-refresh-key="action:merge-gate">Open evidence</a></td>
+      </tr></tbody>
     </table>
-    <p><strong>Proposed target:</strong> 90% of new review cycles complete within five days, no unauthorized approval, and every reset produces an inspectable explanation.</p>
-    <div class="proof-grid">
-      <div class="proved">
-        <h4>Supported finding</h4>
-        <p>The workflow set detects review demand, records pending and approved states, protects approval labels, and exposes aging work.</p>
+  </div>
+  </section>
+
+  <section id="supporting-data" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Details</span>
+        <h2>Explore supporting data</h2>
       </div>
-      <div class="unproved">
-        <h4>Evidence still required</h4>
-        <p>The current data does not show whether generated analysis reduces minutes spent per PR. Reviewer feedback is needed for that human outcome.</p>
+      <p>Table alternatives for every chart, plus workflow execution detail. Expand only what you need.</p>
+    </div>
+    <details class="data-disclosure" data-refresh-key="data:routing">
+      <summary data-refresh-key="data-summary:routing">Reviewer routing measurements</summary>
+      <div class="disclosure-content"><div class="table-scroll">
+        <table>
+          <caption>Routing latency before and after activation</caption>
+          <thead><tr><th>Period</th><th class="number">Eligible triggers</th><th class="number">Completed assignments</th><th class="number">P50 wait</th><th class="number">P95 wait</th></tr></thead>
+          <tbody>
+          <tr><td>Before activation</td><td class="number">28</td><td class="number">5</td><td class="number">15.8 hours</td><td class="number">20.7 hours</td></tr>
+          <tr><td>After activation</td><td class="number">52</td><td class="number">39</td><td class="number">5 seconds</td><td class="number">7 seconds</td></tr></tbody>
+        </table>
       </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Weekly architecture-review flow</caption>
+          <thead><tr><th>Week of</th><th class="number">Opened</th><th class="number">Completed</th></tr></thead>
+          <tbody><tr><td>Aug 24, 2026</td><td class="number">3</td><td class="number">0</td></tr><tr><td>Aug 31, 2026</td><td class="number">9</td><td class="number">1</td></tr><tr><td>Sep 7, 2026</td><td class="number">10</td><td class="number">3</td></tr><tr><td>Sep 14, 2026</td><td class="number">3</td><td class="number">2</td></tr><tr><td>Sep 21, 2026</td><td class="number">11</td><td class="number">3</td></tr><tr><td>Sep 28, 2026</td><td class="number">2</td><td class="number">2</td></tr><tr><td>Oct 5, 2026</td><td class="number">8</td><td class="number">2</td></tr><tr><td>Oct 12, 2026</td><td class="number">4</td><td class="number">2</td></tr><tr><td>Oct 19, 2026</td><td class="number">5</td><td class="number">3</td></tr><tr><td>Oct 26, 2026</td><td class="number">8</td><td class="number">2</td></tr><tr><td>Nov 2, 2026</td><td class="number">2</td><td class="number">1</td></tr><tr><td>Nov 9, 2026</td><td class="number">3</td><td class="number">3</td></tr><tr><td>Nov 16, 2026</td><td class="number">3</td><td class="number">0</td></tr><tr><td>Nov 23, 2026</td><td class="number">2</td><td class="number">1</td></tr><tr><td>Nov 30, 2026</td><td class="number">5</td><td class="number">3</td></tr><tr><td>Dec 7, 2026</td><td class="number">1</td><td class="number">0</td></tr></tbody>
+        </table>
+      </div></div>
+    </details>
+    <details class="data-disclosure" data-refresh-key="data:backlog">
+      <summary data-refresh-key="data-summary:backlog">Open backlog by age</summary>
+      <div class="disclosure-content"><div class="table-scroll">
+        <table>
+          <caption>Open requests on open PRs, by age</caption>
+          <thead><tr><th>Age</th><th class="number">Architecture reviews</th><th class="number">Package-name reviews</th></tr></thead>
+          <tbody><tr><td>Under 1 day</td><td class="number">0</td><td class="number">0</td></tr><tr><td>1 to 3 days</td><td class="number">1</td><td class="number">0</td></tr><tr><td>3 to 7 days</td><td class="number">3</td><td class="number">1</td></tr><tr><td>7 to 14 days</td><td class="number">1</td><td class="number">3</td></tr><tr><td>Over 14 days</td><td class="number">1</td><td class="number">3</td></tr></tbody>
+        </table>
+      </div></div>
+    </details>
+    <details class="data-disclosure" data-refresh-key="data:integrity">
+      <summary data-refresh-key="data-summary:integrity">Protected-label corrections</summary>
+      <div class="disclosure-content"><div class="table-scroll">
+        <table>
+          <caption>Corrections by policy</caption>
+          <thead><tr><th>Policy</th><th class="number">Corrections</th></tr></thead>
+          <tbody><tr><td>package-name approval labels</td><td class="number">11</td></tr><tr><td>data-plane-review-signoff label</td><td class="number">7</td></tr><tr><td>Skip-ReleasePlan-Automation label</td><td class="number">15</td></tr><tr><td>breaking-change approval labels</td><td class="number">27</td></tr><tr><td>other protected labels</td><td class="number">56</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Corrections by month</caption>
+          <thead><tr><th>Month</th><th class="number">Corrections</th></tr></thead>
+          <tbody><tr><td>Jul 26</td><td class="number">1</td></tr><tr><td>Aug 26</td><td class="number">4</td></tr><tr><td>Sep 26</td><td class="number">17</td></tr><tr><td>Oct 26</td><td class="number">46</td></tr><tr><td>Nov 26</td><td class="number">47</td></tr><tr><td>Dec 26</td><td class="number">1</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>PR outcome after correction</caption>
+          <thead><tr><th>Outcome</th><th class="number">PRs</th></tr></thead>
+          <tbody><tr><td>later merged</td><td class="number">59</td></tr><tr><td>closed unmerged</td><td class="number">6</td></tr><tr><td>still open</td><td class="number">4</td></tr></tbody>
+        </table>
+      </div></div>
+    </details>
+    <details class="data-disclosure" data-refresh-key="data:package-names">
+      <summary data-refresh-key="data-summary:package-names">Package-name approval detail</summary>
+      <div class="disclosure-content"><div class="table-scroll">
+        <table>
+          <caption>Completion within target windows</caption>
+          <thead><tr><th>Window</th><th class="number">Completed</th><th class="number">Total</th><th class="number">Rate</th></tr></thead>
+          <tbody><tr><td>1d</td><td class="number">18</td><td class="number">101</td><td class="number">17.8%</td></tr><tr><td>3d</td><td class="number">26</td><td class="number">101</td><td class="number">25.7%</td></tr><tr><td>5d</td><td class="number">28</td><td class="number">101</td><td class="number">27.7%</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Workflow execution volume, outcomes, and median duration</caption>
+          <thead><tr><th>Workflow component</th><th class="number">Runs</th><th class="number">Successful</th><th class="number">Operational success</th><th class="number">Skipped</th><th class="number">P50 duration</th></tr></thead>
+          <tbody><tr>
+        <td>analyze</td>
+        <td class="number">3,218</td>
+        <td class="number">3,072</td>
+        <td class="number">95.5%</td>
+        <td class="number">0</td>
+        <td class="number">3.0 minutes</td>
+      </tr><tr>
+        <td>setStatus</td>
+        <td class="number">3,074</td>
+        <td class="number">2,997</td>
+        <td class="number">97.5%</td>
+        <td class="number">0</td>
+        <td class="number">26 seconds</td>
+      </tr><tr>
+        <td>validateLabels</td>
+        <td class="number">9,215</td>
+        <td class="number">4,624</td>
+        <td class="number">92.5%</td>
+        <td class="number">4,215</td>
+        <td class="number">17 seconds</td>
+      </tr></tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Weekly package-name review flow</caption>
+          <thead><tr><th>Week of</th><th class="number">Opened</th><th class="number">Completed</th></tr></thead>
+          <tbody><tr><td>Aug 3, 2026</td><td class="number">8</td><td class="number">2</td></tr><tr><td>Aug 10, 2026</td><td class="number">8</td><td class="number">0</td></tr><tr><td>Aug 17, 2026</td><td class="number">8</td><td class="number">3</td></tr><tr><td>Aug 24, 2026</td><td class="number">10</td><td class="number">5</td></tr><tr><td>Aug 31, 2026</td><td class="number">4</td><td class="number">3</td></tr><tr><td>Sep 7, 2026</td><td class="number">0</td><td class="number">0</td></tr><tr><td>Sep 14, 2026</td><td class="number">8</td><td class="number">6</td></tr><tr><td>Sep 21, 2026</td><td class="number">5</td><td class="number">1</td></tr><tr><td>Sep 28, 2026</td><td class="number">5</td><td class="number">1</td></tr><tr><td>Oct 5, 2026</td><td class="number">5</td><td class="number">1</td></tr><tr><td>Oct 12, 2026</td><td class="number">6</td><td class="number">2</td></tr><tr><td>Oct 19, 2026</td><td class="number">3</td><td class="number">3</td></tr><tr><td>Oct 26, 2026</td><td class="number">8</td><td class="number">1</td></tr><tr><td>Nov 2, 2026</td><td class="number">3</td><td class="number">2</td></tr><tr><td>Nov 9, 2026</td><td class="number">3</td><td class="number">2</td></tr><tr><td>Nov 16, 2026</td><td class="number">4</td><td class="number">4</td></tr><tr><td>Nov 23, 2026</td><td class="number">5</td><td class="number">1</td></tr><tr><td>Nov 30, 2026</td><td class="number">8</td><td class="number">8</td></tr></tbody>
+        </table>
+      </div></div>
+    </details>
+    <details class="data-disclosure" data-refresh-key="data:monthly-trends">
+      <summary data-refresh-key="data-summary:monthly-trends">Monthly card trends</summary>
+      <div class="disclosure-content"><div class="table-scroll">
+        <table>
+          <caption>Reviewer routing by month</caption>
+          <thead><tr><th>Month</th><th class="number">Eligible requests</th><th class="number">Routed</th><th class="number">Share routed</th><th class="number">P50 wait</th></tr></thead>
+          <tbody><tr><td>Sep 26</td><td class="number">9</td><td class="number">4</td><td class="number">44.4%</td><td class="number">5 seconds</td></tr><tr><td>Oct 26</td><td class="number">27</td><td class="number">19</td><td class="number">70.4%</td><td class="number">5 seconds</td></tr><tr><td>Nov 26</td><td class="number">12</td><td class="number">12</td><td class="number">100.0%</td><td class="number">5 seconds</td></tr><tr><td>Dec 26</td><td class="number">4</td><td class="number">4</td><td class="number">100.0%</td><td class="number">5 seconds</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Protected-label workflow runs by month</caption>
+          <thead><tr><th>Month</th><th class="number">Succeeded</th><th class="number">Failed</th><th class="number">Success rate</th></tr></thead>
+          <tbody><tr><td>Jul 26</td><td class="number">948</td><td class="number">0</td><td class="number">100.0%</td></tr><tr><td>Aug 26</td><td class="number">2,269</td><td class="number">58</td><td class="number">97.5%</td></tr><tr><td>Sep 26</td><td class="number">2,812</td><td class="number">13</td><td class="number">99.5%</td></tr><tr><td>Oct 26</td><td class="number">948</td><td class="number">15</td><td class="number">98.4%</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Package-name cycles at least five days old, by request month</caption>
+          <thead><tr><th>Month</th><th class="number">Cycles due</th><th class="number">Approved within five days</th><th class="number">Rate</th></tr></thead>
+          <tbody><tr><td>Aug 26</td><td class="number">34</td><td class="number">8</td><td class="number">23.5%</td></tr><tr><td>Sep 26</td><td class="number">21</td><td class="number">6</td><td class="number">28.6%</td></tr><tr><td>Oct 26</td><td class="number">22</td><td class="number">5</td><td class="number">22.7%</td></tr><tr><td>Nov 26</td><td class="number">17</td><td class="number">5</td><td class="number">29.4%</td></tr><tr><td>Dec 26</td><td class="number">6</td><td class="number">4</td><td class="number">66.7%</td></tr></tbody>
+        </table>
+      </div></div>
+    </details>
+  </section>
+
+  <section id="limitations" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Limitations</span>
+        <h2>What this data can and cannot show</h2>
+      </div>
+      <p>Read the numbers above with these boundaries in mind.</p>
+    </div>
+    <div class="story">
+      <ul class="limitations-list">
+        <li><strong>Source:</strong> GitHub Actions runs and PR timelines from Azure/azure-rest-api-specs, recalculated on every refresh. Pages show aggregates only; raw events, comments, and tokens are excluded.</li>
+        <li><strong>Time saved:</strong> GitHub timestamps measure waiting, not effort. Reviewer and architect time saved is not measured.</li>
+        <li><strong>Merge outcome:</strong> reversal of unauthorized labels is observed; blocking at merge is not measured.</li>
+      <li><strong>Workflow reliability:</strong> measured from the legacy protected-label workflow, which has no runs after Oct 15, 2026. Enforcement reliability after that date is not measured.</li>
+        <li><strong>Trends:</strong> card values are cumulative since activation. Card trends are monthly. The latest month is partial, and package-name trends count only cycles at least five days old.</li>
+        <li><strong>Reviewer roster:</strong> per-reviewer views include 11 current and 4 former members, matched by GitHub user id and read from the saved ledger last refreshed Dec 8, 2026. Former members stay so their past reviews still count.</li>
+        <li><strong>Targets:</strong> targets shown are proposals, not agreed commitments. Metrics without one say so.</li>
+      </ul>
     </div>
   </section>
 
-  <h2>4. Reviewer experience validation</h2>
-  <section class="story">
-    <p>GitHub timestamps measure waiting and throughput, not cognitive effort. Reviewer feedback is collected separately and reported only in aggregate.</p>
-    <div class="grid">
-      <div class="period"><div class="metric">3+</div><div>responses required per role</div><p>Report median and range, never individual answers.</p></div>
-      <div class="period"><div class="metric">Before vs now</div><div>administrative minutes per PR</div><p>Routing, context gathering, label and status updates, and other review administration.</p></div>
-      <div class="period"><div class="metric">1-5</div><div>context usefulness score</div><p>Whether automation provides enough information to begin the actual decision.</p></div>
-    </div>
-    <div class="rule"><strong>Time-saved claim:</strong> median minutes reduced per PR multiplied by monthly review volume. Keep this separate from workflow elapsed time.</div>
-  </section>
-
-  <h2>Data and refresh</h2>
-  <section class="story">
-    <div class="method-grid">
-      <div>
-        <h3>Collection</h3>
-        <p>A scheduled collector reads public GitHub Actions runs and PR lifecycle events. Unchanged PR timelines are cached to reduce API load.</p>
-      </div>
-      <div>
-        <h3>Calculation</h3>
-        <p>The generator rebuilds cohort, latency, throughput, integrity, and backlog metrics. Open PRs count as backlog; closed and merged PRs do not.</p>
-      </div>
-      <div>
-        <h3>Validation and privacy</h3>
-        <p>Automated tests validate pairing, percentiles, cohort boundaries, and backlog state. Raw event records, pull-request evidence, and private telemetry are excluded from public pages.</p>
-      </div>
-      <div>
-        <h3>Artifacts</h3>
-        <p>This landing page contains aggregate results only. Pull-request evidence appears only in the linked architect extension; raw events, private telemetry, and the Azure Workbook remain excluded from the site.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer><a href="architect-insights.html">Architect interaction patterns</a> · Public evidence report generated from the repository's private source data.</footer>
+  <footer><a href="architect-insights.html" data-refresh-key="footer:architect-insights">Architect interaction patterns</a> · Aggregate evidence report generated from the repository's private source data.</footer>
 </main>
 </body>
 </html>
