@@ -313,7 +313,7 @@
     <p class="tagline">Build the System. Own the Outcome.</p>
     <p class="lede">See where automation is improving engineering outcomes, where risk is accumulating, and which system-level intervention deserves attention next.</p>
     <div class="report-meta">
-      <span><strong>Last refreshed</strong><time datetime="2026-12-09T01:18:44.107Z">Dec 9, 2026</time></span>
+      <span><strong>Last refreshed</strong><time datetime="2026-12-09T21:28:32.960Z">Dec 9, 2026</time></span>
       <span><strong>Data through</strong>Dec 9, 2026</span>
       <span><strong>Source</strong>Azure/azure-rest-api-specs workflow runs and PR history</span>
     </div>
@@ -336,23 +336,23 @@
     <div class="section-heading">
       <div>
         <span class="section-number">Overview</span>
-        <h2>Outcomes and system health</h2>
+        <h2>Outcomes</h2>
       </div>
-      <p>Grouped by automation, in the same order as the diagnostics below. Each card states its window, comparison, better direction, target, and monthly trend. Targets are proposals until owners agree them.</p>
+      
     </div>
     <div class="impact-strip" role="group" aria-label="Before and after automation">
       <div class="impact-tile">
         <span class="impact-label">Review requests reaching reviewers</span>
-        <span class="impact-values"><span class="impact-before">17.9%</span><span aria-hidden="true">→</span><span class="sr-only">to</span><strong>75.0%</strong></span>
-        <span class="impact-change">+57.1 points</span>
+        <span class="impact-values"><span class="impact-before">18.5%</span><span aria-hidden="true">→</span><span class="sr-only">to</span><strong>88.4%</strong></span>
+        <span class="impact-change">+69.9 points</span>
       </div><div class="impact-tile">
         <span class="impact-label">Typical wait for reviewer routing</span>
         <span class="impact-values"><span class="impact-before">15.8 hours</span><span aria-hidden="true">→</span><span class="sr-only">to</span><strong>5 seconds</strong></span>
         
       </div><div class="impact-tile">
         <span class="impact-label">Reviews signed off within 7 days</span>
-        <span class="impact-values"><span class="impact-before">17.9%</span><span aria-hidden="true">→</span><span class="sr-only">to</span><strong>23.4%</strong></span>
-        <span class="impact-change">+5.5 points</span>
+        <span class="impact-values"><span class="impact-before">16.1%</span><span aria-hidden="true">→</span><span class="sr-only">to</span><strong>25.0%</strong></span>
+        <span class="impact-change">+8.9 points</span>
       </div>
       <div class="impact-tile">
         <span class="impact-label">Unauthorized approval labels undone</span>
@@ -372,34 +372,34 @@
     <div class="kpi-project">Data-plane reviewer routing</div>
     <div class="kpi-outcome">Outcome: more requests reach reviewers</div>
     <h4>Review requests that reached reviewers</h4>
-    <div class="metric">75.0%</div>
-    <div class="label">39 of 52 eligible requests</div>
+    <div class="metric">100.0%</div>
+    <div class="label">14 of 14 eligible requests in the last 30 days. Since Sep 24, 2026: 88.4% (38 of 43).</div>
     <div class="kpi-impact">
-      <div class="kpi-impact-before"><span>Before activation</span><strong>17.9%</strong><span>5 of 28 requests</span></div>
-      <div class="kpi-impact-change">+57.1 points</div>
+      <div class="kpi-impact-before"><span>Before activation</span><strong>18.5%</strong><span>5 of 27 requests</span></div>
+      <div class="kpi-impact-change">+69.9 points</div>
     </div>
     <dl class="kpi-facts">
-      <div><dt>Window</dt><dd>Since Sep 22, 2026</dd></div>
+      <div><dt>Window</dt><dd>Last 30 days</dd></div>
       
       <div><dt>Better direction</dt><dd>Higher is better</dd></div>
       <div><dt>Target</dt><dd><span class="status-badge none"><span aria-hidden="true">○</span>Target not yet defined</span><span class="target-text"></span></dd></div>
     </dl>
-    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Share of review requests routed by month: Sep 26 44.4%, Oct 26 70.4%, Nov 26 100.0%, Dec 26 100.0%"><span class="mini-bar" style="height:44.44444444444444%" title="Sep 26: 44.4%"></span><span class="mini-bar" style="height:70.37037037037037%" title="Oct 26: 70.4%"></span><span class="mini-bar" style="height:100%" title="Nov 26: 100.0%"></span><span class="mini-bar" style="height:100%" title="Dec 26: 100.0%"></span></div>
-    <div class="mini-trend-axis"><span>Sep 26: 44.4%</span><span>Dec 26: 100.0%</span></div></div>
-    <p class="kpi-definition">Eligible data-plane review requests that received a reviewer-team assignment.</p>
+    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Share of review requests routed by month: Sep 26 66.7%, Oct 26 85.7%, Nov 26 100.0%, Dec 26 100.0%"><span class="mini-bar" style="height:66.66666666666666%" title="Sep 26: 66.7%"></span><span class="mini-bar" style="height:85.71428571428571%" title="Oct 26: 85.7%"></span><span class="mini-bar" style="height:100%" title="Nov 26: 100.0%"></span><span class="mini-bar" style="height:100%" title="Dec 26: 100.0%"></span></div>
+    <div class="mini-trend-axis"><span>Sep 26: 66.7%</span><span>Dec 26: 100.0%</span></div></div>
+    <p class="kpi-definition">Eligible data-plane review requests that received a reviewer-team assignment. Requests made after the PR closed, and repeats within 24 hours on the same PR, are not eligible.</p>
     <div class="kpi-footer"><span>Data through Dec 9, 2026</span><a href="#why-routing" data-refresh-key="kpi:routing-coverage">View diagnostics</a></div>
   </article><article class="kpi-card">
     <div class="kpi-project">Data-plane reviewer routing</div>
     <div class="kpi-outcome">Outcome: reduced wait time</div>
     <h4>Typical wait for reviewer routing</h4>
     <div class="metric">5 seconds</div>
-    <div class="label">P50 of 39 completed assignments. P95 7 seconds.</div>
+    <div class="label">P50 of 38 completed assignments. P95 7 seconds.</div>
     <div class="kpi-impact">
       <div class="kpi-impact-before"><span>Before activation</span><strong>15.8 hours</strong><span>typical wait</span></div>
       <div class="kpi-impact-change">11,377x faster</div>
     </div>
     <dl class="kpi-facts">
-      <div><dt>Window</dt><dd>Since Sep 22, 2026</dd></div>
+      <div><dt>Window</dt><dd>Since Sep 24, 2026</dd></div>
       
       <div><dt>Better direction</dt><dd>Lower is better</dd></div>
       <div><dt>Target</dt><dd><span class="status-badge met"><span aria-hidden="true">✓</span>Meeting proposed target</span><span class="target-text">Proposed, not yet agreed: under 1 minute</span></dd></div>
@@ -412,20 +412,20 @@
     <div class="kpi-project">Data-plane reviewer routing</div>
     <div class="kpi-outcome">Outcome: faster review completion</div>
     <h4>Reviews signed off within 7 days</h4>
-    <div class="metric">23.4%</div>
-    <div class="label">11 of 47 requests at least 7 days old</div>
+    <div class="metric">25.0%</div>
+    <div class="label">11 of 44 requests at least 7 days old</div>
     <div class="kpi-impact">
-      <div class="kpi-impact-before"><span>Before activation</span><strong>17.9%</strong><span>5 of 28 requests</span></div>
-      <div class="kpi-impact-change">+5.5 points</div>
+      <div class="kpi-impact-before"><span>Before activation</span><strong>16.1%</strong><span>5 of 31 requests</span></div>
+      <div class="kpi-impact-change">+8.9 points</div>
     </div>
     <dl class="kpi-facts">
-      <div><dt>Window</dt><dd>Since Sep 22, 2026</dd></div>
+      <div><dt>Window</dt><dd>Since Sep 24, 2026</dd></div>
       
       <div><dt>Better direction</dt><dd>Higher is better</dd></div>
       <div><dt>Target</dt><dd><span class="status-badge none"><span aria-hidden="true">○</span>Target not yet defined</span><span class="target-text"></span></dd></div>
     </dl>
-    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Share signed off within 7 days by request month: Sep 26 22.2%, Oct 26 26.9%, Nov 26 16.7%"><span class="mini-bar" style="height:22.22222222222222%" title="Sep 26: 22.2%"></span><span class="mini-bar" style="height:26.923076923076923%" title="Oct 26: 26.9%"></span><span class="mini-bar" style="height:16.666666666666664%" title="Nov 26: 16.7%"></span></div>
-    <div class="mini-trend-axis"><span>Sep 26: 22.2%</span><span>Nov 26: 16.7%</span></div></div>
+    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Share signed off within 7 days by request month: Sep 26 33.3%, Oct 26 26.9%, Nov 26 16.7%"><span class="mini-bar" style="height:33.33333333333333%" title="Sep 26: 33.3%"></span><span class="mini-bar" style="height:26.923076923076923%" title="Oct 26: 26.9%"></span><span class="mini-bar" style="height:16.666666666666664%" title="Nov 26: 16.7%"></span></div>
+    <div class="mini-trend-axis"><span>Sep 26: 33.3%</span><span>Nov 26: 16.7%</span></div></div>
     <p class="kpi-definition">Requests with an architecture signoff within 7 days. Only requests at least 7 days old count, so open work cannot inflate the rate. Includes reviewer and service-team time.</p>
     <div class="kpi-footer"><span>Data through Dec 9, 2026</span><a href="#why-routing" data-refresh-key="kpi:signoff-seven-day">View diagnostics</a></div>
   </article></div>
@@ -441,29 +441,29 @@
     <div class="kpi-project">Protected-label enforcement</div>
     <div class="kpi-outcome">Outcome: dependable enforcement</div>
     <h4>Protected-label workflow success</h4>
-    <div class="metric">98.8%</div>
-    <div class="label">6,977 succeeded, 86 failed</div>
+    <div class="metric">99.99%</div>
+    <div class="label">6,977 succeeded, 1 failed. 85 did not start.</div>
     
     <dl class="kpi-facts">
       <div><dt>Window</dt><dd>Since Jul 20, 2026. Last run Oct 15, 2026.</dd></div>
       <div><dt>Compared with</dt><dd>No pre-automation baseline exists</dd></div>
       <div><dt>Better direction</dt><dd>Higher is better</dd></div>
-      <div><dt>Target</dt><dd><span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span><span class="target-text">Proposed, not yet agreed: 99.5%</span></dd></div>
+      <div><dt>Target</dt><dd><span class="status-badge met"><span aria-hidden="true">✓</span>Meeting proposed target</span><span class="target-text">Proposed, not yet agreed: 99.5%</span></dd></div>
     </dl>
-    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Workflow success rate by month: Jul 26 100.0%, Aug 26 97.5%, Sep 26 99.5%, Oct 26 98.4%"><span class="mini-bar" style="height:100%" title="Jul 26: 100.0%"></span><span class="mini-bar" style="height:97.50752041254835%" title="Aug 26: 97.5%"></span><span class="mini-bar" style="height:99.53982300884957%" title="Sep 26: 99.5%"></span><span class="mini-bar" style="height:98.4423676012461%" title="Oct 26: 98.4%"></span></div>
-    <div class="mini-trend-axis"><span>Jul 26: 100.0%</span><span>Oct 26: 98.4%</span></div></div>
-    <p class="kpi-definition">Successful runs divided by successful plus failed runs. Skipped and cancelled runs are excluded.</p>
+    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Workflow success rate by month: Jul 26 100.0%, Aug 26 100.0%, Sep 26 100.0%, Oct 26 99.9%"><span class="mini-bar" style="height:100%" title="Jul 26: 100.0%"></span><span class="mini-bar" style="height:100%" title="Aug 26: 100.0%"></span><span class="mini-bar" style="height:100%" title="Sep 26: 100.0%"></span><span class="mini-bar" style="height:99.89462592202318%" title="Oct 26: 99.9%"></span></div>
+    <div class="mini-trend-axis"><span>Jul 26: 100.0%</span><span>Oct 26: 99.9%</span></div></div>
+    <p class="kpi-definition">Successful runs divided by successful plus failed runs. Runs that failed to start are counted separately. Skipped and cancelled runs are excluded.</p>
     <div class="kpi-footer"><span>Data through Dec 9, 2026</span><a href="#why-integrity" data-refresh-key="kpi:protected-label-reliability">View diagnostics</a></div>
   </article><article class="kpi-card">
     <div class="kpi-project">Protected-label enforcement</div>
     <div class="kpi-outcome">Outcome: unauthorized approvals undone</div>
     <h4>Unauthorized protected labels reversed</h4>
     <div class="metric">116</div>
-    <div class="label">across 69 PRs, from 1,206 protected-label applications</div>
+    <div class="label">across 69 PRs, from 1,221 protected-label applications</div>
     
     <dl class="kpi-facts">
       <div><dt>Window</dt><dd>Since Jul 20, 2026</dd></div>
-      <div><dt>Compared with</dt><dd>59 affected PRs later merged after correction</dd></div>
+      <div><dt>Compared with</dt><dd>60 affected PRs later merged after correction</dd></div>
       <div><dt>Better direction</dt><dd>Context only: volume reflects attempts</dd></div>
       <div><dt>Target</dt><dd><span class="status-badge none"><span aria-hidden="true">○</span>Target not yet defined</span><span class="target-text"></span></dd></div>
     </dl>
@@ -493,8 +493,8 @@
       <div><dt>Better direction</dt><dd>Higher is better</dd></div>
       <div><dt>Target</dt><dd><span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span><span class="target-text">Proposed, not yet agreed: 90.0%</span></dd></div>
     </dl>
-    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Five-day completion rate by request month: Aug 26 23.5%, Sep 26 28.6%, Oct 26 22.7%, Nov 26 29.4%, Dec 26 66.7%"><span class="mini-bar" style="height:23.52941176470588%" title="Aug 26: 23.5%"></span><span class="mini-bar" style="height:28.57142857142857%" title="Sep 26: 28.6%"></span><span class="mini-bar" style="height:22.727272727272727%" title="Oct 26: 22.7%"></span><span class="mini-bar" style="height:29.411764705882355%" title="Nov 26: 29.4%"></span><span class="mini-bar" style="height:66.66666666666666%" title="Dec 26: 66.7%"></span></div>
-    <div class="mini-trend-axis"><span>Aug 26: 23.5%</span><span>Dec 26: 66.7%</span></div></div>
+    <div class="kpi-trend"><span class="kpi-trend-title">Monthly trend</span><div class="mini-trend" role="img" aria-label="Five-day completion rate by request month: Aug 26 23.5%, Sep 26 28.6%, Oct 26 22.7%, Nov 26 29.4%, Dec 26 57.1%"><span class="mini-bar" style="height:23.52941176470588%" title="Aug 26: 23.5%"></span><span class="mini-bar" style="height:28.57142857142857%" title="Sep 26: 28.6%"></span><span class="mini-bar" style="height:22.727272727272727%" title="Oct 26: 22.7%"></span><span class="mini-bar" style="height:29.411764705882355%" title="Nov 26: 29.4%"></span><span class="mini-bar" style="height:57.14285714285714%" title="Dec 26: 57.1%"></span></div>
+    <div class="mini-trend-axis"><span>Aug 26: 23.5%</span><span>Dec 26: 57.1%</span></div></div>
     <p class="kpi-definition">New cycles fully approved within five days of the request, with open cycles included. The trend counts only cycles at least five days old.</p>
     <div class="kpi-footer"><span>Data through Dec 9, 2026</span><a href="#why-package-names" data-refresh-key="kpi:package-name-five-day">View diagnostics</a></div>
   </article></div>
@@ -507,7 +507,7 @@
         <span class="section-number">Exceptions</span>
         <h2>What needs attention?</h2>
       </div>
-      <p>Exceptions requiring investigation, ranked by materiality: missed targets first, then aging work, concentration, data confidence, and signals without a target. The rules are fixed, so the order is reproducible.</p>
+      
     </div>
     <ol class="attention-list"><li class="attention-item">
         <div class="attention-head">
@@ -516,76 +516,11 @@
           <a href="#why-package-names" data-refresh-key="attention:package-name-five-day">Investigate</a>
         </div>
         <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>27.7% (28 of 101)</dd></div>
+          <div><dt>Magnitude</dt><dd>27.7% (28 of 101). 5 of 7 open cycles waiting longer than 14 days</dd></div>
           <div><dt>Threshold</dt><dd>Proposed target, not yet agreed: 90.0%</dd></div>
-          <div><dt>Affected scope</dt><dd>101 new review cycles</dd></div>
+          <div><dt>Affected scope</dt><dd>101 new review cycles, 7 open now</dd></div>
           <div><dt>Duration</dt><dd>Cumulative since Jul 24, 2026</dd></div>
           <div><dt>Data confidence</dt><dd>High: observed PR label history</dd></div>
-        </dl>
-      </li><li class="attention-item">
-        <div class="attention-head">
-          <span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span>
-          <h3>Protected-label workflow operational success</h3>
-          <a href="#why-integrity" data-refresh-key="attention:protected-label-reliability">Investigate</a>
-        </div>
-        <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>98.8% (86 failed of 7,063 runs)</dd></div>
-          <div><dt>Threshold</dt><dd>Proposed target, not yet agreed: 99.5%</dd></div>
-          <div><dt>Affected scope</dt><dd>All protected-label workflow runs</dd></div>
-          <div><dt>Duration</dt><dd>Cumulative since Jul 20, 2026. Last run Oct 15, 2026</dd></div>
-          <div><dt>Data confidence</dt><dd>High: GitHub Actions run conclusions</dd></div>
-        </dl>
-      </li><li class="attention-item">
-        <div class="attention-head">
-          <span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span>
-          <h3>Package-name reviews waiting longer than 14 days</h3>
-          <a href="#why-package-names" data-refresh-key="attention:package-name-aging">Investigate</a>
-        </div>
-        <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>3 of 7 open cycles</dd></div>
-          <div><dt>Threshold</dt><dd>Attention rule: open longer than 14 days. Target not yet defined.</dd></div>
-          <div><dt>Affected scope</dt><dd>Open PRs only</dd></div>
-          <div><dt>Duration</dt><dd>Each has been open longer than 14 days</dd></div>
-          <div><dt>Data confidence</dt><dd>High: current PR state</dd></div>
-        </dl>
-      </li><li class="attention-item">
-        <div class="attention-head">
-          <span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span>
-          <h3>Architecture reviews waiting longer than 14 days</h3>
-          <a href="#why-routing" data-refresh-key="attention:architecture-review-aging">Investigate</a>
-        </div>
-        <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>1 of 6 open requests</dd></div>
-          <div><dt>Threshold</dt><dd>Attention rule: open longer than 14 days. Target not yet defined.</dd></div>
-          <div><dt>Affected scope</dt><dd>Open data-plane review requests</dd></div>
-          <div><dt>Duration</dt><dd>Oldest open: 28.3 days</dd></div>
-          <div><dt>Data confidence</dt><dd>High: current PR state</dd></div>
-        </dl>
-      </li><li class="attention-item">
-        <div class="attention-head">
-          <span class="status-badge concentration"><span aria-hidden="true">◆</span>Concentration</span>
-          <h3>Valid signoffs concentrated on one reviewer</h3>
-          <a href="architect-insights.html#decision-work" data-refresh-key="attention:signoff-concentration">Investigate</a>
-        </div>
-        <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>One reviewer applied 10 of 17 valid signoffs (58.8%)</dd></div>
-          <div><dt>Threshold</dt><dd>Attention rule: one reviewer above 50% of signoffs. Target not yet defined.</dd></div>
-          <div><dt>Affected scope</dt><dd>Observed valid signoffs since activation</dd></div>
-          <div><dt>Duration</dt><dd>Cumulative</dd></div>
-          <div><dt>Data confidence</dt><dd>High: observed signoff labels</dd></div>
-        </dl>
-      </li><li class="attention-item">
-        <div class="attention-head">
-          <span class="status-badge confidence"><span aria-hidden="true">?</span>Data confidence</span>
-          <h3>Reviewer membership not read from the live team</h3>
-          <a href="architect-insights.html#decision-work" data-refresh-key="attention:reviewer-roster-not-live">Investigate</a>
-        </div>
-        <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>11 current and 4 former members from the saved ledger</dd></div>
-          <div><dt>Threshold</dt><dd>Expected: membership read from the live GitHub team each refresh</dd></div>
-          <div><dt>Affected scope</dt><dd>Per-reviewer views on the architect page</dd></div>
-          <div><dt>Duration</dt><dd>Ledger last refreshed Dec 8, 2026</dd></div>
-          <div><dt>Data confidence</dt><dd>Limited: recent membership changes may be missing</dd></div>
         </dl>
       </li><li class="attention-item">
         <div class="attention-head">
@@ -594,9 +529,9 @@
           <a href="#supporting-data" data-refresh-key="attention:package-name-workflow-reliability">Investigate</a>
         </div>
         <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>validateLabels: 92.5% operational success</dd></div>
+          <div><dt>Magnitude</dt><dd>validateLabels: 94.1% operational success</dd></div>
           <div><dt>Threshold</dt><dd>Target not yet defined</dd></div>
-          <div><dt>Affected scope</dt><dd>9,231 runs, 4,231 skipped</dd></div>
+          <div><dt>Affected scope</dt><dd>9,298 runs, 4,298 skipped</dd></div>
           <div><dt>Duration</dt><dd>Cumulative since Jul 24, 2026</dd></div>
           <div><dt>Data confidence</dt><dd>High: GitHub Actions run conclusions</dd></div>
         </dl>
@@ -619,35 +554,35 @@
           <strong>Before activation</strong>
           <div class="metric">15.8 hours</div>
           <div>P50 wait for routing</div>
-          <p>5 completed assignments from 28 observed triggers. P95 was 20.7 hours.</p>
+          <p>5 completed assignments from 27 observed triggers. P95 was 20.7 hours.</p>
         </div>
         <div class="arrow" aria-hidden="true">→</div>
         <div class="period">
           <strong>After activation</strong>
           <div class="metric">5 seconds</div>
           <div>P50 wait for routing</div>
-          <p>39 completed assignments from 52 observed triggers. P95 was 7 seconds.</p>
+          <p>38 completed assignments from 43 eligible requests. P95 was 7 seconds. Excluded: 3 made after the PR closed and 3 repeated within 24 hours on the same PR.</p>
         </div>
       </div>
       <div class="split">
         <div>
           <h4>From request to signoff</h4>
           <div class="funnel"><div class="funnel-row">
-        <div class="funnel-label"><strong>51</strong><span>review requested</span></div>
+        <div class="funnel-label"><strong>48</strong><span>review requested</span></div>
         <div class="track"><div class="fill " style="width:100%"></div></div>
       </div><div class="funnel-row">
-        <div class="funnel-label"><strong>39</strong><span>reviewer team assigned</span></div>
-        <div class="track"><div class="fill " style="width:76.47058823529412%"></div></div>
+        <div class="funnel-label"><strong>38</strong><span>reviewer team assigned</span></div>
+        <div class="track"><div class="fill " style="width:79.16666666666666%"></div></div>
       </div><div class="funnel-row">
         <div class="funnel-label"><strong>17</strong><span>architecture signoff</span></div>
-        <div class="track"><div class="fill complete" style="width:33.33333333333333%"></div></div>
+        <div class="track"><div class="fill complete" style="width:35.41666666666667%"></div></div>
       </div></div>
-          <p>17 of 51 requests reached signoff. 6 remain open; the oldest has waited 28.3 days.</p>
+          <p>17 of 48 requests reached signoff. 5 remain open; the oldest has waited 12.6 days.</p>
         </div>
         <div>
           <h4>Open architecture reviews by age</h4>
-          <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>3</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div></div>
-          <p>6 requests are waiting for an architecture outcome. These are open reviews, not automation failures.</p>
+          <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>3</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div></div>
+          <p>5 requests are waiting for an architecture outcome. These are open reviews, not automation failures.</p>
         </div>
       </div>
       <figure class="chart">
@@ -741,7 +676,7 @@
   </figure>
       <div class="proof-grid">
         <div class="proved"><h4>Supported</h4><p>Routing delay was removed for matched completed assignments.</p></div>
-        <div class="unproved"><h4>Not yet supported</h4><p>Signoff within 7 days moved from 17.9% to 23.4%, but samples are small and the time includes reviewer and service-team work, so the share caused by automation is not isolated. Only 15 reviews have a full request, assignment, and signoff trace.</p></div>
+        <div class="unproved"><h4>Not yet supported</h4><p>Signoff within 7 days moved from 16.1% to 25.0%, but samples are small and the time includes reviewer and service-team work, so the share caused by automation is not isolated. Only 15 reviews have a full request, assignment, and signoff trace.</p></div>
       </div>
     </div>
 
@@ -754,12 +689,12 @@
         </div>
         <div>
           <h4>PR outcome after correction</h4>
-          <div class="backlog"><div class="backlog-row"><span>later merged</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>59</strong></div><div class="backlog-row"><span>closed unmerged</span><div class="track"><div class="fill" style="width:10.16949152542373%"></div></div><strong>6</strong></div><div class="backlog-row"><span>still open</span><div class="track"><div class="fill" style="width:6.779661016949152%"></div></div><strong>4</strong></div></div>
+          <div class="backlog"><div class="backlog-row"><span>later merged</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>60</strong></div><div class="backlog-row"><span>closed unmerged</span><div class="track"><div class="fill" style="width:10%"></div></div><strong>6</strong></div><div class="backlog-row"><span>still open</span><div class="track"><div class="fill" style="width:5%"></div></div><strong>3</strong></div></div>
         </div>
       </div>
       <h4>Corrections by month</h4>
       <div class="backlog"><div class="backlog-row"><span>Jul 26</span><div class="track"><div class="fill" style="width:2.127659574468085%"></div></div><strong>1</strong></div><div class="backlog-row"><span>Aug 26</span><div class="track"><div class="fill" style="width:8.51063829787234%"></div></div><strong>4</strong></div><div class="backlog-row"><span>Sep 26</span><div class="track"><div class="fill" style="width:36.17021276595745%"></div></div><strong>17</strong></div><div class="backlog-row"><span>Oct 26</span><div class="track"><div class="fill" style="width:97.87234042553192%"></div></div><strong>46</strong></div><div class="backlog-row"><span>Nov 26</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>47</strong></div><div class="backlog-row"><span>Dec 26</span><div class="track"><div class="fill" style="width:2.127659574468085%"></div></div><strong>1</strong></div></div>
-      <p>The workflow ran 7,063 times with 98.8% operational success. The 86 failed runs are not yet classified by cause, so the gap to the 99.5% target cannot be attributed yet.</p>
+      <p>The workflow ran 7,063 times with 99.99% success among runs that started. 1 run failed inside the workflow. 85 runs failed to start on 7 days, most recently Oct 3, 2026. Those label events were not checked.</p>
       <div class="proof-grid">
         <div class="proved"><h4>Supported</h4><p>116 unauthorized protected-label states were detected and reversed across 69 PRs, evaluated against 22 retained policy revisions.</p></div>
         <div class="unproved"><h4>Not yet supported</h4><p>Reversal is observed. Blocking at merge is not measured, so it is not claimed.</p></div>
@@ -782,12 +717,12 @@
         <div class="funnel-label"><strong>28</strong><span>approved within 5 days</span></div>
         <div class="track"><div class="fill complete" style="width:27.722772277227726%"></div></div>
       </div></div>
-          <p>P50 to full approval is 1.9 days. Open cycles stay in the denominator.</p>
+          <p>P50 to full approval is 1.9 days, counting completed cycles only. The five-day rate keeps open cycles in its denominator.</p>
         </div>
         <div>
           <h4>Open package-name reviews by age</h4>
-          <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:33.33333333333333%"></div></div><strong>1</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>3</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>3</strong></div></div>
-          <p>7 cycles are on open PRs; 3 have waited longer than 14 days. 15 reviews were already waiting at activation.</p>
+          <div class="backlog"><div class="backlog-row"><span><1 day</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>1-3 days</span><div class="track"><div class="fill backlog-fill" style="width:0%"></div></div><strong>0</strong></div><div class="backlog-row"><span>3-7 days</span><div class="track"><div class="fill backlog-fill" style="width:20%"></div></div><strong>1</strong></div><div class="backlog-row"><span>7-14 days</span><div class="track"><div class="fill backlog-fill" style="width:20%"></div></div><strong>1</strong></div><div class="backlog-row"><span>>14 days</span><div class="track"><div class="fill backlog-fill" style="width:100%"></div></div><strong>5</strong></div></div>
+          <p>7 cycles are on open PRs; 5 have waited longer than 14 days. 15 reviews were already waiting at activation.</p>
         </div>
       </div>
       <figure class="chart">
@@ -911,36 +846,6 @@
         <td>Five-day completion rate moves toward 90%.</td>
         <td><a href="#why-package-names" data-refresh-key="action:package-name-five-day">Open evidence</a></td>
       </tr><tr>
-        <td><span class="status-badge below"><span aria-hidden="true">!</span>Below proposed target</span><span class="action-signal">Protected-label workflow operational success</span></td>
-        <td>Protected-labels workflow</td>
-        <td>Classify the 86 failed runs by cause and period, then fix recurring causes.</td>
-        <td>Operational success at or above 99.5%.</td>
-        <td><a href="#why-integrity" data-refresh-key="action:protected-label-reliability">Open evidence</a></td>
-      </tr><tr>
-        <td><span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span><span class="action-signal">Package-name reviews waiting longer than 14 days</span></td>
-        <td>Package-name approval workflow</td>
-        <td>Confirm whether each aged cycle is waiting on reviewers or on the service team.</td>
-        <td>No package-name cycle open longer than 14 days.</td>
-        <td><a href="#why-package-names" data-refresh-key="action:package-name-aging">Open evidence</a></td>
-      </tr><tr>
-        <td><span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span><span class="action-signal">Architecture reviews waiting longer than 14 days</span></td>
-        <td>Data-plane architecture review</td>
-        <td>Check whether aged requests are blocked on PR readiness or on reviewer availability.</td>
-        <td>No architecture review open longer than 14 days.</td>
-        <td><a href="#why-routing" data-refresh-key="action:architecture-review-aging">Open evidence</a></td>
-      </tr><tr>
-        <td><span class="status-badge concentration"><span aria-hidden="true">◆</span>Concentration</span><span class="action-signal">Valid signoffs concentrated on one reviewer</span></td>
-        <td>Data-plane architecture review</td>
-        <td>Compare with routing selections to see whether other selected reviewers receive and act on requests.</td>
-        <td>Signoff share moves closer to routing share.</td>
-        <td><a href="architect-insights.html#decision-work" data-refresh-key="action:signoff-concentration">Open evidence</a></td>
-      </tr><tr>
-        <td><span class="status-badge confidence"><span aria-hidden="true">?</span>Data confidence</span><span class="action-signal">Reviewer membership not read from the live team</span></td>
-        <td>Dashboard data pipeline</td>
-        <td>Configure a read:org token for the refresh so membership is read live.</td>
-        <td>Membership source shows the live team.</td>
-        <td><a href="architect-insights.html#decision-work" data-refresh-key="action:reviewer-roster-not-live">Open evidence</a></td>
-      </tr><tr>
         <td><span class="status-badge none"><span aria-hidden="true">○</span>No target set</span><span class="action-signal">Lowest package-name workflow success rate</span></td>
         <td>Package-name approval workflow</td>
         <td>Define a reliability target and classify non-successful runs.</td>
@@ -978,8 +883,8 @@
           <caption>Routing latency before and after activation</caption>
           <thead><tr><th>Period</th><th class="number">Eligible triggers</th><th class="number">Completed assignments</th><th class="number">P50 wait</th><th class="number">P95 wait</th></tr></thead>
           <tbody>
-          <tr><td>Before activation</td><td class="number">28</td><td class="number">5</td><td class="number">15.8 hours</td><td class="number">20.7 hours</td></tr>
-          <tr><td>After activation</td><td class="number">52</td><td class="number">39</td><td class="number">5 seconds</td><td class="number">7 seconds</td></tr></tbody>
+          <tr><td>Before activation</td><td class="number">27</td><td class="number">5</td><td class="number">15.8 hours</td><td class="number">20.7 hours</td></tr>
+          <tr><td>After activation</td><td class="number">43</td><td class="number">38</td><td class="number">5 seconds</td><td class="number">7 seconds</td></tr></tbody>
         </table>
       </div>
       <div class="table-scroll">
@@ -996,7 +901,7 @@
         <table>
           <caption>Open requests on open PRs, by age</caption>
           <thead><tr><th>Age</th><th class="number">Architecture reviews</th><th class="number">Package-name reviews</th></tr></thead>
-          <tbody><tr><td>Under 1 day</td><td class="number">0</td><td class="number">0</td></tr><tr><td>1 to 3 days</td><td class="number">1</td><td class="number">0</td></tr><tr><td>3 to 7 days</td><td class="number">3</td><td class="number">1</td></tr><tr><td>7 to 14 days</td><td class="number">1</td><td class="number">3</td></tr><tr><td>Over 14 days</td><td class="number">1</td><td class="number">3</td></tr></tbody>
+          <tbody><tr><td>Under 1 day</td><td class="number">0</td><td class="number">0</td></tr><tr><td>1 to 3 days</td><td class="number">1</td><td class="number">0</td></tr><tr><td>3 to 7 days</td><td class="number">3</td><td class="number">1</td></tr><tr><td>7 to 14 days</td><td class="number">1</td><td class="number">1</td></tr><tr><td>Over 14 days</td><td class="number">0</td><td class="number">5</td></tr></tbody>
         </table>
       </div></div>
     </details>
@@ -1020,7 +925,7 @@
         <table>
           <caption>PR outcome after correction</caption>
           <thead><tr><th>Outcome</th><th class="number">PRs</th></tr></thead>
-          <tbody><tr><td>later merged</td><td class="number">59</td></tr><tr><td>closed unmerged</td><td class="number">6</td></tr><tr><td>still open</td><td class="number">4</td></tr></tbody>
+          <tbody><tr><td>later merged</td><td class="number">60</td></tr><tr><td>closed unmerged</td><td class="number">6</td></tr><tr><td>still open</td><td class="number">3</td></tr></tbody>
         </table>
       </div></div>
     </details>
@@ -1039,24 +944,24 @@
           <thead><tr><th>Workflow component</th><th class="number">Runs</th><th class="number">Successful</th><th class="number">Operational success</th><th class="number">Skipped</th><th class="number">P50 duration</th></tr></thead>
           <tbody><tr>
         <td>analyze</td>
-        <td class="number">3,221</td>
-        <td class="number">3,075</td>
+        <td class="number">3,228</td>
+        <td class="number">3,082</td>
         <td class="number">95.5%</td>
         <td class="number">0</td>
         <td class="number">3.0 minutes</td>
       </tr><tr>
         <td>setStatus</td>
-        <td class="number">3,077</td>
-        <td class="number">3,000</td>
+        <td class="number">3,084</td>
+        <td class="number">3,007</td>
         <td class="number">97.5%</td>
         <td class="number">0</td>
         <td class="number">26 seconds</td>
       </tr><tr>
         <td>validateLabels</td>
-        <td class="number">9,231</td>
+        <td class="number">9,298</td>
         <td class="number">4,624</td>
-        <td class="number">92.5%</td>
-        <td class="number">4,231</td>
+        <td class="number">94.1%</td>
+        <td class="number">4,298</td>
         <td class="number">17 seconds</td>
       </tr></tbody>
         </table>
@@ -1075,28 +980,28 @@
         <table>
           <caption>Reviewer routing by month</caption>
           <thead><tr><th>Month</th><th class="number">Eligible requests</th><th class="number">Routed</th><th class="number">Share routed</th><th class="number">P50 wait</th></tr></thead>
-          <tbody><tr><td>Sep 26</td><td class="number">9</td><td class="number">4</td><td class="number">44.4%</td><td class="number">5 seconds</td></tr><tr><td>Oct 26</td><td class="number">27</td><td class="number">19</td><td class="number">70.4%</td><td class="number">5 seconds</td></tr><tr><td>Nov 26</td><td class="number">12</td><td class="number">12</td><td class="number">100.0%</td><td class="number">5 seconds</td></tr><tr><td>Dec 26</td><td class="number">4</td><td class="number">4</td><td class="number">100.0%</td><td class="number">5 seconds</td></tr></tbody>
+          <tbody><tr><td>Sep 26</td><td class="number">6</td><td class="number">4</td><td class="number">66.7%</td><td class="number">5 seconds</td></tr><tr><td>Oct 26</td><td class="number">21</td><td class="number">18</td><td class="number">85.7%</td><td class="number">5 seconds</td></tr><tr><td>Nov 26</td><td class="number">12</td><td class="number">12</td><td class="number">100.0%</td><td class="number">5 seconds</td></tr><tr><td>Dec 26</td><td class="number">4</td><td class="number">4</td><td class="number">100.0%</td><td class="number">5 seconds</td></tr></tbody>
         </table>
       </div>
       <div class="table-scroll">
         <table>
           <caption>Protected-label workflow runs by month</caption>
           <thead><tr><th>Month</th><th class="number">Succeeded</th><th class="number">Failed</th><th class="number">Success rate</th></tr></thead>
-          <tbody><tr><td>Jul 26</td><td class="number">948</td><td class="number">0</td><td class="number">100.0%</td></tr><tr><td>Aug 26</td><td class="number">2,269</td><td class="number">58</td><td class="number">97.5%</td></tr><tr><td>Sep 26</td><td class="number">2,812</td><td class="number">13</td><td class="number">99.5%</td></tr><tr><td>Oct 26</td><td class="number">948</td><td class="number">15</td><td class="number">98.4%</td></tr></tbody>
+          <tbody><tr><td>Jul 26</td><td class="number">948</td><td class="number">0</td><td class="number">100.0%</td></tr><tr><td>Aug 26</td><td class="number">2,269</td><td class="number">0</td><td class="number">100.0%</td></tr><tr><td>Sep 26</td><td class="number">2,812</td><td class="number">0</td><td class="number">100.0%</td></tr><tr><td>Oct 26</td><td class="number">948</td><td class="number">1</td><td class="number">99.9%</td></tr></tbody>
         </table>
       </div>
       <div class="table-scroll">
         <table>
           <caption>Review requests at least 7 days old, by request month</caption>
           <thead><tr><th>Month</th><th class="number">Requests due</th><th class="number">Signed off within 7 days</th><th class="number">Rate</th></tr></thead>
-          <tbody><tr><td>Sep 26</td><td class="number">9</td><td class="number">2</td><td class="number">22.2%</td></tr><tr><td>Oct 26</td><td class="number">26</td><td class="number">7</td><td class="number">26.9%</td></tr><tr><td>Nov 26</td><td class="number">12</td><td class="number">2</td><td class="number">16.7%</td></tr></tbody>
+          <tbody><tr><td>Sep 26</td><td class="number">6</td><td class="number">2</td><td class="number">33.3%</td></tr><tr><td>Oct 26</td><td class="number">26</td><td class="number">7</td><td class="number">26.9%</td></tr><tr><td>Nov 26</td><td class="number">12</td><td class="number">2</td><td class="number">16.7%</td></tr></tbody>
         </table>
       </div>
       <div class="table-scroll">
         <table>
           <caption>Package-name cycles at least five days old, by request month</caption>
           <thead><tr><th>Month</th><th class="number">Cycles due</th><th class="number">Approved within five days</th><th class="number">Rate</th></tr></thead>
-          <tbody><tr><td>Aug 26</td><td class="number">34</td><td class="number">8</td><td class="number">23.5%</td></tr><tr><td>Sep 26</td><td class="number">21</td><td class="number">6</td><td class="number">28.6%</td></tr><tr><td>Oct 26</td><td class="number">22</td><td class="number">5</td><td class="number">22.7%</td></tr><tr><td>Nov 26</td><td class="number">17</td><td class="number">5</td><td class="number">29.4%</td></tr><tr><td>Dec 26</td><td class="number">6</td><td class="number">4</td><td class="number">66.7%</td></tr></tbody>
+          <tbody><tr><td>Aug 26</td><td class="number">34</td><td class="number">8</td><td class="number">23.5%</td></tr><tr><td>Sep 26</td><td class="number">21</td><td class="number">6</td><td class="number">28.6%</td></tr><tr><td>Oct 26</td><td class="number">22</td><td class="number">5</td><td class="number">22.7%</td></tr><tr><td>Nov 26</td><td class="number">17</td><td class="number">5</td><td class="number">29.4%</td></tr><tr><td>Dec 26</td><td class="number">7</td><td class="number">4</td><td class="number">57.1%</td></tr></tbody>
         </table>
       </div></div>
     </details>

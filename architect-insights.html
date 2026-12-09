@@ -312,11 +312,11 @@
     <h1>Architect Interaction Patterns</h1>
     <p class="lede">Who automation selected, who approved in GitHub, and who applied the valid signoff. These are separate events, not the same work.</p>
     <div class="report-meta">
-      <span><strong>Last refreshed</strong><time datetime="2026-12-09T01:18:44.107Z">Dec 9, 2026</time></span>
+      <span><strong>Last refreshed</strong><time datetime="2026-12-09T21:28:32.960Z">Dec 9, 2026</time></span>
       <span><strong>Data through</strong>Dec 9, 2026</span>
       <span><strong>Source</strong>GitHub reviewer requests, reviews, and labels</span>
     </div>
-    <p class="scope-line"><strong>Active scope:</strong> Showing data-plane architecture review activity, cumulative since sep 22, 2026 through Dec 9, 2026.</p>
+    <p class="scope-line"><strong>Active scope:</strong> Showing data-plane architecture review activity, cumulative since sep 24, 2026 through Dec 9, 2026.</p>
     <nav class="header-links" aria-label="Report reference">
       <a href="#architect-definitions" data-refresh-key="header:architect-definitions">How columns are counted</a>
       <a href="#architect-limitations" data-refresh-key="header:architect-limitations">What this data can and cannot show</a>
@@ -338,22 +338,9 @@
         <span class="section-number">Exceptions</span>
         <h2>What needs attention?</h2>
       </div>
-      <p>Review-process exceptions, ranked with the same fixed rules as the impact overview.</p>
+      
     </div>
     <ol class="attention-list"><li class="attention-item">
-        <div class="attention-head">
-          <span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span>
-          <h3>Architecture reviews waiting longer than 14 days</h3>
-          <a href="index.html#why-routing" data-refresh-key="attention:architecture-review-aging">Investigate</a>
-        </div>
-        <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>1 of 6 open requests</dd></div>
-          <div><dt>Threshold</dt><dd>Attention rule: open longer than 14 days. Target not yet defined.</dd></div>
-          <div><dt>Affected scope</dt><dd>Open data-plane review requests</dd></div>
-          <div><dt>Duration</dt><dd>Oldest open: 28.3 days</dd></div>
-          <div><dt>Data confidence</dt><dd>High: current PR state</dd></div>
-        </dl>
-      </li><li class="attention-item">
         <div class="attention-head">
           <span class="status-badge concentration"><span aria-hidden="true">◆</span>Concentration</span>
           <h3>Valid signoffs concentrated on one reviewer</h3>
@@ -365,19 +352,6 @@
           <div><dt>Affected scope</dt><dd>Observed valid signoffs since activation</dd></div>
           <div><dt>Duration</dt><dd>Cumulative</dd></div>
           <div><dt>Data confidence</dt><dd>High: observed signoff labels</dd></div>
-        </dl>
-      </li><li class="attention-item">
-        <div class="attention-head">
-          <span class="status-badge confidence"><span aria-hidden="true">?</span>Data confidence</span>
-          <h3>Reviewer membership not read from the live team</h3>
-          <a href="#decision-work" data-refresh-key="attention:reviewer-roster-not-live">Investigate</a>
-        </div>
-        <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>11 current and 4 former members from the saved ledger</dd></div>
-          <div><dt>Threshold</dt><dd>Expected: membership read from the live GitHub team each refresh</dd></div>
-          <div><dt>Affected scope</dt><dd>Per-reviewer views on the architect page</dd></div>
-          <div><dt>Duration</dt><dd>Ledger last refreshed Dec 8, 2026</dd></div>
-          <div><dt>Data confidence</dt><dd>Limited: recent membership changes may be missing</dd></div>
         </dl>
       </li></ol>
   </section>
@@ -396,12 +370,12 @@
         <h3>Automation selections</h3>
         <div class="metric">34</div>
         <div class="label">displayed selections for roster-matched handles</div>
-        <p>6 displayed selections remain open.</p>
+        <p>5 displayed selections remain open.</p>
       </article>
       <article class="outcome-card">
         <span class="status-label">Review event</span>
         <h3>GitHub approvals</h3>
-        <div class="metric">21</div>
+        <div class="metric">19</div>
         <div class="label">unique approved pull requests</div>
         <p>A GitHub approval is not the architecture signoff.</p>
       </article>
@@ -520,7 +494,7 @@
     </tr><tr>
       <td><code>qiaozha</code></td>
       <td class="number">2</td>
-      <td class="number">3</td>
+      <td class="number">1</td>
       <td class="number">0</td>
       <td class="number">Unavailable (n=0)</td>
     </tr><tr>
@@ -906,7 +880,7 @@
           </details><details class="architect-evidence" data-refresh-key="architect:LarryOsterman">
             <summary data-refresh-key="summary:LarryOsterman">
               <span><code>LarryOsterman</code></span>
-              <span>3 automation selections · 0 GitHub approvals · 0 valid approval labels · 2 open selections</span>
+              <span>3 automation selections · 0 GitHub approvals · 0 valid approval labels · 1 open selections</span>
             </summary>
             <div class="evidence-content">
               <div class="table-scroll">
@@ -925,7 +899,7 @@
                 <td>Nov 10, 2026<br><small>Automation selected LarryOsterman</small></td>
                 <td>No valid approval label observed</td>
                 <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected LarryOsterman</span><span class="evidence-badge verified">Verified: PR requested team azure-sdk-write-contentsafety</span><span class="evidence-badge verified">Verified: PR requested team azure-rest-api-specs-maintainers</span><span class="evidence-badge verified">Verified: PR requested team azure-data-plane-api-reviewers</span></div></td>
-                <td>OPEN</td>
+                <td>CLOSED</td>
                 <td class="number">Unavailable</td>
                 <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
               </tr><tr>
@@ -1096,29 +1070,13 @@
           </details><details class="architect-evidence" data-refresh-key="architect:qiaozha">
             <summary data-refresh-key="summary:qiaozha">
               <span><code>qiaozha</code></span>
-              <span>2 automation selections · 3 GitHub approvals · 0 valid approval labels · 0 open selections</span>
+              <span>2 automation selections · 1 GitHub approvals · 0 valid approval labels · 0 open selections</span>
             </summary>
             <div class="evidence-content">
               <div class="table-scroll">
                 <table class="evidence-table">
                   <thead><tr><th>PR</th><th>Automation routing selection</th><th>Valid approval label</th><th>Routing context from timeline</th><th>State</th><th class="number">Request to valid approval</th><th>Counted evidence</th></tr></thead>
                   <tbody><tr>
-                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/46531" data-refresh-key="pr:qiaozha:46531:2026-09-23T07:22:02Z" rel="noreferrer">#46531</a></td>
-                <td>Not selected by automation</td>
-                <td>No valid approval label observed</td>
-                <td><div class="routing-context"><span class="evidence-badge verified">Verified: direct request to qiaozha</span></div></td>
-                <td>MERGED</td>
-                <td class="number">Unavailable</td>
-                <td><span class="evidence-badge verified">Verified: GitHub review approval</span></td>
-              </tr><tr>
-                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/46546" data-refresh-key="pr:qiaozha:46546:2026-09-24T09:46:34Z" rel="noreferrer">#46546</a></td>
-                <td>Not selected by automation</td>
-                <td>No valid approval label observed</td>
-                <td><div class="routing-context"><span class="evidence-badge unknown">Unknown: no reviewer request captured</span></div></td>
-                <td>MERGED</td>
-                <td class="number">Unavailable</td>
-                <td><span class="evidence-badge verified">Verified: GitHub review approval</span></td>
-              </tr><tr>
                 <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/46654" data-refresh-key="pr:qiaozha:46654:2026-09-24T22:37:27Z" rel="noreferrer">#46654</a></td>
                 <td>Sep 24, 2026<br><small>Automation selected qiaozha</small></td>
                 <td>No valid approval label observed</td>
