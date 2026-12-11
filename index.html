@@ -313,7 +313,7 @@
     <p class="tagline">Build the System. Own the Outcome.</p>
     <p class="lede">See where automation is improving engineering outcomes, where risk is accumulating, and which system-level intervention deserves attention next.</p>
     <div class="report-meta">
-      <span><strong>Last refreshed</strong><time datetime="2026-12-11T00:41:20.958Z">Dec 11, 2026</time></span>
+      <span><strong>Last refreshed</strong><time datetime="2026-12-11T00:53:45.202Z">Dec 11, 2026</time></span>
       <span><strong>Data through</strong>Dec 11, 2026</span>
       <span><strong>Source</strong>Azure/azure-rest-api-specs workflow runs and PR history</span>
     </div>
@@ -521,6 +521,19 @@
           <div><dt>Affected scope</dt><dd>101 new review cycles, 7 open now</dd></div>
           <div><dt>Duration</dt><dd>Cumulative since Jul 24, 2026</dd></div>
           <div><dt>Data confidence</dt><dd>High: observed PR label history</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
+          <span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span>
+          <h3>Architecture reviews taking longer than 7 days</h3>
+          <a href="#why-routing" data-refresh-key="attention:architecture-review-aging">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>2 of 7 open requests</dd></div>
+          <div><dt>Threshold</dt><dd>Attention rule: open longer than 7 days. Target not yet defined.</dd></div>
+          <div><dt>Affected scope</dt><dd>Open data-plane review requests</dd></div>
+          <div><dt>Duration</dt><dd>Oldest open: 13.8 days</dd></div>
+          <div><dt>Data confidence</dt><dd>High: current PR state</dd></div>
         </dl>
       </li><li class="attention-item">
         <div class="attention-head">
@@ -845,6 +858,12 @@
         <td>Inspect cycles open longer than 14 days and find the step where they stall.</td>
         <td>Five-day completion rate moves toward 90%.</td>
         <td><a href="#why-package-names" data-refresh-key="action:package-name-five-day">Open evidence</a></td>
+      </tr><tr>
+        <td><span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span><span class="action-signal">Architecture reviews taking longer than 7 days</span></td>
+        <td>Data-plane architecture review</td>
+        <td>Check whether aged requests are blocked on PR readiness or on reviewer availability.</td>
+        <td>No architecture review open longer than 7 days.</td>
+        <td><a href="#why-routing" data-refresh-key="action:architecture-review-aging">Open evidence</a></td>
       </tr><tr>
         <td><span class="status-badge none"><span aria-hidden="true">○</span>No target set</span><span class="action-signal">Lowest package-name workflow success rate</span></td>
         <td>Package-name approval workflow</td>

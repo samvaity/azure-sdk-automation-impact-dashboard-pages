@@ -312,7 +312,7 @@
     <h1>Architect Interaction Patterns</h1>
     <p class="lede">Who automation selected, who approved in GitHub, and who applied the valid signoff. These are separate events, not the same work.</p>
     <div class="report-meta">
-      <span><strong>Last refreshed</strong><time datetime="2026-12-11T00:41:20.958Z">Dec 11, 2026</time></span>
+      <span><strong>Last refreshed</strong><time datetime="2026-12-11T00:53:45.202Z">Dec 11, 2026</time></span>
       <span><strong>Data through</strong>Dec 11, 2026</span>
       <span><strong>Source</strong>GitHub reviewer requests, reviews, and labels</span>
     </div>
@@ -342,6 +342,19 @@
     </div>
     <ol class="attention-list"><li class="attention-item">
         <div class="attention-head">
+          <span class="status-badge aging"><span aria-hidden="true">◷</span>Aging work</span>
+          <h3>Architecture reviews taking longer than 7 days</h3>
+          <a href="index.html#why-routing" data-refresh-key="attention:architecture-review-aging">Investigate</a>
+        </div>
+        <dl class="attention-facts">
+          <div><dt>Magnitude</dt><dd>2 of 7 open requests</dd></div>
+          <div><dt>Threshold</dt><dd>Attention rule: open longer than 7 days. Target not yet defined.</dd></div>
+          <div><dt>Affected scope</dt><dd>Open data-plane review requests</dd></div>
+          <div><dt>Duration</dt><dd>Oldest open: 13.8 days</dd></div>
+          <div><dt>Data confidence</dt><dd>High: current PR state</dd></div>
+        </dl>
+      </li><li class="attention-item">
+        <div class="attention-head">
           <span class="status-badge concentration"><span aria-hidden="true">◆</span>Concentration</span>
           <h3>Valid signoffs concentrated on one reviewer</h3>
           <a href="#decision-work" data-refresh-key="attention:signoff-concentration">Investigate</a>
@@ -370,8 +383,8 @@
         <h3>Automation selections</h3>
         <div class="metric">36</div>
         <div class="label">displayed selections for roster-matched handles</div>
-        <p>7 displayed selections remain open.</p>
-        <p>Outcome of all 36 selected PRs: 18 merged, 9 closed without merge, 9 still open.</p>
+        <p>7 displayed selections are still waiting for a valid signoff.</p>
+        <p>Outcome of all 36 selected PRs: 18 merged, 9 closed without merge, 9 still open (2 already signed off).</p>
       </article>
       <article class="outcome-card">
         <span class="status-label">Review event</span>
@@ -393,7 +406,7 @@
         <div class="metric">7</div>
         <div class="label">architecture reviews waiting for a valid signoff</div>
         <p>Oldest open: 13.8 days. 1 under 1 day, 1 at 1-3 days, 3 at 3-7 days, 2 at 7-14 days, 0 over 14 days.</p>
-        <p>Reviews open longer than 14 days are also listed under what needs attention.</p>
+        <p>Reviews open longer than 7 days are also listed under what needs attention.</p>
       </article>
     </div>
     <div class="story-callout"><strong>How to read this:</strong> compare routing, approval, and signoff separately. Concentrated signoffs do not prove concentrated routing.</div>
