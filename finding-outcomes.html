@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Generated .NET SDK Review Finding Outcomes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      --ink: #172033;
+      --muted: #536174;
+      --line: #d8e0ea;
+      --surface: #ffffff;
+      --surface-subtle: #f5f7fa;
+      --canvas: #edf2f7;
+      --azure: #0067b8;
+      --azure-dark: #004578;
+      --azure-soft: #e8f3fc;
+      --success: #107c10;
+      --success-soft: #edf7ed;
+      --warning: #8a5700;
+      --warning-soft: #fff6db;
+      --danger: #a4262c;
+      --shadow: 0 10px 30px rgb(23 32 51 / 8%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.55; }
+    main { max-width: 1240px; margin: 0 auto; padding: 24px 32px 56px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 { max-width: 18ch; margin-bottom: 12px; font-size: clamp(2.2rem, 5vw, 4.25rem); line-height: 1.02; letter-spacing: -0.045em; }
+    h2 { margin-bottom: 8px; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); }
+    h3 { font-size: 1.12rem; line-height: 1.3; }
+    p { max-width: 75ch; }
+    a { color: var(--azure-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--azure); }
+    a:focus-visible, summary:focus-visible, button:focus-visible {
+      outline: 3px solid #ffb900;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 8px;
+      left: 8px;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 6px;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .hero {
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 12%, rgb(91 192 255 / 35%), transparent 28%),
+        linear-gradient(135deg, #071f3d 0%, #004578 52%, #0067b8 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px clamp(22px, 5vw, 58px) clamp(30px, 5vw, 54px);
+      box-shadow: 0 18px 45px rgb(0 69 120 / 24%);
+    }
+    .report-topbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: clamp(28px, 5vw, 48px); }
+    .report-brand { font-size: 0.88rem; font-weight: 700; letter-spacing: 0.045em; text-transform: uppercase; }
+    .primary-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .primary-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 13px; color: #e8f3fc; text-decoration: none; border: 1px solid transparent; border-radius: 999px; }
+    .primary-nav a:hover { background: rgb(255 255 255 / 10%); color: #fff; }
+    .primary-nav a[aria-current="page"] { color: #fff; background: rgb(255 255 255 / 16%); border-color: rgb(255 255 255 / 28%); }
+    .hero .lede { max-width: 68ch; margin-bottom: 0; color: #e6f4ff; font-size: clamp(1rem, 2vw, 1.22rem); }
+    .report-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 30px; overflow: hidden; background: rgb(255 255 255 / 20%); border: 1px solid rgb(255 255 255 / 20%); border-radius: 12px; }
+    .report-meta span { min-height: 78px; padding: 14px 16px; background: rgb(2 35 65 / 34%); color: #e6f4ff; font-size: 0.82rem; }
+    .report-meta strong { display: block; margin-bottom: 3px; color: #fff; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .section-nav {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 42px;
+      padding: 9px;
+      overflow-x: auto;
+      background: rgb(255 255 255 / 94%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      scrollbar-width: thin;
+    }
+    .section-nav a { min-height: 44px; display: inline-flex; flex: 0 0 auto; align-items: center; padding: 8px 13px; color: #344258; font-size: 0.88rem; font-weight: 650; text-decoration: none; border-radius: 9px; }
+    .section-nav a:hover { background: var(--azure-soft); color: var(--azure-dark); }
+    .report-section { scroll-margin-top: 88px; margin: 0 0 58px; }
+    .section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.65fr); gap: 28px; align-items: end; margin-bottom: 18px; }
+    .section-heading p { margin-bottom: 2px; color: var(--muted); }
+    .section-number { display: block; margin-bottom: 8px; color: var(--azure); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
+    .story, .outcome-card, .kpi-card, .attention-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 3px 14px rgb(23 32 51 / 5%);
+    }
+    .story { padding: clamp(20px, 4vw, 32px); }
+    .outcome-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .outcome-card { position: relative; min-height: 210px; padding: 22px; }
+    .outcome-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--azure); border-radius: 16px 0 0 16px; }
+    .outcome-card h3 { margin: 14px 0 8px; }
+    .outcome-card p { margin-bottom: 0; color: var(--muted); font-size: 0.92rem; }
+    .metric { color: var(--azure-dark); font-size: clamp(2rem, 4vw, 3rem); font-weight: 760; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+    .label { margin-top: 7px; color: var(--muted); font-size: 0.9rem; }
+    .status-label { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 9px; color: var(--azure-dark); background: var(--azure-soft); border: 1px solid #b8dbf2; border-radius: 999px; font-size: 0.72rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
+    .status-label::before { content: ""; width: 7px; height: 7px; margin-right: 7px; background: currentColor; border-radius: 50%; }
+    .before-after { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 14px; margin: 18px 0; }
+    .period { padding: 18px; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; }
+    .period p { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .arrow { align-self: center; color: var(--success); font-size: 1.8rem; font-weight: 750; }
+    .story-callout { padding: 16px 18px; margin: 20px 0; border-radius: 10px; }
+    .story-callout { background: var(--success-soft); border: 1px solid #b7d8b7; border-left: 5px solid var(--success); font-size: 1.02rem; }
+    .data-quality-alert { display: grid; grid-template-columns: auto 1fr; gap: 13px; padding: 18px; margin: 18px 0; background: var(--warning-soft); border: 1px solid #ead18a; border-radius: 12px; }
+    .data-quality-alert .alert-mark { width: 30px; height: 30px; display: inline-grid; place-items: center; color: #fff; background: var(--warning); border-radius: 50%; font-weight: 800; }
+    .data-quality-alert h3 { margin-bottom: 4px; }
+    .data-quality-alert p { margin-bottom: 0; }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .chart { margin: 20px 0; padding: 18px; overflow-x: auto; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; }
+    .chart figcaption { margin-bottom: 6px; font-weight: 700; }
+    .chart-note { margin: 4px 0 10px; color: var(--muted); font-size: 0.82rem; }
+    .chart svg { width: 100%; min-width: 620px; height: auto; }
+    .chart text { font: 12px "Segoe UI", Arial, sans-serif; fill: #344258; }
+    .chart .bar-value { fill: var(--ink); font-weight: 700; }
+    .funnel-row, .backlog-row { display: grid; grid-template-columns: 145px 1fr 32px; gap: 10px; align-items: center; margin: 12px 0; }
+    .funnel-row { grid-template-columns: 190px 1fr; }
+    .funnel-label { display: flex; gap: 8px; align-items: baseline; }
+    .funnel-label strong { min-width: 34px; color: var(--azure-dark); font-size: 1.4rem; }
+    .track { height: 16px; overflow: hidden; background: #e1e8f0; border-radius: 999px; }
+    .fill { height: 100%; background: var(--azure); border-radius: inherit; }
+    .fill.complete { background: var(--success); }
+    .backlog-fill { background: #d83b01; }
+    .target-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .target-card { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; }
+    .target-card strong { color: var(--azure-dark); font-size: 1.7rem; }
+    .target-card small { color: var(--muted); }
+    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+    .proved, .unproved { padding: 18px; border-radius: 12px; }
+    .proved { background: var(--success-soft); border: 1px solid #b7d8b7; }
+    .unproved { background: var(--warning-soft); border: 1px solid #ead18a; }
+    .proved h4, .unproved h4 { margin-bottom: 6px; }
+    .proved p, .unproved p { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); }
+    caption { padding: 0 0 12px; color: var(--muted); text-align: left; font-size: 0.88rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e4e9ef; }
+    th { color: #344258; background: #edf3f8; font-size: 0.78rem; letter-spacing: 0.025em; }
+    tbody tr:hover { background: #f7fbff; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+    .rule { padding: 12px 14px; margin: 10px 0; background: var(--surface-subtle); border-left: 4px solid var(--azure); border-radius: 0 8px 8px 0; }
+    .confidence-key { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .evidence-badge { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+    .evidence-badge.verified { color: #0b5a0b; background: #dff3df; }
+    .evidence-badge.likely { color: #704d00; background: #fff0c2; }
+    .evidence-badge.unknown { color: #4b5565; background: #e8ebef; }
+    .architect-evidence { margin: 12px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .architect-evidence summary { min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 15px 18px; cursor: pointer; font-weight: 680; }
+    .architect-evidence summary::-webkit-details-marker { display: none; }
+    .architect-evidence summary::after { content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin-left: auto; border-right: 2px solid var(--azure-dark); border-bottom: 2px solid var(--azure-dark); transform: rotate(45deg); }
+    .architect-evidence[open] summary::after { transform: rotate(225deg); }
+    .architect-evidence summary:hover { background: #f7fbff; }
+    .architect-evidence[open] summary { border-bottom: 1px solid var(--line); }
+    .evidence-content { padding: 6px 18px 18px; }
+    .evidence-table { min-width: 1300px; font-size: 0.82rem; }
+    .evidence-table th, .evidence-table td { vertical-align: top; }
+    .evidence-table th:nth-child(1), .evidence-table td:nth-child(1),
+    .evidence-table th:nth-child(2), .evidence-table td:nth-child(2),
+    .evidence-table th:nth-child(3), .evidence-table td:nth-child(3),
+    .evidence-table th:nth-child(5), .evidence-table td:nth-child(5),
+    .evidence-table th:nth-child(6), .evidence-table td:nth-child(6),
+    .evidence-table th:nth-child(7), .evidence-table td:nth-child(7) { white-space: nowrap; }
+    .evidence-table small { color: var(--muted); }
+    .routing-context { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+                    footer { margin-top: 56px; padding: 24px 0 0; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); }
+    .table-scroll { overflow-x: auto; scrollbar-gutter: stable; border: 1px solid var(--line); border-radius: 12px; }
+    code { overflow-wrap: anywhere; }
+    .hero .tagline { margin: 0 0 10px; color: #fff; font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-weight: 700; letter-spacing: -0.01em; }
+    .scope-line { max-width: none; margin: 16px 0 0; color: #e6f4ff; font-size: 0.92rem; }
+    .scope-line strong { color: #fff; }
+    .header-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+    .header-links a { min-height: 44px; display: inline-flex; align-items: center; color: #fff; font-weight: 650; }
+    .kpi-groups { display: grid; gap: 26px; }
+.kpi-group { padding-left: 14px; border-left: 3px solid var(--azure); }
+.kpi-group-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; }
+.kpi-group-head p { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+.kpi-group-head a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; font-size: 0.88rem; }
+    .kpi-group-title { margin: 0; color: var(--azure-dark); font-size: 1.15rem; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .kpi-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+    .kpi-card h4 { margin: 0; font-size: 1rem; }
+    .kpi-card .label { margin-top: 0; }
+    .kpi-project { color: var(--azure-dark); font-size: 0.84rem; font-weight: 750; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.impact-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.impact-tile { display: grid; gap: 4px; align-content: start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--success); border-radius: 10px; }
+.impact-label { color: var(--muted); font-size: 0.8rem; font-weight: 650; }
+.impact-values { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.impact-values strong { color: var(--azure-dark); font-size: 1.6rem; font-weight: 780; letter-spacing: -0.02em; }
+.impact-before { text-decoration: line-through; text-decoration-color: rgb(83 97 116 / 45%); }
+.impact-change { color: var(--success); font-size: 0.86rem; font-weight: 800; }
+.impact-note { color: var(--muted); font-size: 0.8rem; }
+.kpi-outcome { color: var(--success); font-size: 0.78rem; font-weight: 750; }
+.kpi-impact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border-left: 4px solid var(--success); border-radius: 6px; background: var(--success-soft); }
+.kpi-impact-before { display: grid; gap: 2px; }
+.kpi-impact-before span { color: var(--muted); font-size: 0.76rem; font-weight: 650; }
+.kpi-impact-before strong { color: var(--ink); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.kpi-impact-change { color: var(--success); font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi-facts, .attention-facts { display: grid; gap: 8px; margin: 4px 0 0; }
+    .kpi-facts div, .attention-facts div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; }
+    .kpi-facts dt, .attention-facts dt { color: var(--muted); font-size: 0.78rem; font-weight: 650; }
+    .kpi-facts dd, .attention-facts dd { margin: 0; font-size: 0.86rem; }
+    .target-text { margin-left: 6px; }
+    .kpi-trend { padding-top: 10px; border-top: 1px solid var(--line); }
+    .kpi-trend-title { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.78rem; font-weight: 650; }
+    .trend-unavailable { margin: 0; color: var(--muted); font-size: 0.84rem; font-style: italic; }
+    .mini-trend { height: 44px; display: flex; align-items: flex-end; gap: 4px; }
+    .mini-bar { flex: 1; min-width: 6px; background: var(--azure); border-radius: 3px 3px 0 0; }
+    .mini-trend-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.74rem; }
+.member-note { margin-left: 6px; color: var(--muted); font-size: 0.78rem; }
+    .kpi-definition { margin: 0; color: var(--muted); font-size: 0.84rem; }
+    .kpi-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; margin-top: auto; color: var(--muted); font-size: 0.78rem; }
+    .kpi-footer a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid; border-radius: 999px; font-size: 0.74rem; font-weight: 750; white-space: nowrap; }
+    .status-badge.met { color: #0b5a0b; background: var(--success-soft); border-color: #b7d8b7; }
+    .status-badge.below { color: var(--danger); background: #fdecee; border-color: #f1bbbf; }
+    .status-badge.aging, .status-badge.concentration { color: var(--warning); background: var(--warning-soft); border-color: #ead18a; }
+    .status-badge.confidence, .status-badge.none { color: #4b5565; background: #eef1f4; border-color: #cfd6de; }
+    .attention-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: attention; }
+    .attention-item { position: relative; padding: 18px 20px 18px 62px; counter-increment: attention; }
+    .attention-item::before { content: counter(attention); position: absolute; top: 18px; left: 18px; width: 30px; height: 30px; display: grid; place-items: center; color: #fff; background: var(--azure-dark); border-radius: 50%; font-weight: 750; }
+    .attention-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; margin-bottom: 12px; }
+    .attention-head h3 { margin: 0; }
+    .attention-head a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }
+    .attention-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .attention-facts div { grid-template-columns: 1fr; gap: 2px; }
+    .empty-state { padding: 18px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+    .action-table td { vertical-align: top; font-size: 0.9rem; }
+    .action-signal { display: block; margin-top: 6px; font-weight: 650; }
+    .diagnostic-block { scroll-margin-top: 88px; margin-bottom: 18px; }
+    .diagnostic-block h3 { margin-bottom: 14px; font-size: 1.3rem; }
+    .data-disclosure { margin: 10px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .data-disclosure summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; cursor: pointer; font-weight: 680; }
+    .data-disclosure summary::-webkit-details-marker { display: none; }
+    .data-disclosure summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--azure-dark); border-bottom: 2px solid var(--azure-dark); transform: rotate(45deg); }
+    .data-disclosure[open] summary::after { transform: rotate(225deg); }
+    .disclosure-content { display: grid; gap: 16px; padding: 4px 18px 18px; }
+    .limitations-list { margin: 18px 0 0; padding-left: 20px; }
+    .limitations-list li { margin: 6px 0; }
+    @media (max-width: 900px) {
+      .report-meta, .outcome-grid { grid-template-columns: 1fr 1fr; }
+          .section-heading { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 720px) {
+      main { padding: 12px 14px 40px; }
+      .hero { padding: 20px 20px 30px; border-radius: 16px; }
+      .report-topbar { align-items: flex-start; flex-direction: column; margin-bottom: 42px; }
+      .primary-nav { width: 100%; }
+      .primary-nav a { flex: 1; justify-content: center; }
+      .report-meta, .outcome-grid, .split, .proof-grid, .target-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .attention-head { grid-template-columns: 1fr; }
+      .report-meta span { min-height: auto; }
+      .section-nav { margin-bottom: 34px; border-radius: 10px; }
+      .before-after { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); justify-self: center; }
+      .architect-evidence summary { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .funnel-row { grid-template-columns: 1fr; }
+      .backlog-row { grid-template-columns: 90px 1fr 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media print {
+      body { background: #fff; }
+      main { max-width: none; padding: 0; }
+      .hero { color: #000; background: #fff; border: 2px solid #000; box-shadow: none; }
+      .hero .lede, .report-meta span, .report-meta strong, .scope-line strong { color: #000; }
+      .report-meta { background: #fff; border-color: #999; }
+      .report-meta span { background: #fff; }
+      .primary-nav, .section-nav, .skip-link, .header-links { display: none; }
+      .story, .outcome-card, .kpi-card, .attention-item, .chart, .architect-evidence { box-shadow: none; break-inside: avoid; }
+      .hero .tagline, .scope-line, .header-links a { color: #000; }
+      details > :not(summary) { display: block !important; }
+      .architect-evidence { break-inside: auto; }
+      .table-scroll { overflow: visible; border: 0; }
+      .chart svg, .evidence-table { min-width: 0; width: 100%; }
+      .evidence-table { font-size: 8pt; }
+      .evidence-table th, .evidence-table td { white-space: normal !important; }
+      a { color: #000; }
+    }
+</style>
+</head>
+<body>
+<main>
+  <a class="skip-link" href="#summary">Skip to report content</a>
+  <header class="hero">
+    <div class="report-topbar">
+      <div class="report-brand">Azure SDK Engineering System</div>
+      <nav class="primary-nav" aria-label="Report pages">
+        <a href="index.html" data-refresh-key="page:impact-overview">Impact overview</a>
+        <a href="architect-insights.html" data-refresh-key="page:architect-insights">Architect insights</a>
+        <a href="finding-outcomes.html" aria-current="page" data-refresh-key="page:finding-outcomes">Review finding outcomes</a>
+      </nav>
+    </div>
+    <h1>Review Finding Outcomes</h1>
+    <p class="lede">What happened in the spec PR after the Generated .NET SDK review published each finding. Outcomes record code changes, not author intent.</p>
+    <div class="report-meta">
+      <span><strong>Last refreshed</strong><time datetime="2026-12-17T22:42:33.700Z">Dec 17, 2026</time></span>
+      <span><strong>Published findings</strong>27 across 11 PRs</span>
+      <span><strong>Source</strong>Monitor case records, PR commits, comments, and workflow runs</span>
+    </div>
+    <p class="scope-line"><strong>Scope:</strong> spec PRs in <code>Azure/azure-rest-api-specs</code> that received a published Generated .NET SDK review.</p>
+  </header>
+
+  <nav class="section-nav" aria-label="Finding outcome sections">
+    <a href="#summary">Are findings acted on?</a>
+    <a href="#categories">Which kinds land?</a>
+    <a href="#findings">All findings</a>
+    <a href="#attention">What needs attention?</a>
+    <a href="#definitions">Definitions</a>
+    <a href="#limitations">Limitations</a>
+  </nav>
+
+  <section id="summary" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Overview</span>
+        <h2>Are findings acted on?</h2>
+      </div>
+      <p>Baseline after 5 PRs and 8 known outcomes. Below 30 known outcomes, treat percentages as a baseline, not a trend.</p>
+    </div>
+    <div class="outcome-grid">
+      <article class="outcome-card">
+        <span class="status-label">Target 60% · on target</span>
+        <h3>Fix rate</h3>
+        <div class="metric">63%</div>
+        <div class="label">5 of 8 known outcomes</div>
+      </article>
+      <article class="outcome-card">
+        <span class="status-label">Unique value</span>
+        <h3>Fixed with no other signal first</h3>
+        <div class="metric">25%</div>
+        <div class="label">2 of 8 known outcomes</div>
+      </article>
+      <article class="outcome-card">
+        <span class="status-label">Target under 20% · tag unfixed findings to decide</span>
+        <h3>Wrong findings</h3>
+        <div class="metric">0% to 38%</div>
+        <div class="label">0 tagged wrong, 3 untagged, of 8</div>
+      </article>
+      <article class="outcome-card">
+        <span class="status-label">Outside the rates</span>
+        <h3>Open or unknown</h3>
+        <div class="metric">19</div>
+        <div class="label">12 open, 7 disappeared without a matching change</div>
+      </article>
+    </div>
+    <div class="table-scroll">
+        <table>
+          <caption>Findings by outcome</caption>
+          <thead><tr><th>Outcome</th><th class="number">Findings</th></tr></thead>
+          <tbody><tr><td>Adopted (matching change, no other signal first)</td><td class="number">2</td></tr><tr><td>Fixed, shared signal</td><td class="number">3</td></tr><tr><td>Persisted to merge</td><td class="number">3</td></tr><tr><td>Persisted to close</td><td class="number">0</td></tr><tr><td>Unknown: disappeared without matching change</td><td class="number">7</td></tr><tr><td>Open, no matching change yet</td><td class="number">12</td></tr></tbody>
+        </table>
+      </div>
+  </section>
+
+  <section id="categories" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Quality</span>
+        <h2>Which kinds land?</h2>
+      </div>
+      <p>Categories with findings that persist to merge are candidates for prompt or rule changes.</p>
+    </div>
+    <div class="table-scroll">
+        <table>
+          <caption>Findings by category</caption>
+          <thead><tr><th>Category</th><th class="number">Findings</th><th class="number">Fixed</th><th class="number">Persisted</th></tr></thead>
+          <tbody><tr><td>alternate-type</td><td class="number">4</td><td class="number">1</td><td class="number">0</td></tr><tr><td>casing</td><td class="number">3</td><td class="number">1</td><td class="number">0</td></tr><tr><td>method-verb</td><td class="number">2</td><td class="number">1</td><td class="number">0</td></tr><tr><td>naming</td><td class="number">12</td><td class="number">2</td><td class="number">1</td></tr><tr><td>other</td><td class="number">1</td><td class="number">0</td><td class="number">0</td></tr><tr><td>resource-identifier</td><td class="number">5</td><td class="number">0</td><td class="number">2</td></tr></tbody>
+        </table>
+      </div>
+  </section>
+
+  <section id="findings" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Evidence</span>
+        <h2>All findings</h2>
+      </div>
+      <p>PR links open the current Generated .NET SDK review comment, or the PR if none remains. The comment is replaced on each new review, so the publisher run is the durable record. Symbol links open the cited spec line at the reviewed head.</p>
+    </div>
+    <div class="table-scroll">
+        <table>
+          <caption>Published findings</caption>
+          <thead><tr><th>PR review</th><th>Symbol</th><th>Category</th><th>First published</th><th>Outcome</th><th>Evidence</th><th>Runs</th></tr></thead>
+          <tbody><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#issuecomment-7808059264" rel="noreferrer">#45343</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/d733166f15ae97c71b6e12cce49c2220223b5a21/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineVMGalleryApplication.tsp#L22" rel="noreferrer"><code>Compute.VirtualMachineVMGalleryApplication</code></a><div class="subtle">Use .NET casing for the VM acronym</div></td>
+      <td>casing</td>
+      <td><time datetime="2026-12-17T13:50:08Z">Dec 17, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#issuecomment-5222185639" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4936878826" rel="noreferrer">signal 2</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4936878891" rel="noreferrer">signal 3</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4936878933" rel="noreferrer">signal 4</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4938256475" rel="noreferrer">signal 5</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50064748107" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50067866635" rel="noreferrer">publisher</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#issuecomment-7808059264" rel="noreferrer">#45343</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/003959d18a05514db6ced06b0b087eb696e738eb/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/models.tsp#L2166" rel="noreferrer"><code>ExtendedScheduledEvents.enable</code></a><div class="subtle">Avoid the bare enable Boolean parameter</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-17T03:23:48Z">Dec 17, 2026</time></td>
+      <td>Unknown: disappeared without matching change</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4936878816" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4936878942" rel="noreferrer">signal 2</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4938256449" rel="noreferrer">signal 3</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4938256466" rel="noreferrer">signal 4</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4938256494" rel="noreferrer">signal 5</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49964515770" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49967040905" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50064748107" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#issuecomment-7808059264" rel="noreferrer">#45343</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/003959d18a05514db6ced06b0b087eb696e738eb/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/models.tsp#L6060" rel="noreferrer"><code>VirtualMachineRestoreParameters</code></a><div class="subtle">Use Content for the restore request body</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-17T03:23:48Z">Dec 17, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4938256500" rel="noreferrer">signal 1</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49964515770" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49967040905" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50064748107" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#issuecomment-7808059264" rel="noreferrer">#45343</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/003959d18a05514db6ced06b0b087eb696e738eb/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/models.tsp#L3669" rel="noreferrer"><code>VMGalleryApplication.manuallyManaged</code></a><div class="subtle">Prefix the boolean property with a verb</div></td>
+      <td>method-verb</td>
+      <td><time datetime="2026-12-17T03:23:48Z">Dec 17, 2026</time></td>
+      <td>Unknown: disappeared without matching change</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#issuecomment-7793286612" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#discussion_r4938256494" rel="noreferrer">signal 2</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49964515770" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49967040905" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50064748107" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48546#issuecomment-7765186417" rel="noreferrer">#48546</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/cf81f7939e3b879690b84581192c32acdd1c6ed1/specification/migrate/resource-manager/Microsoft.Migrate/Waves/client.tsp#L225" rel="noreferrer"><code>WaveProperties.plannedCompletionDate</code></a><div class="subtle">PlannedCompletedOn misstates a future planned time</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-14T23:32:50Z">Dec 14, 2026</time></td>
+      <td>Adopted (matching change, no other signal first)</td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/commit/18e957d0231726e96b65587c4681651f672c2d10" rel="noreferrer"><code>18e957d0</code></a> after 23.3 h</td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49417499422" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49420044926" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49758117516" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48633#issuecomment-7800065312" rel="noreferrer">#48633</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/d6d3207560ac2703737843f7108795ceab694b93/specification/azuredatatransfer/resource-manager/Microsoft.AzureDataTransfer/AzureDataTransfer/client.tsp#L69" rel="noreferrer"><code>FlowProperties.apiFlowOptions; FlowProperties.messagingOptions; PendingFlow.apiFlowOptions; PendingFlow.messagingOptions; MessagingTransferFlowProperties.messagingOptions</code></a><div class="subtle">Remove Options from payload property names</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-17T08:31:07Z">Dec 17, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50007934886" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50010578562" rel="noreferrer">publisher</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48633#issuecomment-7800065312" rel="noreferrer">#48633</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/d6d3207560ac2703737843f7108795ceab694b93/specification/azuredatatransfer/resource-manager/Microsoft.AzureDataTransfer/AzureDataTransfer/client.tsp#L147" rel="noreferrer"><code>FlowProperties.streamLatency; PendingFlow.streamLatency; FlowsPatchProperties.streamLatency</code></a><div class="subtle">Expose stream latency as a duration</div></td>
+      <td>alternate-type</td>
+      <td><time datetime="2026-12-17T08:31:07Z">Dec 17, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50007934886" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50010578562" rel="noreferrer">publisher</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48633#issuecomment-7800065312" rel="noreferrer">#48633</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/d6d3207560ac2703737843f7108795ceab694b93/specification/azuredatatransfer/resource-manager/Microsoft.AzureDataTransfer/AzureDataTransfer/client.tsp#L123" rel="noreferrer"><code>SelectedResource</code></a><div class="subtle">Replace the generic SelectedResourceInfo name</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-17T08:31:07Z">Dec 17, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50007934886" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50010578562" rel="noreferrer">publisher</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48712#issuecomment-7785033118" rel="noreferrer">#48712</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/7559cba67d8e388fa6138f0c60a02f81fc56f34d/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/ManagedComputeCapacityReservation.tsp#L198" rel="noreferrer"><code>ManagedComputeCapacityReservationAttachedDeployment.deploymentId</code></a><div class="subtle">Preserve deployment IDs as ResourceIdentifier</div></td>
+      <td>resource-identifier</td>
+      <td><time datetime="2026-12-15T15:46:11Z">Dec 15, 2026</time></td>
+      <td>Unknown: disappeared without matching change</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49575754061" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49579731201" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49895291945" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48712#issuecomment-7785033118" rel="noreferrer">#48712</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/35d8db95aebfc7e444bbfddf75dc09ff8f520ae6/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/ManagedComputeCapacityReservation.tsp#L198" rel="noreferrer"><code>ManagedComputeCapacityReservationAttachedDeployment.deploymentId and projectId</code></a><div class="subtle">Expose attached deployment ARM IDs as ResourceIdentifier</div></td>
+      <td>resource-identifier</td>
+      <td><time datetime="2026-12-16T20:38:31Z">Dec 16, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49895291945" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49898990446" rel="noreferrer">publisher</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48712#issuecomment-7785033118" rel="noreferrer">#48712</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/7559cba67d8e388fa6138f0c60a02f81fc56f34d/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/ManagedComputeCapacityReservation.tsp#L201" rel="noreferrer"><code>ManagedComputeCapacityReservationAttachedDeployment.projectId</code></a><div class="subtle">Preserve project IDs as ResourceIdentifier</div></td>
+      <td>resource-identifier</td>
+      <td><time datetime="2026-12-15T15:46:11Z">Dec 15, 2026</time></td>
+      <td>Unknown: disappeared without matching change</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49575754061" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49579731201" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49895291945" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48712#issuecomment-7785033118" rel="noreferrer">#48712</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/fb7e9a23a231a8a06f90ddbdf2ba79e3509324b4/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/models.tsp#L8087" rel="noreferrer"><code>ManagedComputeCapacityReservationInfo</code></a><div class="subtle">Replace the vague Info model suffix</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-16T03:42:27Z">Dec 16, 2026</time></td>
+      <td>Unknown: disappeared without matching change</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49710060876" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49712065341" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49895291945" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48913#issuecomment-7778509441" rel="noreferrer">#48913</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/3d7d9859be2bbb32191f5a1e74ff3bad79e8d114/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/models.tsp#L3902" rel="noreferrer"><code>ModelScope.Finetune</code></a><div class="subtle">Use FineTune for the enum-like member name</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-16T16:47:11Z">Dec 16, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48913#issuecomment-7752092341" rel="noreferrer">signal 1</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49846635513" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49850043030" rel="noreferrer">publisher</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#issuecomment-7740803755" rel="noreferrer">#48942</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/9c812adc34c59aa4bd22e5ddb6a749d022ca3e17/specification/dell/resource-manager/Dell.Storage/DellStorage/main.tsp#L113" rel="noreferrer"><code>FileSystems.latestLinkedSaaS</code></a><div class="subtle">Use an action verb for the new resource method</div></td>
+      <td>method-verb</td>
+      <td><time datetime="2026-12-15T03:27:04Z">Dec 15, 2026</time></td>
+      <td>Fixed, shared signal</td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/commit/e0fc3cde7e3c7bdcef68745222a49ca0983e6564" rel="noreferrer"><code>e0fc3cde</code></a> after 5.4 h<br>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#discussion_r4923885901" rel="noreferrer">signal 1</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49452665680" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49454818439" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49575791361" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#issuecomment-7740803755" rel="noreferrer">#48942</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/9c812adc34c59aa4bd22e5ddb6a749d022ca3e17/specification/dell/resource-manager/Dell.Storage/DellStorage/main.tsp#L65" rel="noreferrer"><code>LatestLinkedSaaSResponse.saaSResourceId</code></a><div class="subtle">Expose the linked SaaS resource ID as ResourceIdentifier</div></td>
+      <td>resource-identifier</td>
+      <td><time datetime="2026-12-15T03:27:04Z">Dec 15, 2026</time></td>
+      <td>Persisted to merge</td>
+      <td>touched in <a href="https://github.com/Azure/azure-rest-api-specs/commit/e0fc3cde7e3c7bdcef68745222a49ca0983e6564" rel="noreferrer"><code>e0fc3cde</code></a> without the suggested decorator<br>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#discussion_r4923885901" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#discussion_r4932039314" rel="noreferrer">signal 2</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49452665680" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49454818439" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49575791361" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#issuecomment-7740803755" rel="noreferrer">#48942</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/9c812adc34c59aa4bd22e5ddb6a749d022ca3e17/specification/dell/resource-manager/Dell.Storage/DellStorage/LiftrBase/main.tsp#L166" rel="noreferrer"><code>MarketplaceDetails.saasResourceId</code></a><div class="subtle">Expose the marketplace SaaS resource ID as ResourceIdentifier</div></td>
+      <td>resource-identifier</td>
+      <td><time datetime="2026-12-15T03:27:04Z">Dec 15, 2026</time></td>
+      <td>Persisted to merge</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#discussion_r4923885901" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#discussion_r4932039314" rel="noreferrer">signal 2</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49452665680" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49454818439" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49575791361" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48960#issuecomment-7820649408" rel="noreferrer">#48960</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/eedbdb1c3396f313335f9a3857664b9cebf35955/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/client.tsp#L479" rel="noreferrer"><code>Microsoft.Compute.BulkactionVMProperties.hardwareProfile</code></a><div class="subtle">Hardware profile disappears from the generated VM model</div></td>
+      <td>other</td>
+      <td><time datetime="2026-12-15T19:28:07Z">Dec 15, 2026</time></td>
+      <td>Unknown: disappeared without matching change</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48960#discussion_r4921894343" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48960#discussion_r4921894364" rel="noreferrer">signal 2</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49623981039" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49627125189" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49712654970" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48960#issuecomment-7820649408" rel="noreferrer">#48960</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/eedbdb1c3396f313335f9a3857664b9cebf35955/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/client.tsp#L697" rel="noreferrer"><code>Microsoft.Compute.ImageReference</code></a><div class="subtle">Stable package still ships a copied Compute image model</div></td>
+      <td>alternate-type</td>
+      <td><time datetime="2026-12-15T19:28:07Z">Dec 15, 2026</time></td>
+      <td>Fixed, shared signal</td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/commit/34f0d48690ed3f3ca5addc178cb9d33b8e429212" rel="noreferrer"><code>34f0d486</code></a> after 4.3 h<br>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48960#discussion_r4921894355" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48960#discussion_r4921894367" rel="noreferrer">signal 2</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49623981039" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49627125189" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49712654970" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48976#issuecomment-7733909059" rel="noreferrer">#48976</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/b2ac2d814887f4f66418c2960223805f1127df64/specification/advisor/resource-manager/Microsoft.Advisor/Advisor/client.tsp#L281" rel="noreferrer"><code>RecommendationStatePropertiesPayload.postponedUntilDateTime</code></a><div class="subtle">Rename the awkward timestamp property</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-15T06:51:53Z">Dec 15, 2026</time></td>
+      <td>Fixed, shared signal</td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/commit/57684b5636cea5fd12ab6ffbecb800d067d42843" rel="noreferrer"><code>57684b56</code></a> after 4.2 h<br>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48976#discussion_r4928021582" rel="noreferrer">signal 1</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49480685963" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49482600372" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49529043310" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48976#issuecomment-7733909059" rel="noreferrer">#48976</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/3cf5604e2307d717601dbe26c11ea7ed770b9341/specification/advisor/resource-manager/Microsoft.Advisor/Advisor/client.tsp#L291" rel="noreferrer"><code>ResourceRecommendationBases.list</code></a><div class="subtle">Stable recommendation listing is missing</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-15T04:26:20Z">Dec 15, 2026</time></td>
+      <td>Persisted to merge</td>
+      <td>touched in <a href="https://github.com/Azure/azure-rest-api-specs/commit/e0bcb77275af3f4887cf2b5cd2b2bfeaf79a4ad0" rel="noreferrer"><code>e0bcb772</code></a> without the suggested decorator<br>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48976#discussion_r4924342725" rel="noreferrer">signal 1</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49461022533" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49462867675" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49529043310" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48992#issuecomment-7766464585" rel="noreferrer">#48992</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/df4ecf3690c6ce2c723a41f442840cfb79c20f74/specification/cloudhealth/resource-manager/Microsoft.CloudHealth/CloudHealth/main.tsp#L1044" rel="noreferrer"><code>Microsoft.CloudHealth.AzureResourceHealthSignal.configuration</code></a><div class="subtle">Keep the GA Enabled property name</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-15T17:22:16Z">Dec 15, 2026</time></td>
+      <td>Unknown: disappeared without matching change</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48992#issuecomment-7737034862" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48992#discussion_r4929329859" rel="noreferrer">signal 2</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48992#discussion_r4929329874" rel="noreferrer">signal 3</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48992#discussion_r4935178260" rel="noreferrer">signal 4</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48992#pullrequestreview-6354107045" rel="noreferrer">signal 5</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48992#pullrequestreview-6368435242" rel="noreferrer">signal 6</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49597890301" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49601099696" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49765787449" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#issuecomment-7802068180" rel="noreferrer">#49044</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/2620837b5eeda270a4b0a619818dc21cd1699c4c/specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/client.tsp#L28" rel="noreferrer"><code>AzureMlCustomModelSource</code></a><div class="subtle">Use framework casing for ML</div></td>
+      <td>casing</td>
+      <td><time datetime="2026-12-15T18:29:43Z">Dec 15, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#discussion_r4930092088" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#discussion_r4930092103" rel="noreferrer">signal 2</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#discussion_r4932678160" rel="noreferrer">signal 3</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#discussion_r4935300713" rel="noreferrer">signal 4</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#discussion_r4947876362" rel="noreferrer">signal 5</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49606686797" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49613007677" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50014091451" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#issuecomment-7802068180" rel="noreferrer">#49044</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/2620837b5eeda270a4b0a619818dc21cd1699c4c/specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/client.tsp#L13" rel="noreferrer"><code>ResourceRequests</code></a><div class="subtle">Remove the transport suffix from the resource-requests model</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-15T18:29:43Z">Dec 15, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#discussion_r4930092029" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#discussion_r4935300725" rel="noreferrer">signal 2</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49606686797" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49613007677" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50014091451" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#issuecomment-7802068180" rel="noreferrer">#49044</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/2620837b5eeda270a4b0a619818dc21cd1699c4c/specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/modelDeployment.tsp#L182" rel="noreferrer"><code>RuntimeType.OnnxGenai</code></a><div class="subtle">Preserve the two-letter AI acronym</div></td>
+      <td>casing</td>
+      <td><time datetime="2026-12-15T18:29:43Z">Dec 15, 2026</time></td>
+      <td>Adopted (matching change, no other signal first)</td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/commit/0cdc1883c8a1332d383a8e8f75d9f7917593f26b" rel="noreferrer"><code>0cdc1883</code></a> after 19.5 h</td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49606686797" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49613007677" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50014091451" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#issuecomment-7802068180" rel="noreferrer">#49044</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/2620837b5eeda270a4b0a619818dc21cd1699c4c/specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/modelDeployment.tsp#L288" rel="noreferrer"><code>Toleration.tolerationSeconds</code></a><div class="subtle">Expose the fixed-unit duration as TimeSpan</div></td>
+      <td>alternate-type</td>
+      <td><time datetime="2026-12-15T18:29:43Z">Dec 15, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49606686797" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49613007677" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50014091451" rel="noreferrer">latest review</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49100#issuecomment-7785882361" rel="noreferrer">#49100</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/cb0845e4aab8e2c7577c75609d9f232ae79149a4/specification/resources/resource-manager/Microsoft.Resources/SoftDelete/DeletedResourceGroups.tsp#L165" rel="noreferrer"><code>DeletedResourceGroups.listBySubscription::parameters.skiptoken</code></a><div class="subtle">Camel-case the skip-token parameters</div></td>
+      <td>naming</td>
+      <td><time datetime="2026-12-16T21:09:45Z">Dec 16, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49902164062" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49905136140" rel="noreferrer">publisher</a></td>
+    </tr><tr>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49100#issuecomment-7785882361" rel="noreferrer">#49100</a></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/blob/cb0845e4aab8e2c7577c75609d9f232ae79149a4/specification/resources/resource-manager/Microsoft.Resources/SoftDelete/models.tsp#L156" rel="noreferrer"><code>DeletedResourcesProperties.deletedResourceId</code></a><div class="subtle">Expose the documented GUID as Guid</div></td>
+      <td>alternate-type</td>
+      <td><time datetime="2026-12-16T21:09:45Z">Dec 16, 2026</time></td>
+      <td>Open, no matching change yet</td>
+      <td></td>
+      <td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49902164062" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49905136140" rel="noreferrer">publisher</a></td>
+    </tr></tbody>
+        </table>
+      </div>
+  </section>
+
+  <section id="attention" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Exceptions</span>
+        <h2>What needs attention?</h2>
+      </div>
+      <p>Open findings with no matching change, oldest first, and findings that merged or closed unfixed.</p>
+    </div>
+    <div class="table-scroll">
+        <table>
+          <caption>Open, no matching change yet</caption>
+          <thead><tr><th>PR review</th><th>Symbol</th><th>Category</th><th class="number">Days since published</th><th>Runs</th></tr></thead>
+          <tbody><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#issuecomment-7802068180" rel="noreferrer">#49044</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/2620837b5eeda270a4b0a619818dc21cd1699c4c/specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/client.tsp#L28" rel="noreferrer"><code>AzureMlCustomModelSource</code></a></td><td>casing</td><td class="number">2</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49606686797" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49613007677" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50014091451" rel="noreferrer">latest review</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#issuecomment-7802068180" rel="noreferrer">#49044</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/2620837b5eeda270a4b0a619818dc21cd1699c4c/specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/client.tsp#L13" rel="noreferrer"><code>ResourceRequests</code></a></td><td>naming</td><td class="number">2</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49606686797" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49613007677" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50014091451" rel="noreferrer">latest review</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49044#issuecomment-7802068180" rel="noreferrer">#49044</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/2620837b5eeda270a4b0a619818dc21cd1699c4c/specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/modelDeployment.tsp#L288" rel="noreferrer"><code>Toleration.tolerationSeconds</code></a></td><td>alternate-type</td><td class="number">2</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49606686797" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49613007677" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50014091451" rel="noreferrer">latest review</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48913#issuecomment-7778509441" rel="noreferrer">#48913</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/3d7d9859be2bbb32191f5a1e74ff3bad79e8d114/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/models.tsp#L3902" rel="noreferrer"><code>ModelScope.Finetune</code></a></td><td>naming</td><td class="number">1</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49846635513" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49850043030" rel="noreferrer">publisher</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48712#issuecomment-7785033118" rel="noreferrer">#48712</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/35d8db95aebfc7e444bbfddf75dc09ff8f520ae6/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/ManagedComputeCapacityReservation.tsp#L198" rel="noreferrer"><code>ManagedComputeCapacityReservationAttachedDeployment.deploymentId and projectId</code></a></td><td>resource-identifier</td><td class="number">1</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49895291945" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49898990446" rel="noreferrer">publisher</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49100#issuecomment-7785882361" rel="noreferrer">#49100</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/cb0845e4aab8e2c7577c75609d9f232ae79149a4/specification/resources/resource-manager/Microsoft.Resources/SoftDelete/DeletedResourceGroups.tsp#L165" rel="noreferrer"><code>DeletedResourceGroups.listBySubscription::parameters.skiptoken</code></a></td><td>naming</td><td class="number">1</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49902164062" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49905136140" rel="noreferrer">publisher</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49100#issuecomment-7785882361" rel="noreferrer">#49100</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/cb0845e4aab8e2c7577c75609d9f232ae79149a4/specification/resources/resource-manager/Microsoft.Resources/SoftDelete/models.tsp#L156" rel="noreferrer"><code>DeletedResourcesProperties.deletedResourceId</code></a></td><td>alternate-type</td><td class="number">1</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49902164062" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49905136140" rel="noreferrer">publisher</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#issuecomment-7808059264" rel="noreferrer">#45343</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/003959d18a05514db6ced06b0b087eb696e738eb/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/models.tsp#L6060" rel="noreferrer"><code>VirtualMachineRestoreParameters</code></a></td><td>naming</td><td class="number">0</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49964515770" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49967040905" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50064748107" rel="noreferrer">latest review</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48633#issuecomment-7800065312" rel="noreferrer">#48633</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/d6d3207560ac2703737843f7108795ceab694b93/specification/azuredatatransfer/resource-manager/Microsoft.AzureDataTransfer/AzureDataTransfer/client.tsp#L69" rel="noreferrer"><code>FlowProperties.apiFlowOptions; FlowProperties.messagingOptions; PendingFlow.apiFlowOptions; PendingFlow.messagingOptions; MessagingTransferFlowProperties.messagingOptions</code></a></td><td>naming</td><td class="number">0</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50007934886" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50010578562" rel="noreferrer">publisher</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48633#issuecomment-7800065312" rel="noreferrer">#48633</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/d6d3207560ac2703737843f7108795ceab694b93/specification/azuredatatransfer/resource-manager/Microsoft.AzureDataTransfer/AzureDataTransfer/client.tsp#L147" rel="noreferrer"><code>FlowProperties.streamLatency; PendingFlow.streamLatency; FlowsPatchProperties.streamLatency</code></a></td><td>alternate-type</td><td class="number">0</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50007934886" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50010578562" rel="noreferrer">publisher</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48633#issuecomment-7800065312" rel="noreferrer">#48633</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/d6d3207560ac2703737843f7108795ceab694b93/specification/azuredatatransfer/resource-manager/Microsoft.AzureDataTransfer/AzureDataTransfer/client.tsp#L123" rel="noreferrer"><code>SelectedResource</code></a></td><td>naming</td><td class="number">0</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50007934886" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50010578562" rel="noreferrer">publisher</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/45343#issuecomment-7808059264" rel="noreferrer">#45343</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/d733166f15ae97c71b6e12cce49c2220223b5a21/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineVMGalleryApplication.tsp#L22" rel="noreferrer"><code>Compute.VirtualMachineVMGalleryApplication</code></a></td><td>casing</td><td class="number">0</td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50064748107" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/50067866635" rel="noreferrer">publisher</a></td></tr></tbody>
+        </table>
+      </div>
+    <div class="table-scroll">
+        <table>
+          <caption>Merged or closed without the fix. Tag each one to measure precision.</caption>
+          <thead><tr><th>PR review</th><th>Symbol</th><th>Category</th><th>Verdict</th><th>Evidence</th><th>Runs</th></tr></thead>
+          <tbody><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#issuecomment-7740803755" rel="noreferrer">#48942</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/9c812adc34c59aa4bd22e5ddb6a749d022ca3e17/specification/dell/resource-manager/Dell.Storage/DellStorage/main.tsp#L65" rel="noreferrer"><code>LatestLinkedSaaSResponse.saaSResourceId</code></a></td><td>resource-identifier</td><td>Untagged<div class="subtle"><code>48942|latestlinkedsaasresponse.saasresourceid|resource-identifier</code></div></td><td>touched in <a href="https://github.com/Azure/azure-rest-api-specs/commit/e0fc3cde7e3c7bdcef68745222a49ca0983e6564" rel="noreferrer"><code>e0fc3cde</code></a> without the suggested decorator<br>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#discussion_r4923885901" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#discussion_r4932039314" rel="noreferrer">signal 2</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49452665680" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49454818439" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49575791361" rel="noreferrer">latest review</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#issuecomment-7740803755" rel="noreferrer">#48942</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/9c812adc34c59aa4bd22e5ddb6a749d022ca3e17/specification/dell/resource-manager/Dell.Storage/DellStorage/LiftrBase/main.tsp#L166" rel="noreferrer"><code>MarketplaceDetails.saasResourceId</code></a></td><td>resource-identifier</td><td>Untagged<div class="subtle"><code>48942|marketplacedetails.saasresourceid|resource-identifier</code></div></td><td>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#discussion_r4923885901" rel="noreferrer">signal 1</a>, <a href="https://github.com/Azure/azure-rest-api-specs/pull/48942#discussion_r4932039314" rel="noreferrer">signal 2</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49452665680" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49454818439" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49575791361" rel="noreferrer">latest review</a></td></tr><tr><td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48976#issuecomment-7733909059" rel="noreferrer">#48976</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/blob/3cf5604e2307d717601dbe26c11ea7ed770b9341/specification/advisor/resource-manager/Microsoft.Advisor/Advisor/client.tsp#L291" rel="noreferrer"><code>ResourceRecommendationBases.list</code></a></td><td>naming</td><td>Untagged<div class="subtle"><code>48976|resourcerecommendationbases.list|naming</code></div></td><td>touched in <a href="https://github.com/Azure/azure-rest-api-specs/commit/e0bcb77275af3f4887cf2b5cd2b2bfeaf79a4ad0" rel="noreferrer"><code>e0bcb772</code></a> without the suggested decorator<br>other signals: <a href="https://github.com/Azure/azure-rest-api-specs/pull/48976#discussion_r4924342725" rel="noreferrer">signal 1</a></td><td><a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49461022533" rel="noreferrer">review</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49462867675" rel="noreferrer">publisher</a> · <a href="https://github.com/Azure/azure-rest-api-specs/actions/runs/49529043310" rel="noreferrer">latest review</a></td></tr></tbody>
+        </table>
+      </div>
+  </section>
+
+  <section id="definitions" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Reference</span>
+        <h2>Definitions</h2>
+      </div>
+      
+    </div>
+    <ul class="limitations-list">
+      <li>A finding is one PR, normalized TypeSpec symbol, and finding category. Repeated reviews of the same issue count once.</li>
+      <li>A matching change is a single-parent PR commit after the first publication that adds a TypeSpec line naming the symbol within six lines of the decorator the finding asked for.</li>
+      <li>Other signals are non-author comments or reviews mentioning the symbol before the matching change. The managed review comment is excluded.</li>
+      <li>Fixed means adopted or fixed with a shared signal. Shared signals mean the credit is not ours alone.</li>
+      <li>Known outcomes are fixed plus merged or closed unfixed. They are the denominator for every rate. Open and unknown findings are excluded.</li>
+      <li>Unknown means a later review stopped reporting the finding with no matching change. This is often a rebase, force-push, or file move, so it is not counted as a miss.</li>
+      <li>Wrong findings are shown as a range until every merged or closed unfixed finding has a verdict: declined, wrong, or ignored. Only wrong counts against precision.</li>
+      <li>Targets (60% fix rate, under 20% wrong) are owner goals, not agreed team targets. Below 30 known outcomes the numbers are a baseline.</li>
+    </ul>
+  </section>
+
+  <section id="limitations" class="report-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">Reference</span>
+        <h2>Limitations</h2>
+      </div>
+      
+    </div>
+    <ul class="limitations-list">
+      <li>Findings without a TypeSpec symbol, such as changelog findings, cannot be matched and are excluded.</li>
+      <li>Changes made in merge commits or in another PR are not detected.</li>
+      <li>Symbol mentions are a text match and can include unrelated discussion. Check linked signals before claiming or giving up credit.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
