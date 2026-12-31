@@ -313,11 +313,11 @@
     <h1>Architect Interaction Patterns</h1>
     <p class="lede">Who automation selected, who approved in GitHub, and who applied the valid signoff. These are separate events, not the same work.</p>
     <div class="report-meta">
-      <span><strong>Last refreshed</strong><time datetime="2026-12-30T21:25:38.199Z">Dec 30, 2026</time></span>
-      <span><strong>Data through</strong>Dec 30, 2026</span>
+      <span><strong>Last refreshed</strong><time datetime="2026-12-31T17:01:27.167Z">Dec 31, 2026</time></span>
+      <span><strong>Data through</strong>Dec 31, 2026</span>
       <span><strong>Source</strong>GitHub reviewer requests, reviews, and labels</span>
     </div>
-    <p class="scope-line"><strong>Active scope:</strong> Showing data-plane architecture review activity, cumulative since sep 22, 2026 through Dec 30, 2026.</p>
+    <p class="scope-line"><strong>Active scope:</strong> Showing data-plane architecture review activity, cumulative since sep 22, 2026 through Dec 31, 2026.</p>
     <nav class="header-links" aria-label="Report reference">
       <a href="#architect-definitions" data-refresh-key="header:architect-definitions">How columns are counted</a>
       <a href="#architect-limitations" data-refresh-key="header:architect-limitations">What this data can and cannot show</a>
@@ -348,10 +348,10 @@
           <a href="index.html#why-routing" data-refresh-key="attention:architecture-review-aging">Investigate</a>
         </div>
         <dl class="attention-facts">
-          <div><dt>Magnitude</dt><dd>10 of 10 open requests</dd></div>
+          <div><dt>Magnitude</dt><dd>11 of 12 open requests</dd></div>
           <div><dt>Threshold</dt><dd>Attention rule: open longer than 7 days. Target not yet defined.</dd></div>
           <div><dt>Affected scope</dt><dd>Open data-plane review requests</dd></div>
-          <div><dt>Duration</dt><dd>Oldest open: 33.6 days</dd></div>
+          <div><dt>Duration</dt><dd>Oldest open: 34.5 days</dd></div>
           <div><dt>Data confidence</dt><dd>High: current PR state</dd></div>
         </dl>
       </li><li class="attention-item">
@@ -382,10 +382,10 @@
       <article class="outcome-card">
         <span class="status-label">Routing event</span>
         <h3>Automation selections</h3>
-        <div class="metric">46</div>
+        <div class="metric">48</div>
         <div class="label">displayed selections for roster-matched handles</div>
-        <p>9 displayed selections are still waiting for a valid signoff.</p>
-        <p>Outcome of all 46 selected PRs: 26 merged, 10 closed without merge, 10 still open (1 already signed off).</p>
+        <p>11 displayed selections are still waiting for a valid signoff.</p>
+        <p>Outcome of all 48 selected PRs: 26 merged, 10 closed without merge, 12 still open (1 already signed off).</p>
       </article>
       <article class="outcome-card">
         <span class="status-label">Review event</span>
@@ -404,9 +404,9 @@
       <article class="outcome-card">
         <span class="status-label">Aging work</span>
         <h3>Open review aging</h3>
-        <div class="metric">10</div>
+        <div class="metric">12</div>
         <div class="label">architecture reviews waiting for a valid signoff</div>
-        <p>Oldest open: 33.6 days. 0 under 1 day, 0 at 1-3 days, 0 at 3-7 days, 5 at 7-14 days, 5 over 14 days.</p>
+        <p>Oldest open: 34.5 days. 1 under 1 day, 0 at 1-3 days, 0 at 3-7 days, 5 at 7-14 days, 6 over 14 days.</p>
         <p>Reviews open longer than 7 days are also listed under what needs attention.</p>
       </article>
     </div>
@@ -438,7 +438,7 @@
         </thead>
         <tbody><tr>
       <td><code>heaths</code></td>
-      <td class="number">3</td>
+      <td class="number">4</td>
       <td class="number">13</td>
       <td class="number">11</td>
       <td class="number">1.4 days (n=11)</td>
@@ -462,7 +462,7 @@
       <td class="number">22.8 minutes (n=2)</td>
     </tr><tr>
       <td><code>kashifkhan</code></td>
-      <td class="number">3</td>
+      <td class="number">4</td>
       <td class="number">1</td>
       <td class="number">1</td>
       <td class="number">2.4 minutes (n=1)</td>
@@ -548,7 +548,7 @@
     <details class="architect-evidence" data-refresh-key="architect:heaths">
             <summary data-refresh-key="summary:heaths">
               <span><code>heaths</code></span>
-              <span>3 automation selections · 13 GitHub approvals · 11 valid approval labels · 0 open selections</span>
+              <span>4 automation selections · 13 GitHub approvals · 11 valid approval labels · 1 open selections</span>
             </summary>
             <div class="evidence-content">
               <div class="table-scroll">
@@ -666,6 +666,14 @@
                 <td>MERGED</td>
                 <td class="number">1.4 hours</td>
                 <td><span class="evidence-badge verified">Verified: GitHub review approval</span> <span class="evidence-badge verified">Verified: valid approval</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49063" data-refresh-key="pr:heaths:49063:2026-12-16T20:00:46Z" rel="noreferrer">#49063</a></td>
+                <td>Dec 16, 2026<br><small>Automation selected heaths</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected heaths</span></div></td>
+                <td>OPEN</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
               </tr></tbody>
                 </table>
               </div>
@@ -832,7 +840,7 @@
           </details><details class="architect-evidence" data-refresh-key="architect:kashifkhan">
             <summary data-refresh-key="summary:kashifkhan">
               <span><code>kashifkhan</code></span>
-              <span>3 automation selections · 1 GitHub approvals · 1 valid approval labels · 1 open selections</span>
+              <span>4 automation selections · 1 GitHub approvals · 1 valid approval labels · 2 open selections</span>
             </summary>
             <div class="evidence-content">
               <div class="table-scroll">
@@ -865,6 +873,14 @@
               </tr><tr>
                 <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/48543" data-refresh-key="pr:kashifkhan:48543:2026-11-27T06:08:30Z" rel="noreferrer">#48543</a></td>
                 <td>Nov 27, 2026<br><small>Automation selected kashifkhan</small></td>
+                <td>No valid approval label observed</td>
+                <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected kashifkhan</span></div></td>
+                <td>OPEN</td>
+                <td class="number">Unavailable</td>
+                <td><span class="evidence-badge verified">Verified: Automation routing selection</span></td>
+              </tr><tr>
+                <td><a href="https://github.com/Azure/azure-rest-api-specs/pull/49337" data-refresh-key="pr:kashifkhan:49337:2026-12-31T16:12:54Z" rel="noreferrer">#49337</a></td>
+                <td>Dec 31, 2026<br><small>Automation selected kashifkhan</small></td>
                 <td>No valid approval label observed</td>
                 <td><div class="routing-context"><span class="evidence-badge verified">Verified: data-plane automation selected kashifkhan</span></div></td>
                 <td>OPEN</td>
